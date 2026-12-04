@@ -1,0 +1,15 @@
+{
+  "name": "Calm Switch",
+  "short_name": "Calm Switch",
+  "description": "Leo's 5-minute guided breathing practice to calm down: 4–8 breathing.",
+  "id": "/calm/",
+  "start_url": "/calm/",
+  "scope": "/calm/",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#FAF6F0",
+  "icons": [
+    { "src": "/calm/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/calm/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
