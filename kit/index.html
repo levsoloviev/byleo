@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>BreathKit Lite · byleo.org</title>
+<meta name="description" content="Your BreathKit Lite: the Calm Switch (4–8 breathing) and the Sleep Switch (4-7-8 breathing), fully guided by Leo Soloviev." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#FAF6F0" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="/kit/icon-192.png" />
+<link rel="apple-touch-icon" href="/kit/icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="BreathKit Lite" />
+<meta name="application-name" content="BreathKit Lite" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<style>
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/caveat-700.woff2") format("woff2"); }
+@font-face { font-family: "Kalam"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/kalam-400.woff2") format("woff2"); }
+@font-face { font-family: "Kalam"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/kalam-700.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/nunito-400.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/nunito-700.woff2") format("woff2"); }
+
+  /* byleo.org/calm — the Calm Switch practice page (2026-12-04). Same look as the front page (palette A, the
+     same fonts, cards and buttons); the video plays right here, with no outside player and no download link,
+     and people keep it as a "Calm Switch" icon on their home screen. */
+  :root {
+    --sand: #FAF6F0; --sand-2: #F1EADF; --card: #FFFFFF;
+    --ink: #2B2230; --ink-soft: rgba(43, 34, 48, 0.84); --ink-faint: rgba(43, 34, 48, 0.58); --line: rgba(43, 34, 48, 0.12);
+    --coral: #E25A44; --coral-soft: rgba(226, 90, 68, 0.15); --btn-text: #FFFFFF; --label: #C24A35;
+    --mint: #7FCDBF; --mint-pale: #E2F6F1;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: radial-gradient(ellipse at 50% 0%, var(--sand) 0%, var(--sand-2) 70%) fixed; background-color: var(--sand); color: var(--ink); font-family: "Nunito", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 16px 36px; }
+  .brand { font-family: "Kalam", "Nunito", sans-serif; font-size: 20px; letter-spacing: 0.02em; color: var(--ink-faint); text-align: center; margin: 2px 0 0; }
+  .brand a { color: inherit; text-decoration: none; }
+  .block { margin: 0 0 30px; text-align: center; }
+  .block + .block { padding-top: 26px; border-top: 1px solid var(--line); }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--label); margin: 22px 0 8px; }
+  .pitch { font-family: "Caveat", "Kalam", sans-serif; font-weight: 700; font-size: 52px; line-height: 1.02; margin: 0 auto 10px; max-width: 9em; }
+  .about { font-size: 16px; line-height: 1.55; color: var(--ink-soft); margin: 0 auto; max-width: 26em; }
+  .about b { color: var(--ink); font-weight: 700; }
+
+  /* the practice: a vertical video, as tall as the screen allows; the cover itself is the play button */
+  .player { position: relative; margin: 20px auto 0; width: min(100%, calc(80vh * 9 / 16)); aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; background: var(--sand); box-shadow: 0 0 0 1px var(--line), 0 14px 40px rgba(47, 82, 87, 0.16); }
+  .player video, .player .cover { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .player video { object-fit: contain; background: var(--sand); }
+  /* if a browser still goes full screen (Safari's own button), show the whole vertical video, never crop it */
+  .player video:fullscreen { object-fit: contain; background: var(--sand); }
+  .player video:-webkit-full-screen { object-fit: contain; background: var(--sand); }
+  .player .cover { padding: 0; border: 0; border-radius: 0; background: var(--sand); cursor: pointer; box-shadow: none; }
+  .player .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .player .cover.calm::after { content: "▶"; position: absolute; left: 50%; top: 47%; width: 88px; height: 88px; transform: translate(-50%, -50%); border-radius: 50%; display: flex; align-items: center; justify-content: center; padding-left: 7px; font-size: 34px; color: #fff; background: var(--coral); box-shadow: 0 0 0 0 rgba(226, 90, 68, 0.45); animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(226, 90, 68, 0.45); } 100% { box-shadow: 0 0 0 26px rgba(226, 90, 68, 0); } }
+  @media (prefers-reduced-motion: reduce) { .player .cover::after { animation: none; } }
+
+  /* hello and the offer, as in the welcome email */
+  .hello { margin: 18px 0 6px; }
+  .ring.big { width: 100px; height: 100px; margin: 0 auto 10px; }
+  .hi { font-family: "Caveat", "Kalam", sans-serif; font-weight: 700; font-size: 40px; line-height: 1; margin: 0 0 6px; }
+  .eyebrow.tight { margin: 0; }
+  .hello + .pitch { margin-top: 22px; }
+  .formula { display: flex; justify-content: center; margin: 0 0 14px; }
+  .formula span { font-weight: 700; font-size: 17px; padding: 8px 18px; border-radius: 999px; background: var(--card); box-shadow: 0 0 0 1.5px var(--coral-soft); color: var(--ink); }
+
+  /* inside the 5 minutes: the three steps and the 1–10 calm scale, as in the welcome email */
+  .inside { margin: 34px 0 0; }
+  h2.big { font-family: "Caveat", "Kalam", sans-serif; font-weight: 700; font-size: 44px; line-height: 1; text-align: center; margin: 0 0 18px; }
+  .card { display: flex; align-items: center; gap: 16px; background: var(--card); border-radius: 20px; padding: 16px 18px; margin: 0 0 12px; box-shadow: 0 0 0 1px var(--line), 0 6px 18px rgba(47, 82, 87, 0.07); }
+  .card.core { box-shadow: 0 0 0 2.5px var(--coral), 0 6px 18px rgba(47, 82, 87, 0.07); }
+  .num { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--coral); color: #fff; font-weight: 700; font-size: 24px; display: flex; align-items: center; justify-content: center; }
+  .card p { margin: 0; }
+  .card .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); margin-bottom: 2px; }
+  .card .t { font-family: "Caveat", "Kalam", sans-serif; font-weight: 700; font-size: 32px; line-height: 1; }
+  .card .l { font-size: 15px; line-height: 1.4; color: var(--ink-soft); margin-top: 4px; }
+  .rate { font-family: "Kalam", "Nunito", sans-serif; font-size: 20px; line-height: 1.35; text-align: center; margin: 24px 0 12px; }
+  .scale { display: flex; justify-content: center; gap: 5px; }
+  .scale i { font-style: normal; flex: 0 1 30px; aspect-ratio: 1; border-radius: 50%; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+  .scale i:nth-child(1) { background: #EE6A55; } .scale i:nth-child(2) { background: #DC7360; } .scale i:nth-child(3) { background: #CA7D6B; }
+  .scale i:nth-child(4) { background: #BE8675; } .scale i:nth-child(5) { background: #B28F80; } .scale i:nth-child(6) { background: #A6998B; }
+  .scale i:nth-child(7) { background: #9AA396; } .scale i:nth-child(8) { background: #8DB1A3; } .scale i:nth-child(9) { background: #86BFB1; } .scale i:nth-child(10) { background: #7FCDBF; }
+  .ends { display: flex; justify-content: space-between; max-width: 345px; margin: 6px auto 0; font-size: 12px; color: var(--ink-faint); }
+
+  /* three tips as small round pictures in our own drawing style: cute simple objects with tiny faces (owner: no stock icons) */
+  .icons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 14px; margin: 24px auto 0; max-width: 26em; text-align: center; }
+  .icons .ic { display: block; width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(47, 82, 87, 0.14); }
+  .icons b { display: block; font-size: 15px; line-height: 1.25; color: var(--ink); margin: 0 0 4px; }
+  .icons span { display: block; font-size: 13.5px; line-height: 1.4; color: var(--ink-soft); }
+  @media (min-width: 900px) { .icons { gap: 30px 28px; } .icons .ic { width: 84px; height: 84px; } .icons b { font-size: 17px; } .icons span { font-size: 15px; } }
+  .gains { list-style: none; padding: 0; margin: 24px auto 0; display: grid; gap: 10px; text-align: left; max-width: 26em; }
+  .gains li { display: flex; gap: 12px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+  .dotmark { width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 5px var(--coral-soft); flex: none; }
+
+  .keep { margin: 34px 0 0; padding: 22px 18px 20px; border-radius: 22px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 10px 24px rgba(47, 82, 87, 0.08); text-align: center; }
+  .keep h2 { font-family: "Kalam", "Nunito", sans-serif; font-weight: 400; font-size: 28px; line-height: 1.1; margin: 0 0 6px; }
+  .app { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; margin: 14px 0 6px; }
+  .app img { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 6px 16px rgba(47, 82, 87, 0.18); }
+  .app span { font-size: 13px; font-weight: 700; }
+  .os { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); margin: 16px 0 4px; text-align: left; }
+  .steps { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6; color: var(--ink-soft); text-align: left; }
+  .steps b { color: var(--ink); }
+  button, .btn { font: inherit; font-weight: 700; font-size: 17px; padding: 15px 20px; border-radius: 999px; cursor: pointer; border: 0; background: var(--coral); color: var(--btn-text); box-shadow: 0 8px 20px var(--coral-soft); }
+  #install { display: block; width: 100%; margin: 8px 0 0; }
+  .fine { font-size: 13.5px; line-height: 1.5; color: var(--ink-faint); margin: 14px auto 0; max-width: 28em; }
+
+  .leo { display: flex; align-items: center; gap: 14px; margin: 34px auto 0; max-width: 26em; text-align: left; }
+  .ring { position: relative; flex: none; width: 64px; height: 64px; border-radius: 50%; padding: 3px; background: #FFFFFF; box-shadow: 0 6px 18px rgba(47, 82, 87, 0.18); }
+  .ring img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .leo p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+  .leo .sign { display: block; font-family: "Caveat", "Kalam", sans-serif; font-weight: 700; font-size: 25px; line-height: 1.1; color: var(--ink); margin-bottom: 4px; }
+  .foot { font-size: 13px; color: var(--ink-faint); text-align: center; margin: 36px 0 0; padding: 8px 16px calc(40px + env(safe-area-inset-bottom)); }
+  .foot a { color: inherit; }
+  @media (min-width: 900px) { .pitch { font-size: 64px; } .about { font-size: 17px; } }
+
+  /* BreathKit Lite (2026-12-08): two practices on one page; the Sleep Switch cover is a night still, so its play
+     button is drawn on top (gold) instead of the Calm Switch cover's own coral one */
+  .practice { margin: 40px 0 0; text-align: center; }
+  .practice .num-top { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--label); margin: 0 0 6px; }
+  .practice h2 { font-family: "Caveat", "Kalam", sans-serif; font-weight: 700; font-size: 46px; line-height: 1; margin: 0 0 8px; }
+  .player .cover.sleep::after { content: "▶"; position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; transform: translate(-50%, -50%); border-radius: 50%; display: flex; align-items: center; justify-content: center; padding-left: 7px; font-size: 36px; color: #2A2740; background: radial-gradient(circle at 40% 30%, #FFF4D8 0%, #F2C986 55%, #E2A75A 100%); box-shadow: 0 0 0 0 rgba(242, 201, 134, 0.5); animation: pulseGold 2.4s ease-out infinite; }
+  @keyframes pulseGold { 0% { box-shadow: 0 0 0 0 rgba(242, 201, 134, 0.5); } 100% { box-shadow: 0 0 0 26px rgba(242, 201, 134, 0); } }
+  .player.night { background: #1C1A2E; }
+  .tips { list-style: none; padding: 0; margin: 18px auto 0; display: grid; gap: 8px; max-width: 26em; text-align: left; }
+  .tips li { display: flex; gap: 12px; font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+  .tips b { color: var(--ink); }
+  .voice { display: flex; justify-content: center; gap: 8px; margin: 14px 0 0; }
+  .voice button { font-size: 14px; padding: 8px 16px; background: var(--card); color: var(--ink-soft); box-shadow: 0 0 0 1.5px var(--line); }
+  .voice button[aria-pressed="true"] { background: var(--coral); color: #fff; box-shadow: none; }
+  .voice-note { font-size: 12px; color: var(--ink-faint); margin: 6px 0 0; }
+  .desc { font-size: 15.5px; line-height: 1.5; color: var(--ink-soft); margin: 0 auto 4px; max-width: 26em; }
+  .desc b { color: var(--ink); }
+  .study { display: block; margin: 22px auto 0; max-width: 26em; padding: 12px 16px 13px; border-left: 3px solid var(--coral); border-radius: 4px 14px 14px 4px; background: var(--coral-soft); text-align: left; text-decoration: none; font-size: 14.5px; line-height: 1.45; color: var(--ink-soft); }
+  .study b { color: var(--ink); }
+  .study-src { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--label); margin-bottom: 4px; }
+  .safe { font-size: 12.5px; line-height: 1.5; color: var(--ink-faint); text-align: center; margin: 30px auto 0; max-width: 32em; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="brand"><a href="../">byleo.org</a></p>
+
+    <section class="block">
+      <div class="hello">
+        <div class="ring big"><img src="../assets/leo.jpg" width="168" height="168" alt="Leo Soloviev" /></div>
+        <p class="hi">hi, I'm Leo.</p>
+        <p class="eyebrow tight">breathwork &amp; mindset coach</p>
+      </div>
+      <h1 class="pitch">here's your BreathKit Lite.</h1>
+      <p class="about">Two of my favourite breathing practices. <b>The Calm Switch</b> for any time of day, <b>the Sleep Switch</b> for the night, or whenever you want to calm down. I guide you through both, so you can watch the screen or just close your eyes and listen.</p>
+    </section>
+
+    <section class="practice">
+      <p class="num-top">1 · any time of day</p>
+      <h2>the calm switch</h2>
+      <p class="formula"><span>5 minutes · 4–8 breathing</span></p>
+      <p class="desc">My most universal practice. It <b>takes out the stress and tension</b> and switches you into calm. A lovely way to get ready for sleep, too.</p>
+      <div class="player">
+        <video id="v1" playsinline preload="none" controlslist="nodownload noremoteplayback nofullscreen" disablepictureinpicture oncontextmenu="return false" title="The Calm Switch with Leo" hidden></video>
+        <button class="cover calm" data-for="v1" aria-label="Play the Calm Switch"><img src="../assets/poster-calm.jpg" width="540" height="960" alt="The Calm Switch: tap and breathe with me, 5 minutes" /></button>
+      </div>
+      <div class="icons">
+        <div><img class="ic" src="../assets/vig/stress.jpg" width="480" height="480" alt="A startled phone with a new message" loading="lazy" /><b>when stress builds up</b><span>A tense email, bad news, the end of a long day.</span></div>
+        <div><img class="ic" src="../assets/vig/talk.jpg" width="480" height="480" alt="A nervous speech bubble" loading="lazy" /><b>before a hard moment</b><span>A meeting, a call, a difficult conversation.</span></div>
+        <div><img class="ic" src="../assets/vig/exhale.jpg" width="480" height="480" alt="A little cloud breathing out" loading="lazy" /><b>8 feels too long?</b><span>Breathe out as long as is comfortable. It gets easier every day.</span></div>
+        <div><img class="ic" src="../assets/vig/daily.jpg" width="480" height="480" alt="A smiling sunrise" loading="lazy" /><b>once a day works best</b><span>That is how it becomes a habit.</span></div>
+      </div>
+      <a class="study" href="https://link.springer.com/article/10.1007/s12671-023-02294-2" target="_blank" rel="noopener">
+        <span class="study-src">what science says · review of 31 studies · Mindfulness, 2024</span>
+        Slowing your breath to about 6 breaths a minute <b>calms the heart rhythm and eases stress and anxiety</b>. 4–8 breathing is exactly this kind of slow breathing.
+      </a>
+    </section>
+
+    <section class="practice">
+      <p class="num-top">2 · best at night, good any time</p>
+      <h2>the sleep switch</h2>
+      <p class="formula"><span>5 minutes · 4-7-8 breathing</span></p>
+      <p class="desc">In 4, hold 7, out 8. <b>Best in bed, before sleep</b>, and just as good in the day, whenever you want to calm down.</p>
+      <div class="player night">
+        <video id="v2" playsinline preload="none" controlslist="nodownload noremoteplayback nofullscreen" disablepictureinpicture oncontextmenu="return false" title="The Sleep Switch with Leo" hidden></video>
+        <button class="cover sleep" data-for="v2" aria-label="Play the Sleep Switch"><img src="../assets/poster-sleep.jpg" width="540" height="960" alt="The Sleep Switch: tap and breathe with me, 5 minutes" /></button>
+      </div>
+      <div class="icons">
+        <div><img class="ic" src="../assets/vig/sleep.jpg" width="480" height="480" alt="A sleepy moon resting on a cloud" loading="lazy" /><b>in bed, lights off</b><span>Watch it once to learn the rhythm. Then put the phone down and just listen.</span></div>
+        <div><img class="ic" src="../assets/vig/wound.jpg" width="480" height="480" alt="A worried little kettle about to boil" loading="lazy" /><b>in the day, too</b><span>Whenever you want to calm down, it works just as well.</span></div>
+        <div><img class="ic" src="../assets/mini/clock.png" width="240" height="240" alt="A smiling alarm clock" loading="lazy" /><b>first time? 4 rounds</b><span>Build up to 8 over a month, never more.</span></div>
+        <div><img class="ic" src="../assets/mini/calm.png" width="240" height="240" alt="Calm, smiling stones" loading="lazy" /><b>hold feels too long?</b><span>Hold a little less. No strain, ever.</span></div>
+        <div><img class="ic" src="../assets/mini/voice.png" width="240" height="240" alt="A happy face with headphones" loading="lazy" /><b>when the audio ends</b><span>Keep going on your own, in your own rhythm, until you drift off.</span></div>
+        <div><img class="ic" src="../assets/vig/evening.jpg" width="480" height="480" alt="A sleepy paper lantern" loading="lazy" /><b>stronger with practice</b><span>Gentle at first, and it works better the more often you do it.</span></div>
+      </div>
+      <a class="study" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9277512/" target="_blank" rel="noopener">
+        <span class="study-src">what science says · Physiological Reports, 2022 · 43 young adults</span>
+        A few rounds of <b>4-7-8 breathing improved heart rate variability and blood pressure</b>, both signs of a calmer body.
+      </a>
+    </section>
+
+    <section class="keep" id="keep">
+      <h2>keep it on your phone</h2>
+      <p class="about">Add this page to your home screen. It shows up as <b>BreathKit Lite</b>, one tap away, like an app.</p>
+      <div class="app"><img src="icon-180.png" width="180" height="180" alt="The BreathKit Lite icon: day and night, the calm circle and the sleep triangle" /><span>BreathKit Lite</span></div>
+      <button id="install" hidden>add to my home screen</button>
+      <div id="manual">
+        <p class="os">iPhone · Safari</p>
+        <ol class="steps">
+          <li>Tap <b>Share</b> (the square with an arrow).</li>
+          <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+          <li>The name already says <b>BreathKit Lite</b>. Tap <b>Add</b>.</li>
+        </ol>
+        <p class="os">Android · Chrome</p>
+        <ol class="steps">
+          <li>Tap the <b>⋮</b> menu at the top right.</li>
+          <li>Tap <b>Add to Home screen</b> (or <b>Install app</b>) → <b>Add</b>.</li>
+        </ol>
+      </div>
+      <p class="fine" id="inapp" hidden>Opened this from Instagram or your email app? First tap <b>⋯</b> → <b>Open in browser</b>, then follow the steps.</p>
+    </section>
+
+    <div class="leo">
+      <div class="ring"><img src="../assets/leo.jpg" width="168" height="168" alt="Leo Soloviev" loading="lazy" /></div>
+      <p><span class="sign">thank you for practising with me.</span>See you soon. Leo</p>
+    </div>
+    <p class="safe">Relaxation practices, not medical advice. If you're pregnant or have a heart, blood pressure or breathing condition, check with your doctor first, and skip the hold in 4-7-8. Never practise while driving or in water. If you feel dizzy, stop and breathe normally.</p>
+  </main>
+  <p class="foot"><a href="../">byleo.org</a> · <a href="../privacy/">Privacy policy</a></p>
+<script>
+  const SRC = { v1: "calm-switch.mp4", v2: "sleep-switch.mp4" };
+  // The cover is the play button: one tap starts the practice with the normal controls (no download option).
+  document.querySelectorAll(".cover").forEach((cover) => cover.addEventListener("click", () => {
+    const v = document.getElementById(cover.dataset.for);
+    document.querySelectorAll("video").forEach((o) => { if (o !== v) o.pause(); });
+    v.src = SRC[v.id];
+    v.hidden = false;
+    v.controls = true;
+    cover.hidden = true;
+    v.play().catch(() => {});
+  }));
+  document.querySelectorAll("video").forEach((v) => v.addEventListener("dblclick", (e) => e.preventDefault()));
+  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) document.getElementById("keep").hidden = true;
+  if (/Instagram|FBAN|FBAV|GSA\//i.test(navigator.userAgent)) document.getElementById("inapp").hidden = false;
+  let deferred = null;
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; document.getElementById("install").hidden = false; });
+  document.getElementById("install").addEventListener("click", async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    await deferred.userChoice.catch(() => {});
+    deferred = null;
+    document.getElementById("install").hidden = true;
+  });
+</script>
+<script src="../assets/bubbles.js" defer></script>
+</body>
+</html>

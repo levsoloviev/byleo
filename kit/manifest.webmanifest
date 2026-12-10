@@ -1,0 +1,2 @@
+{ "name": "BreathKit Lite", "short_name": "BreathKit", "start_url": "/kit/", "display": "standalone", "background_color": "#FAF6F0", "theme_color": "#FAF6F0",
+  "icons": [ { "src": "/kit/icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "/kit/icon-512.png", "sizes": "512x512", "type": "image/png" } ] }
