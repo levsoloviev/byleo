@@ -1,33 +1,92 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Privacy policy · byleo.org</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#FAF6F0" />
 <style>
-  body { margin: 0; background: #2A2740; color: #F2E9D6; font-family: "Nunito", system-ui, sans-serif; line-height: 1.6; }
-  main { max-width: 640px; margin: 0 auto; padding: 32px 16px 48px; }
-  h1 { font-size: 28px; } h2 { font-size: 18px; margin-top: 28px; }
-  p, li { color: rgba(242, 233, 214, 0.8); font-size: 15px; }
-  a { color: inherit; }
+@font-face { font-family: "Caveat"; font-weight: 700; font-display: swap; src: url("../assets/fonts/caveat-700.woff2") format("woff2"); }
+@font-face { font-family: "Kalam"; font-weight: 400; font-display: swap; src: url("../assets/fonts/kalam-400.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 400; font-display: swap; src: url("../assets/fonts/nunito-400.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-display: swap; src: url("../assets/fonts/nunito-700.woff2") format("woff2"); }
+  /* byleo.org privacy policy (draft 2026-12-08), in the look of the BreathKit Lite pages: sand, plum ink, coral */
+  :root { --sand: #FAF6F0; --sand-2: #F1EADF; --card: #FFFFFF; --ink: #2B2230; --ink-soft: rgba(43, 34, 48, 0.84); --ink-faint: rgba(43, 34, 48, 0.58); --line: rgba(43, 34, 48, 0.12); --coral: #E25A44; --label: #C24A35; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(ellipse at 50% 0%, var(--sand) 0%, var(--sand-2) 70%) fixed; background-color: var(--sand); color: var(--ink); font-family: "Nunito", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
+  .brand { font-family: "Kalam", sans-serif; font-size: 20px; color: var(--ink-faint); text-align: center; margin: 2px 0 0; }
+  .brand a { color: inherit; text-decoration: none; }
+  h1 { font-family: "Caveat", "Kalam", sans-serif; font-weight: 700; font-size: 52px; line-height: 1; text-align: center; margin: 26px 0 6px; }
+  .updated { font-size: 13px; color: var(--ink-faint); text-align: center; margin: 0 0 22px; }
+  .short { background: var(--card); border-radius: 20px; padding: 16px 18px; box-shadow: 0 0 0 2px rgba(226, 90, 68, 0.25), 0 6px 18px rgba(47, 82, 87, 0.07); margin: 0 0 26px; }
+  .short b.t { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--label); margin-bottom: 6px; }
+  h2 { font-family: "Kalam", sans-serif; font-weight: 400; font-size: 24px; line-height: 1.15; margin: 26px 0 6px; }
+  p, li { font-size: 15.5px; line-height: 1.6; color: var(--ink-soft); }
+  p { margin: 0 0 10px; }
+  ul { margin: 0 0 10px; padding-left: 20px; }
+  b { color: var(--ink); }
+  a { color: var(--label); }
+  .back { display: inline-block; margin-top: 26px; font-weight: 700; color: var(--ink); text-decoration: none; }
+  .foot { font-size: 13px; color: var(--ink-faint); text-align: center; margin: 30px 0 0; }
 </style>
 </head>
 <body>
 <main>
-  <!-- DRAFT — to be reviewed by the site owner before going live -->
-  <h1>Privacy policy</h1>
-  <p>This page explains what happens to your details when you sign up on byleo.org.</p>
-  <h2>What we collect</h2>
-  <p>Only your email address, when you enter it in a sign-up form.</p>
-  <h2>Why</h2>
-  <p>To send you what you asked for (for example, the free Calm Switch practice) and, now and then, short emails with practical tips for calm, focus and better rest.</p>
-  <h2>Who processes it</h2>
-  <p>Emails are stored and sent with systeme.io, our email and course platform. We don't sell or share your email with anyone else.</p>
-  <h2>Your choices</h2>
-  <p>Every email has an unsubscribe link. You can also ask us to delete your details at any time — just write to <a href="mailto:leo@byleo.org">leo@byleo.org</a>.</p>
-  <h2>Contact</h2>
-  <p>Leo Soloviev · <a href="mailto:leo@byleo.org">leo@byleo.org</a> · byleo.org</p>
-  <p><a href="../">← back</a></p>
+  <p class="brand"><a href="../">byleo.org</a></p>
+  <h1>privacy policy</h1>
+  <p class="updated">Last updated: 8 December 2026</p>
+
+  <div class="short">
+    <b class="t">in short</b>
+    <p>I only ask for your <b>email address</b>, to send you BreathKit Lite and, now and then, short breathing tips. I never sell or share it. You can unsubscribe in one click, or ask me to delete your details at any time.</p>
+  </div>
+
+  <h2>who I am</h2>
+  <p>This website, byleo.org, is run by Leo Soloviev, breathwork and mindset coach, based in the United Kingdom. I am responsible for your personal data here. Contact: <a href="mailto:leo@byleo.org">leo@byleo.org</a>.</p>
+
+  <h2>what I collect</h2>
+  <ul>
+    <li><b>Your email address</b>, when you type it into the sign-up form.</li>
+    <li><b>Basic email activity</b> from my email platform, such as whether an email was delivered or opened and whether you unsubscribed.</li>
+    <li><b>Comments</b>, only if you choose to leave one on a page that has comments: the name you enter and your comment, which are shown publicly.</li>
+  </ul>
+  <p>I don't ask for any health information, and these pages use <b>no advertising or analytics cookies and no tracking pixels</b>. Fonts and videos are served from this site itself, not from third parties.</p>
+
+  <h2>why, and on what basis</h2>
+  <ul>
+    <li>To send you <b>BreathKit Lite</b>, which you asked for, and occasional short emails with breathing tips and news about my courses. The basis is your <b>consent</b>, which you can withdraw at any time.</li>
+    <li>To keep the site and the form safe from spam and abuse. The basis is my <b>legitimate interest</b> in running a secure website.</li>
+  </ul>
+
+  <h2>who helps me</h2>
+  <p>A few trusted services process data on my behalf, only for the purposes above:</p>
+  <ul>
+    <li><b>systeme.io</b> (France): stores your email address and sends my emails.</li>
+    <li><b>Cloudflare</b>: passes the sign-up form on to systeme.io and protects it from spam.</li>
+    <li><b>GitHub Pages</b>: hosts this website. Like any web host, it may briefly log technical data such as your IP address for security.</li>
+  </ul>
+  <p>Some of these providers may process data outside the UK and the EU. Where they do, they use the safeguards required by UK and EU data protection law, such as standard contractual clauses.</p>
+
+  <h2>how long I keep it</h2>
+  <p>I keep your email address for as long as you stay subscribed. When you unsubscribe or ask me to delete it, it is removed from my mailing list.</p>
+
+  <h2>your rights</h2>
+  <p>Under UK and EU data protection law (the GDPR) you can ask to see, correct or delete the data I hold about you, object to how I use it, or ask for a copy. Every email has an <b>unsubscribe</b> link. For anything else, write to <a href="mailto:leo@byleo.org">leo@byleo.org</a>. If you are unhappy with how I handle your data, you can complain to the UK Information Commissioner's Office (<a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>).</p>
+
+  <h2>children</h2>
+  <p>This website and my emails are meant for adults. Please don't sign up if you are under 16.</p>
+
+  <h2>about the practices</h2>
+  <p>The breathing practices on this website are for relaxation and general wellbeing. They are not medical advice and do not replace advice from your doctor.</p>
+
+  <h2>changes</h2>
+  <p>If I change this policy, I will update it on this page and change the date at the top.</p>
+
+  <a class="back" href="../">← back to byleo.org</a>
+  <p class="foot">byleo.org</p>
 </main>
+<script src="../assets/bubbles.js" defer></script>
 </body>
 </html>
