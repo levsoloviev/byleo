@@ -39,13 +39,13 @@
   h1 { font-size: 34px; font-weight: 300; line-height: 1.12; letter-spacing: -.02em; margin: 10px 0 8px; }
   .sub { color: var(--mute); font-size: 15px; line-height: 1.5; margin: 0; max-width: 300px; text-wrap: balance; }
   .list { position: relative; margin: 34px 0 30px; border-top: 1px solid var(--faint); }
-  .list > div { padding: 15px 0 16px; border-bottom: 1px solid var(--faint); }
+  .list > div { padding: 14px 0 13px; border-bottom: 1px solid var(--faint); }
   .list .hd { display: flex; align-items: baseline; justify-content: space-between; }
   .list b { font-weight: 300; font-size: 22px; letter-spacing: .02em; text-transform: uppercase; }
   .list span { font-size: 12px; color: var(--mute); text-align: right; line-height: 1.35; }
   /* one proof line per technique (Leo 2026-12-11): the strongest fact from the app, so the list sells */
-  .list p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; color: rgba(244,241,236,.8); text-wrap: pretty; }
-  .list p em { font-style: normal; color: #F7E3B0; }
+  .list p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .list p em { font-style: normal; color: rgba(247,227,176,.85); }
   form { position: relative; display: flex; flex-direction: column; gap: 10px; }
   input { font: inherit; font-size: 16px; font-weight: 400; padding: 16px 20px; border-radius: 40px; border: 1px solid var(--faint); background: rgba(255,255,255,.06); color: var(--fg); text-align: center; outline: none; }
   input:focus { border-color: rgba(244,241,236,.5); }
@@ -121,9 +121,9 @@
     <p class="sub">3 breathing techniques to fall asleep faster. One for each reason you’re still awake.</p>
   </section>
   <div class="list">
-    <div><div class="hd"><b>Coherent</b><span>heart racing?</span></div><p>The rhythm your heart wants before sleep. A review of <em>31 studies</em> found it eases stress and anxiety.</p></div>
-    <div><div class="hd"><b>4-8</b><span>body tense?</span></div><p>Your body already knows this one: <em>the long breath out</em> you let go when you finally sink into bed.</p></div>
-    <div><div class="hd"><b>4-7-8</b><span>thoughts racing?</span></div><p>Dr Andrew Weil calls it <em>“a natural tranquilizer for the nervous system”</em>.</p></div>
+    <div><div class="hd"><b>Coherent</b><span>heart racing?</span></div><p>The rhythm your heart wants · <em>31 studies</em></p></div>
+    <div><div class="hd"><b>4-8</b><span>body tense?</span></div><p>The <em>long breath out</em> as you sink into bed</p></div>
+    <div><div class="hd"><b>4-7-8</b><span>thoughts racing?</span></div><p><em>“A natural tranquilizer”</em> · Dr Andrew Weil</p></div>
   </div>
   <!-- Live 2026-12-11: email -> byleo signup worker (Cloudflare) -> systeme.io contact + tag "general" -> rule sends the Sleep Switch welcome email; the page then opens the app -->
   <div class="gift">+ in your inbox: my <b>3 a.m. guide</b><br>how to fall back asleep when you wake up at night</div>
