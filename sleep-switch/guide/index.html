@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 3 a.m. guide · Sleep Switch</title>
+<meta name="theme-color" content="#060A14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* The 3 a.m. guide v2 (Leo 2026-12-11): the Sleep Switch app interface (moon theme, Manrope, thin type),
+     a photo for every tip (people + night nature, Unsplash), every tip leads into one of the 3 techniques with a link into the app */
+  :root { --fg: #F4F1EC; --mute: rgba(244,241,236,0.58); --faint: rgba(244,241,236,0.13); --card: #0A1020; --gold: #F7E3B0;
+          --c1: #C9D6F2; --c2: #A8DCE8; --c3: #CFC3F2; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #060A14; }
+  body { color: var(--fg); font-family: Manrope, Inter, -apple-system, system-ui, sans-serif; font-weight: 300; -webkit-font-smoothing: antialiased; }
+  main { position: relative; max-width: 480px; margin: 0 auto; padding: 0 18px 48px; overflow: hidden; }
+  #stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  a { color: inherit; }
+
+  /* photo cards */
+  .ph { position: relative; border-radius: 26px; overflow: hidden; background: var(--card); }
+  .ph img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) brightness(.82) contrast(1.05); }
+  .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,20,0) 35%, rgba(6,10,20,.88) 100%), linear-gradient(180deg, rgba(42,61,107,.25), rgba(42,61,107,.25)); }
+  .ph .lab { position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 1; }
+  .cap { font-size: 10.5px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+
+  /* hero */
+  .hero { margin-top: 18px; height: 520px; }
+  .hero img { filter: saturate(.95) brightness(1.15) contrast(1.05); transform: scale(1.35); transform-origin: 50% 100%; }
+  .hero h1 { font-size: 36px; text-wrap: balance; font-weight: 300; line-height: 1.06; letter-spacing: -.02em; margin: 8px 0 10px; }
+  .hero p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(244,241,236,.8); max-width: 330px; }
+  .moon { position: absolute; right: 20px; top: 20px; z-index: 1; }
+
+  /* intro + key */
+  .intro { position: relative; margin: 26px 4px 0; font-size: 16px; line-height: 1.6; color: rgba(244,241,236,.82); }
+  .intro b { color: var(--fg); font-weight: 500; }
+  .key { position: relative; margin: 24px 0 0; padding: 4px 18px; border-radius: 22px; background: var(--card); border: 1px solid var(--faint); }
+  .key .cap { padding: 16px 0 6px; }
+  .key .now { margin: 16px 0 2px; padding: 12px 14px; border-radius: 14px; background: rgba(247,227,176,.08); border: 1px dashed rgba(247,227,176,.35); font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.8); }
+  .key .now b { display: block; color: var(--gold); font-weight: 500; }
+  .key a { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 14px 0; border-top: 1px solid var(--faint); text-decoration: none; }
+  .key a:first-of-type { border-top: 0; }
+  .key a span { font-size: 13px; color: var(--mute); }
+  .key a b { font-weight: 300; font-size: 20px; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+  .key a b::after { content: " ›"; color: var(--mute); }
+
+  /* sections */
+  .sec { position: relative; margin: 46px 4px 14px; display: flex; align-items: center; gap: 12px; }
+  .sec::after { content: ""; flex: 1; height: 1px; background: var(--faint); }
+
+  /* tips */
+  .tip { position: relative; margin-top: 16px; border-radius: 26px; background: var(--card); border: 1px solid var(--faint); overflow: hidden; }
+  .tip .ph { height: 240px; border-radius: 0; }
+  .tip .lab .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(244,241,236,.7); font-size: 12px; font-weight: 500; margin-bottom: 10px; }
+  .tip h2 { margin: 0; text-wrap: balance; font-size: 25px; font-weight: 300; letter-spacing: -.01em; line-height: 1.15; }
+  .body { padding: 18px 20px 20px; }
+  .body p { margin: 0; font-size: 15px; line-height: 1.62; color: rgba(244,241,236,.8); }
+  .body p b { color: var(--fg); font-weight: 500; }
+  .res { margin-top: 14px; font-size: 12px; line-height: 1.5; color: var(--mute); padding-left: 12px; border-left: 2px solid var(--faint); }
+  .res i { font-style: normal; color: rgba(244,241,236,.8); font-weight: 500; }
+  /* the technique each tip leads into */
+  .tech { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 13px 16px; border-radius: 18px; text-decoration: none; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 18%, transparent), rgba(255,255,255,.03)); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+  .tech .if { flex: 1; font-size: 13px; line-height: 1.4; color: var(--mute); }
+  .tech .if b { display: block; color: var(--fg); font-weight: 500; font-size: 15px; margin-top: 2px; }
+  .tech .go { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(244,241,236,.55); display: grid; place-items: center; }
+  .tech .go::before { content: ""; border-left: 9px solid var(--fg); border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 3px; }
+
+  /* end */
+  .end { margin-top: 46px; height: 420px; }
+  .end h3 { margin: 6px 0 8px; font-size: 30px; font-weight: 300; line-height: 1.1; }
+  .end p { margin: 0 0 16px; font-size: 14.5px; line-height: 1.5; color: rgba(244,241,236,.8); }
+  .btn { display: block; text-align: center; padding: 16px 0; border-radius: 40px; background: var(--fg); color: #000; font-weight: 500; font-size: 15px; letter-spacing: .04em; text-decoration: none; }
+  .bye { position: relative; text-align: center; margin: 34px 0 0; font-size: 15px; line-height: 1.6; color: rgba(244,241,236,.8); }
+  .bye .sig { margin-top: 8px; font-size: 24px; font-weight: 300; color: var(--fg); }
+  .note { position: relative; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--faint); font-size: 11.5px; line-height: 1.6; color: rgba(244,241,236,.42); }
+  footer { position: relative; margin-top: 16px; text-align: center; font-size: 11.5px; color: rgba(244,241,236,.42); }
+  @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .tip, .key, .end { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <svg id="stars" viewBox="0 0 400 4000" preserveAspectRatio="xMidYMid slice"></svg>
+
+  <div class="ph hero">
+    <img src="img/hero.jpg" alt="" style="object-position:50% 60%">
+    <svg class="moon" width="28" height="28" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="#F7E3B0" opacity=".9"/><circle cx="18" cy="9" r="9" fill="#0B1222"/></svg>
+    <div class="lab">
+      <div class="cap" style="line-height:1.7">Leo Soloviev · Sleep Switch<br>the 3 a.m. guide</div>
+      <h1>Woke up at night? Fall back asleep.</h1>
+      <p>7 simple things that work, each backed by research, and the technique to use with each one.</p>
+    </div>
+  </div>
+
+  <p class="intro">First, the good news: <b>waking up in the night is normal.</b> Everyone wakes a few times a night, most of us just don't remember it. The trouble starts when the mind switches on and turns a short wake-up into an hour. Everything here has one goal: <b>keep the mind from switching on.</b></p>
+
+  <div class="key">
+    <div class="now"><b>Reading this in bed right now?</b> Stop here. Brightness down, pick one technique below, breathe. Read the rest tomorrow.</div>
+    <div class="cap">which technique tonight</div>
+    <a href="../app/#setup-coherent" style="color:var(--c1)"><span>heart pounding</span><b>Coherent</b></a>
+    <a href="../app/#setup-b48" style="color:var(--c2)"><span>body tense</span><b>4-8</b></a>
+    <a href="../app/#setup-b478" style="color:var(--c3)"><span>thoughts racing</span><b>4-7-8</b></a>
+  </div>
+
+  <div class="sec"><span class="cap">when you wake up</span></div>
+
+  <div class="tip" style="--c: var(--c3)">
+    <div class="ph"><img src="img/clock.jpg" alt=""><div class="lab"><div class="num">1</div><h2>Don't look at the clock</h2></div></div>
+    <div class="body">
+      <p>The moment you see “3:12”, you start counting how many hours are left, and the worry wakes you up even more. <b>Turn the clock away from the bed</b> before you sleep, and put your phone face down: it's a clock too.</p>
+      <div class="res"><i>Research:</i> people who could watch a clock took longer to fall asleep and worried more than those who couldn't. Tang, Schmidt &amp; Harvey, J. Behav. Ther. Exp. Psychiatry, 2007</div>
+      <a class="tech" href="../app/#setup-b478"><div class="if">Already looked, and the mind is counting hours?<b>4-7-8 · 4 rounds</b></div><div class="go"></div></a>
+    </div>
+  </div>
+
+  <div class="tip" style="--c: var(--c1)">
+    <div class="ph"><img src="img/phone.jpg" alt="" style="object-position:50% 40%"><div class="lab"><div class="num">2</div><h2>Keep the light low</h2></div></div>
+    <div class="body">
+      <p>No ceiling light, no scrolling. Bright light tells your brain it's morning. Going to the bathroom? Use a night light, not the big light. Sleep Switch is made for this: <b>turn the brightness all the way down</b> and the screen is almost black, with one soft dot of light.</p>
+      <div class="res"><i>Research:</i> ordinary room light before bed delayed melatonin, the hormone that makes you sleepy, in 99% of people tested. Gooley et al., J. Clin. Endocrinol. Metab., 2011</div>
+      <a class="tech" href="../app/#setup-coherent"><div class="if">Heart pounding after a dream or a noise?<b>Coherent · 5 min</b></div><div class="go"></div></a>
+    </div>
+  </div>
+
+  <div class="tip" style="--c: var(--c2)">
+    <div class="ph"><img src="img/lake.jpg" alt=""><div class="lab"><div class="num">3</div><h2>Breathe out longer than you breathe in</h2></div></div>
+    <div class="body">
+      <p>This is the core of it. <b>In through the nose for 4, out slowly for 8.</b> The long out-breath is the body's own brake: the heartbeat slows and the muscles let go. Don't count how many rounds are left, just follow the light.</p>
+      <div class="res"><i>Research:</i> a review of 15 studies found that slow breathing calms the heart rhythm and the nervous system and brings relaxation and less anxiety. Zaccaro et al., Frontiers in Human Neuroscience, 2018</div>
+      <a class="tech" href="../app/#setup-b48"><div class="if">Body tense, can't get comfortable?<b>4-8 · 5 min</b></div><div class="go"></div></a>
+    </div>
+  </div>
+
+  <div class="tip" style="--c: var(--c1)">
+    <div class="ph"><img src="img/pillow.jpg" alt=""><div class="lab"><div class="num">4</div><h2>Stop trying to sleep</h2></div></div>
+    <div class="body">
+      <p>Sleep is like a cat: the more you chase it, the further it runs. Tell yourself, <b>“I'm just going to rest here, awake.”</b> Lie still, eyes closed, and let the effort go. Sleep usually comes on its own once you stop calling it.</p>
+      <div class="res"><i>Research:</i> people told to lie awake on purpose felt less pressure and less effort around falling asleep. Broomfield &amp; Espie, Behav. Cogn. Psychother., 2003</div>
+      <a class="tech" href="../app/#setup-coherent"><div class="if">Want to rest without a goal?<b>Coherent · 10 min, eyes closed</b></div><div class="go"></div></a>
+    </div>
+  </div>
+
+  <div class="sec"><span class="cap">still awake?</span></div>
+
+  <div class="tip" style="--c: var(--c1)">
+    <div class="ph"><img src="img/window.jpg" alt=""><div class="lab"><div class="num">5</div><h2>Get up, then come back</h2></div></div>
+    <div class="body">
+      <p>Wide awake, or getting annoyed? That's usually about 20 minutes, but don't check. <b>Get up and go to another room.</b> Dim light, something calm and dull: a paper book, folding laundry, breathing. No screens. Go back to bed only when your eyes feel heavy. Your bed stays a place for sleep, not for lying awake.</p>
+      <div class="res"><i>Research:</i> this is “stimulus control”, one of the methods the American Academy of Sleep Medicine recommends for long-term insomnia. Edinger et al., J. Clin. Sleep Med., 2021</div>
+      <a class="tech" href="../app/#setup-coherent"><div class="if">Sitting up in the other room?<b>Coherent · 10 min</b></div><div class="go"></div></a>
+    </div>
+  </div>
+
+  <div class="sec"><span class="cap">before you go to bed</span></div>
+
+  <div class="tip" style="--c: var(--c3)">
+    <div class="ph"><img src="img/writing.jpg" alt=""><div class="lab"><div class="num">6</div><h2>Write tomorrow's to-do list</h2></div></div>
+    <div class="body">
+      <p>Tonight, five minutes before bed, write down everything you need to do tomorrow. Paper, not your phone. <b>The list holds it, so your head doesn't have to</b> at 3 a.m.</p>
+      <div class="res"><i>Research:</i> people who wrote a to-do list for 5 minutes fell asleep about 9 minutes faster than those who wrote about what they'd already done. Scullin et al., J. Exp. Psychol. Gen., 2018</div>
+      <a class="tech" href="../app/#setup-b478"><div class="if">List done, lights out?<b>4-7-8 · 4 rounds</b></div><div class="go"></div></a>
+    </div>
+  </div>
+
+  <div class="tip" style="--c: var(--c2)">
+    <div class="ph"><img src="img/drink.jpg" alt=""><div class="lab"><div class="num">7</div><h2>Skip the evening drink</h2></div></div>
+    <div class="body">
+      <p>A glass of wine helps you drop off, then <b>wakes you up in the second half of the night.</b> If you often wake at 2 or 3 a.m., try a week of caffeine-free herbal tea instead and see what changes. <b>Same for coffee: keep it to the morning.</b></p>
+      <div class="res"><i>Research:</i> a review of 27 studies: alcohol deepens the first half of the night and disrupts the second half. Ebrahim et al., Alcohol Clin. Exp. Res., 2013. And a strong dose of caffeine (about 4 cups of coffee) taken 6 hours before bed still cut sleep by more than an hour. Drake et al., J. Clin. Sleep Med., 2013</div>
+      <a class="tech" href="../app/#setup-b48"><div class="if">Winding down without the glass?<b>4-8 · 5 min in bed</b></div><div class="go"></div></a>
+    </div>
+  </div>
+
+  <div class="ph end">
+    <img src="img/moon.jpg" alt="">
+    <div class="lab">
+      <div class="cap">tonight</div>
+      <h3>Keep Sleep Switch<br>by your bed</h3>
+      <p>Brightness down, pick the one that fits, follow the light. Then put the phone face down and let sleep come.</p>
+      <a class="btn" href="../app/">Open Sleep Switch</a>
+    </div>
+  </div>
+
+  <div class="bye">Take care of yourself,<br>and sleep well.<div class="sig">Leo</div></div>
+
+  <div class="note">This guide is for general wellbeing, not medical advice. If you've slept badly at least 3 nights a week for 3 months, talk to your doctor: the first-choice treatment for long-term insomnia is a short course of CBT-I (cognitive behavioural therapy for insomnia), recommended by the American College of Physicians (Qaseem et al., Ann. Intern. Med., 2016). If you're pregnant or have a heart, lung or blood pressure condition, check with your doctor before breath holds such as 4-7-8. Photos: Unsplash.</div>
+  <footer>Leo Soloviev · byleo.org</footer>
+</main>
+<script>
+  (function () { let s = 5, out = ''; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 220; i++) out += `<circle cx="${(r() * 400).toFixed(1)}" cy="${(r() * 4000).toFixed(1)}" r="${(0.5 + r() * 0.9).toFixed(2)}" fill="#fff" opacity="${(0.1 + r() * 0.35).toFixed(2)}"/>`;
+    document.getElementById('stars').innerHTML = out; })();
+</script>
+</body>
+</html>
