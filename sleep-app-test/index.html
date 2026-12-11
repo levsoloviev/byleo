@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sleep Breathing · free app</title>
+<meta name="description" content="A free breathing app for sleep: coherent breathing, 4-8 and 4-7-8. Set your time, press begin, breathe.">
+<meta name="theme-color" content="#060A14">
+<link rel="icon" href="app/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* v2 (Leo 2026-12-11): same minimal black look as the app */
+  :root { --fg: #F4F1EC; --mute: rgba(244,241,236,0.55); --faint: rgba(244,241,236,0.14); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #060A14; }
+  body { color: var(--fg); font-family: Manrope, Inter, -apple-system, system-ui, sans-serif; font-weight: 300; }
+  main { position: relative; max-width: 460px; margin: 0 auto; padding: 0 22px 40px; overflow: hidden; }
+  .glow { position: absolute; left: -40%; right: -40%; top: -10%; height: 640px; background: radial-gradient(50% 55% at 50% 45%, #C9D6F2 0%, #2A3D6B 42%, #060A14 80%); opacity: .9; pointer-events: none; }
+  .top { position: relative; height: 470px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; }
+  .ring { position: absolute; top: 70px; width: 230px; height: 230px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.8); }
+  .dot { position: absolute; top: 175px; left: calc(50% - 121px); width: 14px; height: 14px; border-radius: 50%; background: #F7E3B0; box-shadow: 0 0 24px 10px rgba(247,227,176,.5); }
+  .cap { font-size: 11px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+  h1 { font-size: 34px; font-weight: 300; line-height: 1.12; letter-spacing: -.02em; margin: 10px 0 8px; }
+  .sub { color: var(--mute); font-size: 15px; line-height: 1.5; margin: 0; max-width: 330px; }
+  .list { position: relative; margin: 34px 0 30px; border-top: 1px solid var(--faint); }
+  .list div { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--faint); }
+  .list b { font-weight: 300; font-size: 22px; letter-spacing: .02em; text-transform: uppercase; }
+  .list span { font-size: 12px; color: var(--mute); text-align: right; max-width: 52%; line-height: 1.35; }
+  form { position: relative; display: flex; flex-direction: column; gap: 10px; }
+  input { font: inherit; font-size: 16px; font-weight: 400; padding: 16px 20px; border-radius: 40px; border: 1px solid var(--faint); background: rgba(255,255,255,.06); color: var(--fg); text-align: center; outline: none; }
+  input:focus { border-color: rgba(244,241,236,.5); }
+  input::placeholder { color: rgba(244,241,236,.4); }
+  button { font: inherit; font-size: 15px; font-weight: 500; letter-spacing: .04em; color: #000; background: var(--fg); border: 0; border-radius: 40px; padding: 16px 0; cursor: pointer; }
+  .small { position: relative; color: var(--mute); font-size: 12px; text-align: center; margin-top: 14px; line-height: 1.5; }
+  .stats { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin: 34px 0 6px; }
+  .stats b { display: block; font-size: 26px; font-weight: 300; }
+  .stats span { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  .leo { position: relative; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--faint); color: var(--mute); font-size: 13px; line-height: 1.55; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <div class="glow"></div>
+  <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 400 1400" preserveAspectRatio="xMidYMid slice"><circle cx="97.3" cy="211.7" r="0.87" fill="#fff" opacity="0.28"/><circle cx="194.6" cy="423.4" r="1.24" fill="#fff" opacity="0.41"/><circle cx="291.9" cy="635.1" r="0.51" fill="#fff" opacity="0.54"/><circle cx="389.2" cy="846.8" r="0.88" fill="#fff" opacity="0.22"/><circle cx="86.5" cy="1058.5" r="1.25" fill="#fff" opacity="0.35"/><circle cx="183.8" cy="1270.2" r="0.52" fill="#fff" opacity="0.48"/><circle cx="281.1" cy="81.9" r="0.89" fill="#fff" opacity="0.16"/><circle cx="378.4" cy="293.6" r="1.26" fill="#fff" opacity="0.29"/><circle cx="75.7" cy="505.3" r="0.53" fill="#fff" opacity="0.42"/><circle cx="173.0" cy="717.0" r="0.90" fill="#fff" opacity="0.55"/><circle cx="270.3" cy="928.7" r="1.27" fill="#fff" opacity="0.23"/><circle cx="367.6" cy="1140.4" r="0.54" fill="#fff" opacity="0.36"/><circle cx="64.9" cy="1352.1" r="0.91" fill="#fff" opacity="0.49"/><circle cx="162.2" cy="163.8" r="1.28" fill="#fff" opacity="0.17"/><circle cx="259.5" cy="375.5" r="0.55" fill="#fff" opacity="0.30"/><circle cx="356.8" cy="587.2" r="0.92" fill="#fff" opacity="0.43"/><circle cx="54.1" cy="798.9" r="1.29" fill="#fff" opacity="0.56"/><circle cx="151.4" cy="1010.6" r="0.56" fill="#fff" opacity="0.24"/><circle cx="248.7" cy="1222.3" r="0.93" fill="#fff" opacity="0.37"/><circle cx="346.0" cy="34.0" r="1.30" fill="#fff" opacity="0.50"/><circle cx="43.3" cy="245.7" r="0.57" fill="#fff" opacity="0.18"/><circle cx="140.6" cy="457.4" r="0.94" fill="#fff" opacity="0.31"/><circle cx="237.9" cy="669.1" r="1.31" fill="#fff" opacity="0.44"/><circle cx="335.2" cy="880.8" r="0.58" fill="#fff" opacity="0.57"/><circle cx="32.5" cy="1092.5" r="0.95" fill="#fff" opacity="0.25"/><circle cx="129.8" cy="1304.2" r="1.32" fill="#fff" opacity="0.38"/><circle cx="227.1" cy="115.9" r="0.59" fill="#fff" opacity="0.51"/><circle cx="324.4" cy="327.6" r="0.96" fill="#fff" opacity="0.19"/><circle cx="21.7" cy="539.3" r="1.33" fill="#fff" opacity="0.32"/><circle cx="119.0" cy="751.0" r="0.60" fill="#fff" opacity="0.45"/><circle cx="216.3" cy="962.7" r="0.97" fill="#fff" opacity="0.58"/><circle cx="313.6" cy="1174.4" r="1.34" fill="#fff" opacity="0.26"/><circle cx="10.9" cy="1386.1" r="0.61" fill="#fff" opacity="0.39"/><circle cx="108.2" cy="197.8" r="0.98" fill="#fff" opacity="0.52"/><circle cx="205.5" cy="409.5" r="1.35" fill="#fff" opacity="0.20"/><circle cx="302.8" cy="621.2" r="0.62" fill="#fff" opacity="0.33"/><circle cx="0.1" cy="832.9" r="0.99" fill="#fff" opacity="0.46"/><circle cx="97.4" cy="1044.6" r="1.36" fill="#fff" opacity="0.59"/><circle cx="194.7" cy="1256.3" r="0.63" fill="#fff" opacity="0.27"/><circle cx="292.0" cy="68.0" r="1.00" fill="#fff" opacity="0.40"/><circle cx="389.3" cy="279.7" r="1.37" fill="#fff" opacity="0.53"/><circle cx="86.6" cy="491.4" r="0.64" fill="#fff" opacity="0.21"/><circle cx="183.9" cy="703.1" r="1.01" fill="#fff" opacity="0.34"/><circle cx="281.2" cy="914.8" r="1.38" fill="#fff" opacity="0.47"/><circle cx="378.5" cy="1126.5" r="0.65" fill="#fff" opacity="0.15"/><circle cx="75.8" cy="1338.2" r="1.02" fill="#fff" opacity="0.28"/><circle cx="173.1" cy="149.9" r="1.39" fill="#fff" opacity="0.41"/><circle cx="270.4" cy="361.6" r="0.66" fill="#fff" opacity="0.54"/><circle cx="367.7" cy="573.3" r="1.03" fill="#fff" opacity="0.22"/><circle cx="65.0" cy="785.0" r="1.40" fill="#fff" opacity="0.35"/><circle cx="162.3" cy="996.7" r="0.67" fill="#fff" opacity="0.48"/><circle cx="259.6" cy="1208.4" r="1.04" fill="#fff" opacity="0.16"/><circle cx="356.9" cy="20.1" r="1.41" fill="#fff" opacity="0.29"/><circle cx="54.2" cy="231.8" r="0.68" fill="#fff" opacity="0.42"/><circle cx="151.5" cy="443.5" r="1.05" fill="#fff" opacity="0.55"/><circle cx="248.8" cy="655.2" r="1.42" fill="#fff" opacity="0.23"/><circle cx="346.1" cy="866.9" r="0.69" fill="#fff" opacity="0.36"/><circle cx="43.4" cy="1078.6" r="1.06" fill="#fff" opacity="0.49"/><circle cx="140.7" cy="1290.3" r="1.43" fill="#fff" opacity="0.17"/><circle cx="238.0" cy="102.0" r="0.70" fill="#fff" opacity="0.30"/><circle cx="335.3" cy="313.7" r="1.07" fill="#fff" opacity="0.43"/><circle cx="32.6" cy="525.4" r="1.44" fill="#fff" opacity="0.56"/><circle cx="129.9" cy="737.1" r="0.71" fill="#fff" opacity="0.24"/><circle cx="227.2" cy="948.8" r="1.08" fill="#fff" opacity="0.37"/><circle cx="324.5" cy="1160.5" r="1.45" fill="#fff" opacity="0.50"/><circle cx="21.8" cy="1372.2" r="0.72" fill="#fff" opacity="0.18"/><circle cx="119.1" cy="183.9" r="1.09" fill="#fff" opacity="0.31"/><circle cx="216.4" cy="395.6" r="1.46" fill="#fff" opacity="0.44"/><circle cx="313.7" cy="607.3" r="0.73" fill="#fff" opacity="0.57"/><circle cx="11.0" cy="819.0" r="1.10" fill="#fff" opacity="0.25"/><circle cx="108.3" cy="1030.7" r="1.47" fill="#fff" opacity="0.38"/><circle cx="205.6" cy="1242.4" r="0.74" fill="#fff" opacity="0.51"/><circle cx="302.9" cy="54.1" r="1.11" fill="#fff" opacity="0.19"/><circle cx="0.2" cy="265.8" r="1.48" fill="#fff" opacity="0.32"/><circle cx="97.5" cy="477.5" r="0.75" fill="#fff" opacity="0.45"/><circle cx="194.8" cy="689.2" r="1.12" fill="#fff" opacity="0.58"/><circle cx="292.1" cy="900.9" r="1.49" fill="#fff" opacity="0.26"/><circle cx="389.4" cy="1112.6" r="0.76" fill="#fff" opacity="0.39"/><circle cx="86.7" cy="1324.3" r="1.13" fill="#fff" opacity="0.52"/></svg>
+  <svg width="28" height="28" viewBox="0 0 26 26" style="position:absolute;right:24px;top:28px"><circle cx="13" cy="13" r="10" fill="#F7E3B0" opacity=".9"/><circle cx="18" cy="9" r="9" fill="#0B1222"/></svg>
+  <section class="top">
+    <div class="ring"></div><div class="dot"></div>
+    <div class="cap">free app · by Leo</div>
+    <h1>Sleep Breathing</h1>
+    <p class="sub">Three of the best breathing techniques for sleep. Pick one, set your time, follow the light.</p>
+  </section>
+  <div class="list">
+    <div><b>Coherent</b><span>when your heart is racing</span></div>
+    <div><b>4-8</b><span>when your body won't let go</span></div>
+    <div><b>4-7-8</b><span>when your thoughts won't stop</span></div>
+  </div>
+  <!-- DRAFT: connect to systeme.io (tag "general"), then redirect to /app/ -->
+  <form onsubmit="event.preventDefault(); location.href='app/';">
+    <input type="email" required placeholder="Your email" autocomplete="email">
+    <button type="submit">Open my app</button>
+  </form>
+  <div class="small">Free. Works on any phone, even offline.<br>Add it to your home screen in one tap.</div>
+  <div class="stats"><div><b>3</b><span>techniques</span></div><div><b>1–15</b><span>minutes</span></div><div><b>0</b><span>ads</span></div></div>
+  <div class="leo">I'm Leo, a breathwork coach. I trained with teachers from the UK, the US and in India.<br>byleo.org</div>
+</main>
+</body>
+</html>
