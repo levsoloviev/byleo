@@ -381,7 +381,7 @@ function openPick(kind) {
   if (kind === 'time') {
     document.getElementById('pickCap').textContent = 'how long · ' + p.name;
     const now = sel[cur] ?? p.def;
-    L.innerHTML = p.durs.map((d, i) => { const over = durSecs(cur, d) > p.recMax; return `<button class="opt ${i === now ? 'sel' : ''}" onclick="sel[cur]=${i};closePick();tiles()">${durLabel(d)}${d.r ? ` <span style="font-size:12px;color:var(--mute)">· about ${Math.round(durSecs(cur, d) / 60 * 2) / 2 || 1} min</span>` : ''}<small class="${over ? 'long' : 'rec'}">${over ? 'longer · your choice' : d.m === 1 ? 'when short on time' : 'recommended'}</small></button>`; }).join('');
+    L.innerHTML = p.durs.map((d, i) => { const over = durSecs(cur, d) > p.recMax; return `<button class="opt ${i === now ? 'sel' : ''}" onclick="sel[cur]=${i};closePick();tiles()">${durLabel(d)}${d.r ? ` <span style="font-size:12px;color:var(--mute)">· about ${Math.round(durSecs(cur, d) / 60 * 2) / 2 || 1} min</span>` : ''}<small class="${over ? 'long' : 'rec'}">${over ? 'longer · your choice' : d.m === 1 ? 'quick reset' : 'recommended'}</small></button>`; }).join('');
   } else {
     document.getElementById('pickCap').textContent = 'sound';
     L.innerHTML = SOUNDS.map((s, i) => `<button class="opt ${i === soundIx ? 'sel' : ''}" onclick="soundIx=${i};closePick();tiles()">${s}<small>${i === 0 ? 'soft breath, a bowl every few rounds' : 'just the breath'}</small></button>`).join('');
