@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Sleep Switch</title>
+<meta name="theme-color" content="#060A14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sleep Switch">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* v2 (Leo 2026-12-11): minimal black studio look — thin type, thin line shapes, one warm glow per practice */
+  :root { --fg: #F4F1EC; --mute: rgba(244,241,236,0.55); --faint: rgba(244,241,236,0.14); --tile: rgba(255,255,255,0.06); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #000; }
+  body { color: var(--fg); font-family: Inter, -apple-system, system-ui, sans-serif; font-weight: 300; overflow-x: hidden; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+  .screen { position: relative; max-width: 480px; margin: 0 auto; min-height: 100vh; display: none; padding: calc(env(safe-area-inset-top) + 18px) 22px calc(env(safe-area-inset-bottom) + 96px); }
+  .screen.on { display: block; }
+  .cap { font-size: 11px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  .glow { position: absolute; inset: 0; pointer-events: none; transition: background .6s; }
+
+  /* home */
+  .days { display: flex; gap: 14px; justify-content: flex-start; margin: 8px 0 26px; }
+  .days span { font-size: 10px; letter-spacing: .1em; color: var(--mute); width: 22px; text-align: center; padding-bottom: 6px; }
+  .days span.on { color: var(--fg); border-bottom: 1px solid var(--fg); }
+  .days span.done { color: #F7E3B0; }
+  .days span.done::after { content: ""; display: block; width: 4px; height: 4px; margin: 4px auto 0; border-radius: 50%; background: #F7E3B0; }
+  .hero { position: relative; height: 380px; border-radius: 30px; overflow: hidden; margin-bottom: 30px; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; cursor: pointer; }
+  .hero h2 { font-size: 26px; font-weight: 400; margin: 6px 0 2px; letter-spacing: -.01em; }
+  .hero .meta { font-size: 13px; color: var(--mute); }
+  .play { position: absolute; right: 20px; bottom: 22px; width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(244,241,236,.7); display: flex; align-items: center; justify-content: center; }
+  .play::after { content: ""; margin-left: 4px; border-left: 12px solid var(--fg); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+  .menu button { display: block; font-size: 26px; font-weight: 300; letter-spacing: .02em; text-transform: uppercase; line-height: 1.5; text-align: left; }
+  .menu button small { font-size: 11px; letter-spacing: .12em; color: var(--mute); margin-left: 10px; vertical-align: middle; }
+  .rule { height: 1px; background: var(--faint); margin: 26px 0 18px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stats b { display: block; font-size: 34px; font-weight: 300; letter-spacing: -.02em; }
+  .stats span { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); line-height: 1.3; display: block; }
+  .saved { margin-top: 14px; font-size: 11.5px; line-height: 1.5; color: rgba(244,241,236,.45); }
+  .leo { display: flex; gap: 14px; align-items: center; font-size: 12px; line-height: 1.5; color: var(--mute); }
+  .leo img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; }
+  .leo b { color: var(--fg); font-weight: 400; }
+  .disc { margin: 22px 0 0; font-size: 10.5px; line-height: 1.55; color: rgba(244,241,236,.38); }
+  .disc a { color: inherit; }
+  .install { margin-top: 26px; font-size: 13px; color: var(--mute); line-height: 1.5; }
+  .install b { color: var(--fg); font-weight: 400; }
+  .install .how { margin-top: 8px; color: rgba(244,241,236,.8); }
+  .install .how span { display: inline-block; min-width: 64px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  .install .ib { margin-top: 10px; border: 1px solid rgba(244,241,236,.6); border-radius: 30px; padding: 8px 18px; font-size: 13px; }
+
+  /* tab bar */
+  .tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; gap: 4px; padding: 6px; border-radius: 40px; background: rgba(30,30,30,.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 10; }
+  .tabs button { font-size: 13px; font-weight: 400; padding: 10px 20px; border-radius: 30px; color: var(--mute); }
+  .tabs button.on { background: rgba(255,255,255,.12); color: var(--fg); }
+
+  /* setup = build your practice */
+  .nav { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
+  .nav .arrow { font-size: 22px; width: 36px; }
+  .nav .ttl { font-size: 13px; font-weight: 400; border-bottom: 1px solid var(--fg); padding-bottom: 4px; }
+  #shapeS { display: block; width: 100%; max-width: 300px; margin: 34px auto 18px; position: relative; z-index: 2; }
+  .tech { text-align: center; position: relative; z-index: 2; }
+  .tech .row { display: flex; align-items: center; justify-content: space-between; }
+  .tech .row button { font-size: 22px; color: var(--mute); width: 36px; }
+  .tech h2 { font-size: 22px; font-weight: 400; margin: 0; }
+  .tag { display: inline-block; margin: 8px 0 12px; font-size: 9px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; color: #111; }
+  .tech p { font-size: 13px; color: var(--mute); line-height: 1.5; margin: 0 auto; max-width: 300px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 24px; position: relative; z-index: 2; }
+  .tiles button { background: var(--tile); border-radius: 16px; padding: 12px 6px; text-align: center; }
+  .tiles span { display: block; font-size: 10px; color: var(--mute); margin-bottom: 3px; }
+  .tiles b { font-size: 14px; font-weight: 400; }
+  /* hook + research on the setup screen (Leo 2026-12-11) */
+  .hook { margin: 16px auto 0; max-width: 320px; font-size: 15px; line-height: 1.5; color: var(--fg); position: relative; z-index: 2; text-align: center; }
+  .res { margin-top: 14px; position: relative; z-index: 2; display: grid; gap: 8px; }
+  .res div { padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,.05); border-left: 2px solid var(--rc, rgba(255,255,255,.4)); font-size: 12.5px; line-height: 1.45; color: rgba(244,241,236,.78); text-align: left; }
+  .res b { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-bottom: 3px; }
+  .warn { display: none; margin-top: 12px; padding: 11px 14px; border-radius: 14px; background: rgba(247,227,176,.08); border: 1px dashed rgba(247,227,176,.4); font-size: 12.5px; line-height: 1.45; color: rgba(244,241,236,.85); position: relative; z-index: 2; }
+  .warn.on { display: block; }
+  .warn b { color: #F7E3B0; font-weight: 500; }
+  #sky circle { transform-box: fill-box; transform-origin: center; transform: scale(var(--s, 1)); }
+  .pick .in, .info .in { background: #0A1020; }
+  .info .in { max-height: 88vh; overflow-y: auto; }
+  .info h3 { margin: 6px 0 10px; }
+  .info p { font-size: 15px; line-height: 1.55; color: rgba(244,241,236,.85); margin: 0; }
+  .info ol { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: s; }
+  .info li { counter-increment: s; display: flex; gap: 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--faint); font-size: 15px; line-height: 1.45; }
+  .info li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--ic, #fff); color: var(--ic, #fff); font-size: 11px; display: grid; place-items: center; transform: translateY(4px); }
+  .itip { margin-top: 14px; padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,.05); font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.8); }
+  .itip b { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ic, #fff); margin-bottom: 3px; }
+  .isafe { margin-top: 12px !important; font-size: 11.5px !important; color: rgba(244,241,236,.45) !important; }
+  .pick button.opt { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 15px 4px; border-bottom: 1px solid var(--faint); font-size: 17px; text-align: left; }
+  .pick button.opt.sel { color: #F7E3B0; }
+  .pick button.opt small { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  .pick button.opt small.rec { color: #A8DCE8; }
+  .pick button.opt small.long { color: #F7E3B0; }
+  .startb { display: block; width: 100%; margin-top: 18px; padding: 15px 0; border-radius: 40px; background: var(--fg); color: #000; font-size: 15px; font-weight: 500; letter-spacing: .04em; position: relative; z-index: 2; }
+  .more { margin-top: 16px; font-size: 12px; color: var(--mute); line-height: 1.55; position: relative; z-index: 2; }
+  .more summary { cursor: pointer; text-align: center; list-style: none; letter-spacing: .12em; text-transform: uppercase; font-size: 10px; }
+  .more summary::-webkit-details-marker { display: none; }
+
+  /* practice */
+  #practice { text-align: center; padding-bottom: 40px; }
+  #practice .nav { color: var(--mute); font-size: 12px; }
+  #shapeP { display: block; width: 100%; max-width: 360px; margin: 40px auto 26px; position: relative; z-index: 2; }
+  #word { font-size: 30px; font-weight: 300; letter-spacing: .02em; position: relative; z-index: 2; }
+  #count { font-size: 64px; font-weight: 300; line-height: 1.1; letter-spacing: -.03em; position: relative; z-index: 2; }
+  #hint { font-size: 13px; color: var(--mute); position: relative; z-index: 2; min-height: 20px; max-width: 280px; margin: 0 auto; text-wrap: balance; line-height: 1.5; }
+  #msg { font-size: 13px; color: var(--fg); min-height: 20px; margin-top: 22px; letter-spacing: .02em; position: relative; z-index: 2; }
+  #dimmer { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 1s; z-index: 20; }
+  #dimmer.on { opacity: .6; }
+  #dimmer.sleep { opacity: 1; transition: opacity 4s ease; }
+  .pill { border: 1px solid var(--faint); border-radius: 20px; padding: 6px 12px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+
+  /* paid: 7-Night Sleep Reset (draft, payment not connected yet) */
+  .reset { position: relative; border-radius: 26px; overflow: hidden; padding: 20px; margin: 30px 0 4px; cursor: pointer; background: radial-gradient(120% 120% at 100% 0%, #3E5C8A 0%, #18223A 45%, #0b0b0b 100%); }
+  .reset h3 { font-size: 22px; font-weight: 400; margin: 6px 0 4px; }
+  .reset p { margin: 0; font-size: 13px; color: var(--mute); line-height: 1.45; max-width: 260px; }
+  .lock { position: absolute; right: 18px; top: 18px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--faint); border-radius: 20px; padding: 5px 11px; }
+  .nights { margin-top: 16px; }
+  .nights div { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-top: 1px solid var(--faint); font-size: 14px; }
+  .nights div span { font-size: 11px; color: var(--mute); letter-spacing: .08em; }
+  .nights div.open { color: var(--fg); } .nights div.shut { color: rgba(244,241,236,.4); }
+  .sheet { position: fixed; inset: 0; z-index: 30; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.6); }
+  .sheet.on { display: flex; }
+  .sheet .in { width: 100%; max-width: 480px; border-radius: 30px 30px 0 0; padding: 26px 24px calc(env(safe-area-inset-bottom) + 22px); background: radial-gradient(120% 70% at 50% 0%, #2B3F63 0%, #121826 55%, #0a0a0a 100%); }
+  .sheet h3 { font-size: 26px; font-weight: 300; margin: 8px 0 12px; letter-spacing: -.01em; }
+  .sheet ul { list-style: none; padding: 0; margin: 0 0 20px; }
+  .sheet li { font-size: 14px; line-height: 1.45; padding: 8px 0; border-bottom: 1px solid var(--faint); color: rgba(244,241,236,.85); }
+  .price { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+  .price b { font-size: 40px; font-weight: 300; } .price span { font-size: 12px; color: var(--mute); }
+  .sheet .fine { text-align: center; font-size: 12px; color: var(--mute); margin-top: 12px; line-height: 1.5; }
+  .sheet .fine button { text-decoration: underline; font-size: 12px; color: var(--mute); }
+</style>
+</head>
+<body>
+<div id="dimmer"></div>
+<svg id="sky" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none"></svg>
+
+<!-- HOME -->
+<section class="screen on" id="home">
+  <div class="glow" id="homeGlow"></div>
+  <div style="position:relative;z-index:2">
+    <div class="days" id="days"></div>
+    <div class="hero" id="hero" onclick="openSetup(tonight())">
+      <div class="glow" id="heroGlow" style="border-radius:30px"></div>
+      <svg id="heroShape" viewBox="0 0 400 400" style="position:absolute;left:50%;top:34px;width:220px;transform:translateX(-50%)"></svg>
+      <div style="position:relative;padding-right:70px">
+        <div class="cap">for tonight</div>
+        <h2 id="heroName"></h2>
+        <div class="meta" id="heroMeta"></div>
+      </div>
+      <div class="play"></div>
+    </div>
+    <div class="cap" style="margin-bottom:10px">breathe</div>
+    <div class="menu" id="menu"></div>
+    <div class="reset" id="resetCard" onclick="openReset()" style="display:none">
+      <span class="lock" id="resetLock">🔒 $27</span>
+      <div class="cap">guided by Leo</div>
+      <h3>7-Night Sleep Reset</h3>
+      <p>Seven evenings, my voice guiding you from your first breath into sleep. One new night each evening.</p>
+      <div class="nights" id="nights"></div>
+    </div>
+    <div class="rule"></div>
+    <div class="cap" style="margin-bottom:12px">my nights</div>
+    <div class="stats"><div><b id="stStreak">0</b><span>night<br>streak</span></div><div><b id="stSess">0</b><span>sessions</span></div><div><b id="stMin">0</b><span>minutes<br>breathed</span></div></div>
+    <div class="saved">Your progress is saved only on this phone. We never see or keep it. Remove the app and it's gone.</div>
+    <div class="install" id="install"></div>
+    <div class="rule"></div>
+    <div class="leo"><img src="data:image/jpeg;base64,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" alt="Leo Soloviev" width="52" height="52"><div><b>Leo Soloviev</b> · founder of Sleep Switch<br>Ex-corporate lawyer · New York, London, Moscow<br>Practising breathwork and meditation since 2013, coaching since 2017. Trained with teachers from the UK, US and India</div></div>
+    <p class="disc">Sleep Switch is for relaxation and general wellbeing. It is not medical advice and does not replace your doctor. Stop and breathe normally if you feel dizzy. If you are pregnant or have a heart, lung or blood pressure condition, ask your doctor before breath holds such as 4-7-8. Trouble sleeping for 3 months or more? Talk to your doctor.<br><a href="../privacy/">Privacy</a> · byleo.org</p>
+  </div>
+</section>
+
+<!-- SETUP -->
+<section class="screen" id="setup">
+  <div class="glow" id="setGlow"></div>
+  <div class="nav"><button class="arrow" onclick="show('home')">←</button><span class="ttl">Breathe</span><span style="width:36px"></span></div>
+  <svg id="shapeS" viewBox="0 0 400 400"></svg>
+  <div class="tech">
+    <div class="row"><button onclick="step(-1)">‹</button><h2 id="sName"></h2><button onclick="step(1)">›</button></div>
+    <span class="tag" id="sTag"></span>
+    <p id="sWhen"></p>
+    <div class="hook" id="sHook"></div>
+  </div>
+  <div class="tiles">
+    <button onclick="openInfo()"><span>How it works</span><b id="tTech"></b></button>
+    <button onclick="openPick('time')"><span>Duration</span><b id="tTime"></b></button>
+    <button onclick="openPick('sound')"><span>Sound</span><b id="tSound"></b></button>
+  </div>
+  <div class="warn" id="sWarn"></div>
+  <button class="startb" onclick="start()">Begin</button>
+  <div class="res" id="sRes"></div>
+  <div class="more" style="text-align:center"><button onclick="openInfo()" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">how to do it ›</button></div>
+</section>
+
+<!-- PRACTICE -->
+<section class="screen" id="practice">
+  <div class="glow" id="pGlow"></div>
+  <div class="nav"><button class="pill" onclick="stop()">end</button><span id="left"></span><button class="pill" onclick="toggleDim()">dim</button></div>
+  <svg id="shapeP" viewBox="0 0 400 400"></svg>
+  <div id="word"></div>
+  <div id="count"></div>
+  <div id="hint"></div>
+  <div id="msg"></div>
+</section>
+
+
+<div class="sheet" id="paywall" onclick="if(event.target===this)closePay()">
+  <div class="in">
+    <div class="cap">guided by Leo</div>
+    <h3>7-Night Sleep Reset</h3>
+    <ul>
+      <li>7 evening sessions, 10–12 minutes each, my voice from start to finish</li>
+      <li>One new night every evening, from letting the day go to falling asleep on your own</li>
+      <li>Screen dark, sound fades out as you drift off. Works offline</li>
+      <li>Yours for life, on any of your devices</li>
+    </ul>
+    <div class="price"><b>$27</b><span>one-time · no subscription</span></div>
+    <button class="startb" style="margin-top:0" onclick="buy()">Unlock the 7 nights</button>
+    <div class="fine">30-day money-back guarantee, no questions asked.<br><button onclick="restore()">Already bought? Restore</button> · <button onclick="closePay()">Not now</button></div>
+    <div class="fine" id="payMsg"></div>
+  </div>
+</div>
+
+<div class="sheet info" id="info" onclick="if(event.target===this)closeInfo()">
+  <div class="in"><div class="cap" id="iCap"></div><h3 id="iName"></h3><p id="iAbout"></p>
+    <div class="cap" style="margin-top:18px">how to do it</div><ol id="iHow"></ol>
+    <div class="itip" id="iTip"></div>
+    <p class="isafe">Feel dizzy or light-headed? Stop and breathe normally. Not medical advice.</p>
+    <button class="startb" style="margin-top:14px" onclick="closeInfo()">Got it</button></div>
+</div>
+<div class="sheet pick" id="pick" onclick="if(event.target===this)closePick()">
+  <div class="in"><div class="cap" id="pickCap"></div><div id="pickList" style="margin-top:8px"></div></div>
+</div>
+
+<!-- Leo 2026-12-11: Home = start screen; Breathe = the technique you breathed last -->
+<nav class="tabs" id="tabs"><button class="on" onclick="show('home')">Home</button><button onclick="openSetup(tonight())">Breathe</button></nav>
+
+<script>
+// ---------- the three practices (Leo 2026-12-10: coherent, 4-8, 4-7-8) ----------
+const P = {
+  coherent: {
+    name: 'Coherent Breathing', menu: 'Coherent', short: '5.5 · 5.5', tag: 'racing heart', shape: 'circle', hue: ['#F2A65A', '#B4462E'], tagc: '#F2B37A',
+    when: 'Slow, even breaths in and out through the nose, about 5 a minute. For when your heart is racing and you can\'t switch off.',
+    hook: 'The exact breathing rhythm your heart wants before sleep.',
+    res: [['review of 31 studies · Mindfulness, 2024', 'Breathing this slowly raises heart-rate variability, a clear sign your body is shifting to rest, and eases stress and anxiety.']],
+    durs: [{ m: 1 }, { m: 3 }, { m: 5 }, { m: 10 }, { m: 15 }, { m: 20 }, { m: 30 }, { m: 45 }, { m: 60 }], def: 2, recMax: 20 * 60,
+    warn: '<b>Longer than most studies.</b> Research usually uses 10–20 minutes. Many people enjoy longer sessions; it\'s your choice and your own responsibility. Stop and breathe normally if you feel dizzy.',
+    phases: [ { k: 'in', s: 5.5, hint: 'slowly through your nose' }, { k: 'out', s: 5.5, hint: 'softly through your nose' } ],
+    about: 'Also called resonance breathing. At about 5½ breaths a minute your heart and your breath settle into one smooth, even rhythm. It is one of the most studied slow-breathing paces.',
+    how: ['Breathe in through your nose for 5.5 seconds.', 'Breathe out through your nose for 5.5 seconds.', 'Follow the light for a few rounds.', 'Once you have the rhythm, tap dim, put the phone down and just follow the sound with your eyes closed.'],
+    tip: 'Breathe low into your belly, quiet and soft. No holds, nothing forced.'
+  },
+  b48: {
+    name: '4-8 Breathing', menu: '4-8', short: '4 · 8', tag: 'tense body', shape: 'circle', hue: ['#5FA8B8', '#1E4A66'], tagc: '#8FD0DC',
+    hook: 'Your body already knows this one: the long breath out you let go when you finally sink into bed.',
+    res: [['Stanford University · Cell Reports Medicine, 2023', '5 minutes a day of breathing with long, slow breaths out lifted mood and calmed breathing more than the same time of mindfulness meditation.']],
+    durs: [{ m: 1 }, { m: 3 }, { m: 5 }, { m: 10 }, { m: 15 }, { m: 20 }, { m: 30 }, { m: 45 }, { m: 60 }], def: 2, recMax: 20 * 60,
+    warn: '<b>Longer than most studies.</b> Research usually uses 5–20 minutes. Going longer is your choice and your own responsibility. Stop and breathe normally if you feel dizzy.',
+    when: 'A short breath in and a breath out twice as long. For when your body is tense and won\'t let go.',
+    phases: [ { k: 'in', s: 4, hint: 'gently through your nose' }, { k: 'out', s: 8, hint: 'slowly, let it all go' } ],
+    about: 'Your heart slows a little every time you breathe out. Make the breath out twice as long as the breath in, and you get more of that calm with every breath.',
+    how: ['Breathe in through your nose for 4.', 'Breathe out slowly for 8, through your nose or softly through your mouth.', 'Follow the light for a few rounds.', 'Once you have the rhythm, tap dim, put the phone down and just follow the sound with your eyes closed.'],
+    tip: 'If 8 feels too long, breathe out more slowly, not harder.'
+  },
+  b478: {
+    name: '4-7-8 Breathing', menu: '4-7-8', short: '4 · 7 · 8', tag: 'racing thoughts', shape: 'triangle', hue: ['#B98AD6', '#4A2A6E'], tagc: '#D3B3EA',
+    hook: 'Taught by Harvard-trained doctor Andrew Weil, from an old yoga breath. He calls it “a natural tranquilizer for the nervous system”.',
+    res: [['Physiological Reports, 2022', 'A few rounds of 4-7-8 improved heart-rate variability and blood pressure in healthy young adults: signs of a calmer body.']],
+    durs: [{ m: 1 }, { r: 4 }, { r: 8 }, { m: 5 }, { m: 10 }, { m: 15 }, { m: 20 }], def: 1, recMax: 8 * 19,
+    warn: '<b>More than Dr Weil advises.</b> He suggests 4 rounds at first and no more than 8 once you\'re used to it. The breath holds can make you light-headed. Going longer is your choice and your own risk. Stop if you feel dizzy, and if you are pregnant or have a heart, lung or blood pressure condition, ask your doctor first.',
+    when: 'Breathe in, hold, then a long breath out. For when your thoughts won\'t stop.',
+    phases: [ { k: 'in', s: 4, hint: 'quietly through your nose' }, { k: 'hold', s: 7, hint: 'lips closed, no strain' }, { k: 'out', s: 8, hint: 'slowly through your mouth' } ],
+    about: 'Created by Dr Andrew Weil from yoga breathing. The hold lets the breath settle, the long breath out through the mouth slows you down, and the counting gives a busy mind one simple job.',
+    how: ['Breathe in quietly through your nose for 4.', 'Hold your breath for 7, no strain.', 'Breathe out slowly through your mouth for 8, with a soft whoosh.', 'Once you have the rhythm, tap dim, put the phone down and just follow the sound with your eyes closed.'],
+    tip: 'Start with 4 rounds; 8 once you are used to it. Hold feels too long? Count faster, keeping the same 4-7-8 ratio.'
+  }
+};
+const KEYS = Object.keys(P);
+// ---------- colour themes (Leo 2026-12-11: same layout, own colours so it never looks like another app) ----------
+const THEMES = {
+  open:   { bg: '#000000', card: '#0b0b0b', font: 'Inter', dot: '#FFFFFF', stars: false, moon: false, hues: { coherent: ['#F2A65A', '#B4462E', '#F2B37A'], b48: ['#5FA8B8', '#1E4A66', '#8FD0DC'], b478: ['#B98AD6', '#4A2A6E', '#D3B3EA'] } },
+  moon:   { bg: '#060A14', card: '#0A1020', font: 'Manrope', dot: '#F7E3B0', stars: true, moon: true, hues: { coherent: ['#C9D6F2', '#2A3D6B', '#C9D6F2'], b48: ['#8FC7D6', '#1B4152', '#A8DCE8'], b478: ['#B7A6E8', '#2E2560', '#CFC3F2'] } },
+  gold:   { bg: '#12101C', card: '#15121F', font: 'Plus Jakarta Sans', dot: '#FFF1D6', stars: true, moon: true, hues: { coherent: ['#F2C986', '#6B4A2A', '#F2C986'], b48: ['#E8D3A8', '#4A4030', '#EADCBC'], b478: ['#E9A97C', '#5A2F2A', '#EFC0A0'] } },
+  forest: { bg: '#07110D', card: '#0A1712', font: 'DM Sans', dot: '#F1F7EE', stars: false, moon: true, hues: { coherent: ['#A8D5B4', '#1E4532', '#B9E0C3'], b48: ['#9CC7C0', '#183F3B', '#B4DAD4'], b478: ['#C9D8A0', '#34421C', '#D6E3B5'] } },
+  aurora: { bg: '#04060C', card: '#070A14', font: 'Outfit', dot: '#FFFFFF', stars: true, moon: false, hues: { coherent: ['#5EE6C1', '#1A3E66', '#7FEBCF'], b48: ['#7CC4FF', '#2A2F7A', '#A3D5FF'], b478: ['#C08CFF', '#3A1E66', '#D2AEFF'] } },
+  dusk:   { bg: '#0E080D', card: '#140B12', font: 'Figtree', dot: '#FFF3F0', stars: false, moon: true, hues: { coherent: ['#F0A7B8', '#5A2440', '#F4BCC9'], b48: ['#E9C1A8', '#4A2E2A', '#F0D2BF'], b478: ['#C9A3E0', '#3B2552', '#DCC0EC'] } }
+};
+const TH = THEMES[new URLSearchParams(location.search).get('theme')] || THEMES.moon; // Leo 2026-12-11 picked variant 1 · moon
+for (const k in TH.hues) { P[k].hue = TH.hues[k].slice(0, 2); P[k].tagc = TH.hues[k][2]; }
+document.documentElement.style.background = TH.bg; document.body.style.background = TH.bg;
+document.body.style.fontFamily = `"${TH.font}", Inter, -apple-system, system-ui, sans-serif`;
+if (TH.stars) { const sk = document.getElementById('sky'); sk.style.display = 'block'; sk.setAttribute('viewBox', '0 0 400 860'); sk.setAttribute('preserveAspectRatio', 'xMidYMid slice'); const r = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }; sk.innerHTML = Array.from({ length: 70 }, (_, i) => `<circle cx="${(r(i) * 400).toFixed(1)}" cy="${(r(i + 99) * 860).toFixed(1)}" r="${(0.4 + r(i + 7) * 1.1).toFixed(2)}" fill="#fff" opacity="${(0.15 + r(i + 3) * 0.45).toFixed(2)}"/>`).join(''); }
+if (TH.moon) { const d = document.getElementById('days'); d.style.position = 'relative'; d.insertAdjacentHTML('afterend', `<svg width="26" height="26" viewBox="0 0 26 26" style="position:absolute;right:2px;top:2px"><circle cx="13" cy="13" r="10" fill="${TH.dot}" opacity=".9"/><circle cx="18" cy="9" r="9" fill="${TH.bg}"/></svg>`); }
+document.querySelectorAll('.screen').forEach(e => e.style.zIndex = 2);
+
+const WORD = { in: 'Breathe in', hold: 'Hold', out: 'Breathe out' };
+// Leo 2026-12-11: no silent option (with the screen off you still need to hear the breath); durations up to 60 min with a warning past the usual range
+const SOUNDS = ['Breath + bowls', 'Breath only'];
+let cur = 'coherent', soundIx = 0;
+const sel = {}; // chosen duration index per practice
+const opt = () => ({ breath: true, bowl: soundIx === 0 });
+const durOf = k => P[k].durs[sel[k] ?? P[k].def];
+const durLabel = d => d.r ? `${d.r} rounds` : `${d.m} min`;
+const durSecs = (k, d) => d.r ? d.r * P[k].phases.reduce((a, q) => a + q.s, 0) : d.m * 60;
+
+// ---------- tiny per-device memory (streak, last practice) ----------
+const store = { get(k, d) { try { const v = localStorage.getItem('sb.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('sb.' + k, JSON.stringify(v)); } catch (e) {} } };
+// local dates (not UTC), and a night runs until 6 a.m.: a session at 1 a.m. counts for the evening before
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const nightOf = d => ymd(new Date(d.getTime() - 6 * 3600e3));
+function tonight() { return store.get('last', 'coherent'); }
+function streakNow(log) {
+  const now = new Date(Date.now() - 6 * 3600e3); let streak = 0;
+  for (let k = 0; k <= 400; k++) { const d = new Date(now); d.setDate(now.getDate() - k); if (log[ymd(d)]) streak++; else if (k > 0) break; }
+  return streak;
+}
+function renderHome() {
+  const log = store.get('log', {});
+  const now = new Date(Date.now() - 6 * 3600e3); const dow = now.getDay();
+  const names = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+  document.getElementById('days').innerHTML = names.map((n, i) => { const d = new Date(now); d.setDate(now.getDate() - dow + i); return `<span class="${i === dow ? 'on' : ''} ${log[ymd(d)] ? 'done' : ''}">${n}</span>`; }).join('');
+  const streak = streakNow(log);
+  const vals = Object.values(log);
+  document.getElementById('stStreak').textContent = streak;
+  document.getElementById('stSess').textContent = vals.reduce((a, v) => a + v.n, 0);
+  document.getElementById('stMin').textContent = Math.round(vals.reduce((a, v) => a + v.m, 0));
+  const t = P[tonight()];
+  document.getElementById('heroName').textContent = t.name;
+  document.getElementById('heroMeta').textContent = t.short + (t.tag.endsWith('s') ? ' · for ' : ' · for a ') + t.tag;
+  document.getElementById('heroGlow').style.background = `radial-gradient(120% 90% at 50% 0%, ${t.hue[0]} 0%, ${t.hue[1]} 45%, ${TH.card} 100%)`;
+  document.getElementById('heroShape').innerHTML = shapeBase(t, 'rgba(255,255,255,.75)', 2);
+  document.getElementById('menu').innerHTML = KEYS.map(k => `<button onclick="openSetup('${k}')">${P[k].menu}<small>${P[k].tag}</small></button>`).join('');
+}
+
+// install hint
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+let deferred = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; renderInstall(); });
+function renderInstall() {
+  const el = document.getElementById('install');
+  if (standalone) { el.style.display = 'none'; return; }
+  // same wording as the welcome email (Leo 2026-12-11): both phones shown, plus a one-tap button where the browser offers it
+  el.innerHTML = '<b>Add it to your home screen.</b> One tap at night, works offline, and your progress stays saved.'
+    + '<div class="how"><span>iPhone</span> Share ⬆︎ → Add to Home Screen</div><div class="how"><span>Android</span> menu ⋮ → Install app</div>'
+    + (deferred ? '<button class="ib" onclick="deferred.prompt()">Install the app</button>' : '');
+}
+
+// ---------- screens ----------
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  document.getElementById('tabs').style.display = id === 'practice' ? 'none' : 'flex';
+  const b = document.querySelectorAll('#tabs button'); b[0].classList.toggle('on', id === 'home'); b[1].classList.toggle('on', id === 'setup');
+  if (id === 'home') { renderHome(); renderReset(); }
+  scrollTo(0, 0);
+}
+function openSetup(k) {
+  cur = k; const p = P[k];
+  document.getElementById('sName').textContent = p.name;
+  const tg = document.getElementById('sTag'); tg.textContent = p.tag; tg.style.background = p.tagc;
+  document.getElementById('sWhen').textContent = p.when;
+  document.getElementById('sHook').textContent = p.hook;
+  const rs = document.getElementById('sRes'); rs.style.setProperty('--rc', p.tagc);
+  rs.innerHTML = p.res.map(([s, x]) => `<div><b>${s}</b>${x}</div>`).join('');
+  document.getElementById('setGlow').style.background = `radial-gradient(110% 70% at 50% 100%, ${p.hue[0]} 0%, ${p.hue[1]} 40%, ${TH.bg} 85%)`;
+  document.getElementById('shapeS').innerHTML = shapeBase(p, 'rgba(255,255,255,.85)', 2.2);
+  tiles(); show('setup');
+}
+function step(d) { const i = (KEYS.indexOf(cur) + d + KEYS.length) % KEYS.length; openSetup(KEYS[i]); }
+function openPick(kind) {
+  const p = P[cur], L = document.getElementById('pickList');
+  if (kind === 'time') {
+    document.getElementById('pickCap').textContent = 'how long · ' + p.name;
+    const now = sel[cur] ?? p.def;
+    L.innerHTML = p.durs.map((d, i) => { const over = durSecs(cur, d) > p.recMax; return `<button class="opt ${i === now ? 'sel' : ''}" onclick="sel[cur]=${i};closePick();tiles()">${durLabel(d)}${d.r ? ` <span style="font-size:12px;color:var(--mute)">· about ${Math.round(durSecs(cur, d) / 60 * 2) / 2 || 1} min</span>` : ''}<small class="${over ? 'long' : 'rec'}">${over ? 'longer · your choice' : d.m === 1 ? 'when short on time' : 'recommended'}</small></button>`; }).join('');
+  } else {
+    document.getElementById('pickCap').textContent = 'sound';
+    L.innerHTML = SOUNDS.map((s, i) => `<button class="opt ${i === soundIx ? 'sel' : ''}" onclick="soundIx=${i};closePick();tiles()">${s}<small>${i === 0 ? 'soft breath, a bowl every few rounds' : 'just the breath'}</small></button>`).join('');
+  }
+  document.getElementById('pick').classList.add('on');
+}
+function openInfo() {
+  const p = P[cur];
+  document.getElementById('iCap').textContent = p.short + ' · for ' + (p.tag.endsWith('s') ? '' : 'a ') + p.tag;
+  document.getElementById('iName').textContent = p.name;
+  document.getElementById('iAbout').textContent = p.about;
+  document.getElementById('iHow').innerHTML = p.how.map(s => `<li>${s}</li>`).join('');
+  document.getElementById('iTip').innerHTML = '<b>Tip</b>' + p.tip;
+  document.querySelector('#info .in').style.setProperty('--ic', p.tagc);
+  document.getElementById('info').classList.add('on');
+}
+function closeInfo() { document.getElementById('info').classList.remove('on'); }
+function closePick() { document.getElementById('pick').classList.remove('on'); }
+function tiles() {
+  const p = P[cur], d = durOf(cur);
+  document.getElementById('tTech').textContent = p.short;
+  document.getElementById('tTime').textContent = durLabel(d);
+  document.getElementById('tSound').textContent = SOUNDS[soundIx];
+  const w = document.getElementById('sWarn'); const over = durSecs(cur, d) > p.recMax;
+  w.innerHTML = over ? p.warn : ''; w.classList.toggle('on', over);
+}
+
+// ---------- geometry ----------
+const C = { x: 200, y: 200, r: 150 };
+const TRI = { A: [62, 100], B: [338, 100], V: [200, 339] };
+function shapeBase(p, col, w) {
+  if (p.shape === 'circle') return `<circle cx="${C.x}" cy="${C.y}" r="${C.r}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+  return `<path d="M ${TRI.A} L ${TRI.B} L ${TRI.V} Z" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
+}
+function pathGeom(p) {
+  const total = p.phases.reduce((a, q) => a + q.s, 0);
+  if (p.shape === 'circle') {
+    const at = u => { const a = u * 6.2832; return [C.x - C.r * Math.sin(a), C.y + C.r * Math.cos(a)]; };
+    return { total, at, trail: u => { if (u < 0.002) return ''; const e = at(Math.min(u, 0.9995)), m = at(Math.min(u, 0.5)); let d = `M ${C.x} ${C.y + C.r} A ${C.r} ${C.r} 0 0 1 ${m[0].toFixed(1)} ${m[1].toFixed(1)}`; if (u > 0.5) d += ` A ${C.r} ${C.r} 0 0 1 ${e[0].toFixed(1)} ${e[1].toFixed(1)}`; return d; } };
+  }
+  const { A, B, V } = TRI, segs = [[V, A], [A, B], [B, V]];
+  const at = u => { let t = u * total; for (let i = 0; i < 3; i++) { const s = p.phases[i].s; if (t <= s || i === 2) { const f = Math.min(1, t / s); const [a, b] = segs[i]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; } t -= s; } };
+  return { total, at, trail: u => { const pts = [V]; let acc = 0; for (let i = 0; i < 2; i++) { acc += p.phases[i].s / total; if (u >= acc) pts.push(segs[i][1]); } pts.push(at(u)); return 'M ' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L '); } };
+}
+
+// ---------- sound: made in code, no files ----------
+let ac = null, noiseBuf = null, master = null;
+function audioInit() {
+  if (ac) return; ac = new (window.AudioContext || window.webkitAudioContext)();
+  master = ac.createGain(); master.gain.value = 0.9; master.connect(ac.destination);
+  noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = noiseBuf.getChannelData(0); let s = 12345;
+  for (let i = 0; i < d.length; i++) { s = (s * 16807) % 2147483647; d[i] = (s / 2147483647) * 2 - 1; }
+}
+function breathSound(k, dur, mouth) {
+  if (!ac || !opt().breath || k === 'hold') return;
+  const t0 = ac.currentTime, src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+  const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = mouth ? 0.7 : 1.1;
+  const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t0);
+  const peak = mouth ? 0.32 : 0.22;
+  if (k === 'in') { bp.frequency.setValueAtTime(700, t0); bp.frequency.linearRampToValueAtTime(1500, t0 + dur); g.gain.linearRampToValueAtTime(peak, t0 + dur * 0.45); g.gain.linearRampToValueAtTime(peak * 0.7, t0 + dur * 0.85); g.gain.linearRampToValueAtTime(0.0001, t0 + dur); }
+  else { bp.frequency.setValueAtTime(mouth ? 750 : 1100, t0); bp.frequency.linearRampToValueAtTime(mouth ? 420 : 600, t0 + dur); g.gain.linearRampToValueAtTime(peak, t0 + 0.6); g.gain.linearRampToValueAtTime(peak * 0.55, t0 + dur * 0.7); g.gain.linearRampToValueAtTime(0.0001, t0 + dur); }
+  src.connect(bp); bp.connect(g); g.connect(master); src.start(t0); src.stop(t0 + dur + 0.1);
+}
+function bowl(f0) {
+  if (!ac || !opt().bowl) return;
+  const t0 = ac.currentTime;
+  [[1, 0.06, 9], [2.76, 0.018, 5], [5.04, 0.005, 3]].forEach(([r, a, tau]) => {
+    for (const det of [0, 0.7 / r]) {
+      const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f0 * r + det;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(a, t0 + 2.5); g.gain.setTargetAtTime(0.0001, t0 + 2.5, tau / 3);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 2.5 + tau * 2);
+    }
+  });
+}
+
+// ---------- the session ----------
+let run = null, wake = null;
+async function start() {
+  audioInit(); if (ac.state === 'suspended') ac.resume().catch(() => {});
+  try { wake = await navigator.wakeLock?.request('screen'); } catch (e) {}
+  const p = P[cur], g = pathGeom(p);
+  const d = durOf(cur); const rounds = d.r || Math.max(1, Math.round(d.m * 60 / g.total));
+  run = { p, g, rounds, t0: performance.now() + (location.hash.startsWith('#play-') ? -2600 : 3000), lastPhase: -1, lastRound: -1, done: false };
+  store.set('last', cur);
+  document.getElementById('pGlow').style.background = `radial-gradient(100% 60% at 50% 30%, ${p.hue[1]}88 0%, ${TH.bg} 70%)`;
+  document.getElementById('shapeP').innerHTML = `<defs><radialGradient id="halo"><stop offset="0" stop-color="${p.hue[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${p.hue[0]}" stop-opacity="0"/></radialGradient></defs>${shapeBase(p, 'rgba(255,255,255,.16)', 1.5)}<path id="trail" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle id="halo1" r="44" fill="url(#halo)"/><circle id="ballc" r="9" fill="${TH.dot}"/>`;
+  document.getElementById('msg').textContent = '';
+  show('practice');
+}
+function logSession(minutes) { const log = store.get('log', {}); const k = nightOf(new Date()); log[k] = { n: (log[k]?.n || 0) + 1, m: (log[k]?.m || 0) + minutes }; store.set('log', log); }
+function stop() {
+  if (run && !run.done) { const el = (performance.now() - run.t0) / 1000; if (el > 60) logSession(el / 60); }
+  if (run) clearTimeout(run.fade); run = null; skyLevel(null); document.getElementById('dimmer').classList.remove('sleep'); try { wake?.release(); } catch (e) {} wake = null; document.getElementById('dimmer').classList.remove('on'); show('home');
+}
+function toggleDim() { document.getElementById('dimmer').classList.toggle('on'); }
+function fmt(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+const SKY = document.getElementById('sky');
+function skyLevel(l) { if (l == null) { SKY.style.opacity = ''; SKY.style.removeProperty('--s'); return; } SKY.style.opacity = (0.35 + 0.65 * l).toFixed(3); SKY.style.setProperty('--s', (0.75 + 0.6 * l).toFixed(3)); }
+function setBall(x, y) { const b = document.getElementById('ballc'), h = document.getElementById('halo1'); if (!b) return; b.setAttribute('cx', x); b.setAttribute('cy', y); h.setAttribute('cx', x); h.setAttribute('cy', y); }
+
+function frame(now) {
+  if (run) {
+    const { p, g, rounds } = run;
+    const el = (now - run.t0) / 1000;
+    const W = document.getElementById('word'), N = document.getElementById('count'), H = document.getElementById('hint'), L = document.getElementById('left');
+    const [bx0, by0] = g.at(0);
+    if (el < 0) {
+      W.textContent = 'Get ready'; N.textContent = Math.ceil(-el); H.textContent = 'first, breathe all the air out'; L.textContent = rounds + ' rounds';
+      setBall(bx0, by0); document.getElementById('trail').setAttribute('d', '');
+    } else if (el < rounds * g.total) {
+      const round = Math.floor(el / g.total), t = el - round * g.total;
+      let acc = 0, i = 0; while (i < p.phases.length - 1 && t >= acc + p.phases[i].s) { acc += p.phases[i].s; i++; }
+      const ph = p.phases[i], left = acc + ph.s - t;
+      if (i !== run.lastPhase || round !== run.lastRound) {
+        run.lastPhase = i; run.lastRound = round;
+        breathSound(ph.k, ph.s, cur === 'b478' && ph.k === 'out');
+        if (i === 0 && round % 2 === 0) bowl(round % 4 === 0 ? 146.83 : 220);
+      }
+      // breathing sky (Leo 2026-12-11): stars brighten and grow on the breath in, dim and shrink on the breath out
+      const f = (t - acc) / ph.s, ease = x => 0.5 - 0.5 * Math.cos(Math.PI * x);
+      const lvl = ph.k === 'in' ? ease(f) : ph.k === 'hold' ? 1 : 1 - ease(f);
+      skyLevel(lvl);
+      W.textContent = WORD[ph.k];
+      N.textContent = left > Math.floor(ph.s) ? Math.floor(ph.s) : Math.max(1, Math.ceil(left - 1e-6));
+      H.textContent = ph.hint;
+      L.textContent = rounds > 12 ? fmt(rounds * g.total - el) + ' left' : (round + 1) + ' / ' + rounds + ' · ' + fmt(rounds * g.total - el); // long sessions: just the time, no "1 / 300"
+      const u = t / g.total; const [bx, by] = g.at(u); setBall(bx, by);
+      document.getElementById('trail').setAttribute('d', g.trail(u));
+      const half = Math.floor(rounds / 2);
+      document.getElementById('msg').textContent = rounds >= 6 && round === half ? 'halfway there' : round === 1 && t < 5 ? 'got the rhythm? put the phone down, close your eyes, follow the sound' : '';
+    } else if (!run.done) {
+      run.done = true; skyLevel(null); try { wake?.release(); } catch (e) {}
+      logSession(rounds * g.total / 60);
+      // ending (Leo 2026-12-11): calm goodnight, a quiet streak line, then the screen fades to black on its own
+      const hr = new Date().getHours(), day = hr >= 6 && hr < 18;
+      const log = store.get('log', {}), n = streakNow(log), total = Object.values(log).reduce((a, v) => a + v.n, 0);
+      W.textContent = day ? 'Well done' : 'Goodnight'; N.textContent = '';
+      H.textContent = day ? 'Let your breath find its own pace.' : 'Let your breath find its own pace. Put the phone down.';
+      document.getElementById('msg').textContent = total === 1 ? (day ? 'Your first session with Sleep Switch' : 'Your first night with Sleep Switch') : n >= 2 ? (day ? n + ' days in a row' : 'Night ' + n + ' in a row') : '';
+      L.textContent = 'done'; setBall(bx0, by0); bowl(146.83);
+      if (!day) run.fade = setTimeout(() => document.getElementById('dimmer').classList.add('sleep'), 10000);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+
+// ---------- 7-Night Sleep Reset (draft). Real unlock = Lemon Squeezy key checked by a server; not connected yet ----------
+const PAID = false; // Leo 2026-12-11: free version first, paid program later
+const NIGHTS = [
+  ['Let the day go', '4-8 breathing · body release'],
+  ['Slow your heart', 'coherent breathing'],
+  ['When thoughts won\'t stop', '4-7-8 · counting down'],
+  ['Soften the body', 'breath + body scan'],
+  ['Woke up at 3am?', 'back to sleep without the clock'],
+  ['Heavy and warm', 'deep rest'],
+  ['Your own ritual', 'all of it, your way']
+];
+const previewOwned = location.hash === '#owned-preview' ? { start: new Date(Date.now() - 2 * 864e5).toISOString() } : null;
+const owned = () => previewOwned || store.get('reset', null);
+function renderReset() {
+  const o = owned(); const start = o && o.start ? new Date(o.start) : null;
+  const openN = start ? Math.min(7, Math.floor((Date.now() - start.getTime()) / 864e5) + 1) : 0;
+  document.getElementById('resetLock').textContent = o ? (openN ? 'night ' + openN + ' of 7' : 'start tonight') : '🔒 $27';
+  document.getElementById('nights').innerHTML = NIGHTS.map((n, i) => `<div class="${o && i < Math.max(1, openN) ? 'open' : 'shut'}"><span style="width:56px">NIGHT ${i + 1}</span><span style="flex:1;color:inherit;font-size:14px;letter-spacing:0">${n[0]}</span><span>${o && i < Math.max(1, openN) ? '▶' : '🔒'}</span></div>`).join('');
+}
+function openReset() { if (!owned()) { document.getElementById('payMsg').textContent = ''; document.getElementById('paywall').classList.add('on'); } else { const o = owned(); if (!o.start) { o.start = new Date().toISOString(); store.set('reset', o); } renderReset(); document.getElementById('resetLock').textContent = 'audio coming soon'; } }
+function closePay() { document.getElementById('paywall').classList.remove('on'); }
+function buy() { document.getElementById('payMsg').textContent = 'Draft: checkout will open here (Lemon Squeezy).'; }
+function restore() { document.getElementById('payMsg').textContent = 'Draft: paste the key from your receipt email.'; }
+if (PAID && location.hash === '#paywall') setTimeout(() => document.getElementById('paywall').classList.add('on'), 50);
+renderHome(); renderReset(); renderInstall(); requestAnimationFrame(frame);
+// deep links: #setup-b478 opens a practice, #play-coherent starts it (also used for preview images)
+const hs = location.hash.slice(1);
+if (hs.startsWith('setup-') && P[hs.slice(6)]) openSetup(hs.slice(6));
+if (hs.startsWith('play-') && P[hs.slice(5)]) { openSetup(hs.slice(5)); start(); }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
