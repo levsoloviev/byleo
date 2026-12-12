@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* v3 draft of the 3 a.m. guide; based on v2 (Leo 2026-12-11): the Sleep Switch app interface (moon theme, Manrope, thin type),
+  /* The 3 a.m. guide v2 (Leo 2026-12-11): the Sleep Switch app interface (moon theme, Manrope, thin type),
      a photo for every tip (people + night nature, Unsplash), every tip leads into one of the 3 techniques with a link into the app */
   :root { --fg: #F4F1EC; --mute: rgba(244,241,236,0.58); --faint: rgba(244,241,236,0.13); --card: #0A1020; --gold: #F7E3B0;
           --c1: #C9D6F2; --c2: #A8DCE8; --c3: #CFC3F2; }
@@ -79,248 +79,119 @@
   .note { position: relative; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--faint); font-size: 11.5px; line-height: 1.6; color: rgba(244,241,236,.42); }
   footer { position: relative; margin-top: 16px; text-align: center; font-size: 11.5px; color: rgba(244,241,236,.42); }
   @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .tip, .key, .end { break-inside: avoid; } }
-
-.plain{background:radial-gradient(120% 140% at 85% 0%,color-mix(in srgb,var(--c) 28%,#0A1020) 0%,#0A1020 70%);}
-.plain::after{display:none}
-.plain .big{position:absolute;right:18px;top:6px;font-size:120px;font-weight:200;line-height:1;color:rgba(244,241,236,.1)}
-.str{display:inline-block;margin-top:12px;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:20px;border:1px solid var(--faint);color:var(--mute)}
-.str.hi{color:#BFE3C4;border-color:rgba(191,227,196,.35)}
-.str.mid{color:var(--gold);border-color:rgba(247,227,176,.35)}
-.str.lo{color:#C9D6F2;border-color:rgba(201,214,242,.35)}
-.tip .ph.plain{height:170px}
-.game{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(247,227,176,.08);border:1px dashed rgba(247,227,176,.35);font-size:14px;line-height:1.55;color:rgba(244,241,236,.85)}
-.quick{position:relative;margin:24px 0 0;padding:16px 18px;border-radius:22px;background:rgba(247,227,176,.07);border:1px solid rgba(247,227,176,.3);font-size:15px;line-height:1.55;color:rgba(244,241,236,.85)}
-.quick b{color:var(--gold);font-weight:500}
-.boring{position:relative;margin:40px 4px 0;font-size:14.5px;line-height:1.6;color:rgba(244,241,236,.8)}
-.boring h3{margin:0 0 8px;font-size:22px;font-weight:300}
-
-.me{position:relative;display:flex;align-items:center;gap:14px;margin:26px 4px 0}
-.me img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:1px solid rgba(244,241,236,.35)}
-.me .who b{display:block;font-weight:400;font-size:24px;letter-spacing:-.01em}
-.me .who span{font-size:12.5px;color:var(--mute);letter-spacing:.04em}
-
-.cta{position:relative;margin:22px 0 0;padding:14px 18px;border-radius:20px;background:var(--card);border:1px solid var(--faint);font-size:14.5px;line-height:1.55;color:rgba(244,241,236,.82)}
-.cta a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
-.alt{display:block;text-align:center;margin-top:12px;font-size:13px;color:rgba(244,241,236,.7)}
-
-.frame{position:relative;margin:22px 0 0;padding:20px 20px 22px;border-radius:26px;background:linear-gradient(180deg,rgba(247,227,176,.10),rgba(247,227,176,.04));border:1px solid rgba(247,227,176,.38)}
-.frame .me{margin:0 0 16px}
-.frame p{margin:0 0 14px;font-size:15.5px;line-height:1.62;color:rgba(244,241,236,.88)}
-.frame p:last-child{margin-bottom:0}
-.frame b{color:var(--fg);font-weight:500}
-.frame a.get{display:block;text-align:center;margin:4px 0 16px;padding:14px 0;border-radius:40px;background:var(--gold);color:#060A14;font-weight:500;font-size:15px;text-decoration:none}
-.frame .rule{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);font-size:15px;line-height:1.6}
-.body p + p{margin-top:13px}
-
-.hook{position:relative;margin:16px 0 0;padding:18px 20px 16px;border-radius:26px;background:rgba(247,227,176,.07);border:1px solid rgba(247,227,176,.3)}
-.hook .cap{color:var(--gold);margin-bottom:10px}
-.hook p{margin:0 0 12px;font-size:15px;line-height:1.6;color:rgba(244,241,236,.85)}
-.hook b{color:var(--fg);font-weight:500}
-.tip .lab .cap{margin-bottom:8px;color:rgba(244,241,236,.75)}
-.rule1,.rule2{border-color:rgba(247,227,176,.38)}
-.rule2 .tech{margin-top:10px}
 </style>
 </head>
 <body>
 <main>
-  <svg id="stars" viewBox="0 0 400 7400" preserveAspectRatio="xMidYMid slice"></svg>
+  <svg id="stars" viewBox="0 0 400 4000" preserveAspectRatio="xMidYMid slice"></svg>
 
   <div class="ph hero">
     <img src="img/hero.jpg" alt="" style="object-position:50% 60%">
     <svg class="moon" width="28" height="28" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="#F7E3B0" opacity=".9"/><circle cx="18" cy="9" r="9" fill="#0B1222"/></svg>
     <div class="lab">
       <div class="cap" style="line-height:1.7">Leo Soloviev · Sleep Switch<br>the 3 a.m. guide</div>
-      <h1>How I got my sleep back</h1>
-      <p>My story, my two rules, and what to do tonight if you can't sleep.</p>
+      <h1>Woke up at night? Fall back asleep.</h1>
+      <p>7 simple things that work, each backed by research, and the technique to use with each one.</p>
     </div>
   </div>
 
-  <div class="frame">
-    <div class="me">
-      <img src="img/leo.jpg" alt="Leo">
-      <div class="who"><b>Hi, I'm Leo.</b><span>Breathwork and meditation coach</span></div>
-    </div>
-    <p>For years I slept badly, and for a long time I thought that was simply the price of the job.</p>
-    <p>I was a corporate lawyer, on Wall Street, in London and in Moscow. When a big deal was closing, nobody went home. Some nights I slept on the floor under my desk, because going home for two hours made no sense. After a few months like that, your body stops knowing when it is night.</p>
-    <p>When I left law, I started my first online project, and it got worse. I worked until four or five in the morning and woke up after midday. I felt low most of the time and my health went down. I couldn't understand why, because I was finally getting my eight hours.</p>
-    <p>To be honest, back then I didn't think about health at all. I knew the basics, and that was it.</p>
-    <p>Around 2013 I started reading books about sleep and healthy living, and one simple idea stopped me: the body runs on a daily rhythm, and it expects to sleep at night, not in the morning. So it wasn't only how long I slept. It was <b>when</b>. For me this was a real discovery. I had been living against my own body clock for years, and my low mood suddenly made sense.</p>
+  <p class="intro">First, the good news: <b>waking up in the night is normal.</b> Everyone wakes a few times a night, most of us just don't remember it. The trouble starts when the mind switches on and turns a short wake-up into an hour. Everything here has one goal: <b>keep the mind from switching on.</b></p>
+
+  <div class="key">
+    <div class="now"><b>Reading this in bed right now?</b> Stop here. Brightness down, pick one technique below, breathe. Read the rest tomorrow.</div>
+    <div class="cap">which technique tonight</div>
+    <a href="../app/#setup-coherent" style="color:var(--c1)"><span>heart pounding</span><b>Coherent</b></a>
+    <a href="../app/#setup-b48" style="color:var(--c2)"><span>body tense</span><b>4-8</b></a>
+    <a href="../app/#setup-b478" style="color:var(--c3)"><span>thoughts racing</span><b>4-7-8</b></a>
   </div>
 
-  <div class="hook">
-    <div class="cap">what research shows today</div>
-    <p>Years later, large studies confirmed what I had felt on myself.</p>
-    <p>In a UK study of more than 88,000 people, those who <b>fell asleep between 10 and 11 p.m.</b> had the lowest risk of heart disease. Falling asleep after midnight came with a 25% higher risk.</p>
-    <p>In almost half a million people, strong night owls were <b>almost twice as likely to have a mental health disorder</b>, 30% more likely to have diabetes, and had a 10% higher risk of dying earlier than strong early birds.</p>
-    <p>Another large study found that going to sleep <b>one hour earlier</b> was linked with a 23% lower risk of depression.</p>
-    <div class="res"><i>Research:</i> Nikbakhtian et al., European Heart Journal – Digital Health, 2021. Knutson &amp; von Schantz, Chronobiology International, 2018. Daghlas et al., JAMA Psychiatry, 2021. These are large observational studies: they show a strong link, not proof of cause.</div>
-  </div>
-
-  <div class="intro">Back in 2013 I simply started looking for what really works. That same year I began studying meditation and breathwork, and later trained with teachers from the UK, the US and India. Out of everything I tried, two habits made the biggest difference. They are my two rules.</div>
-
-  <div class="sec"><span class="cap">my two rules</span></div>
-
-  <div class="tip rule1" style="--c: var(--gold)">
-    <div class="ph plain"><div class="big">1</div><div class="lab"><div class="cap">rule 1 · the most important one</div><h2>In bed between 9 and 10</h2></div></div>
-    <div class="body">
-      <p>I go to bed between 9 and 10 p.m. Every night, weekends too.</p>
-      <p><b>Why 9 to 10?</b> Most of us need a while to fall asleep. If you're in bed by 10, you'll usually be asleep somewhere between 10 and 11, which is exactly where the heart study saw the lowest risk. Earlier isn't better, by the way: falling asleep before 10 was linked with a higher risk too.</p>
-      <p><b>Why every night?</b> Your body clock loves routine. Go to bed at the same time and it starts making you sleepy at that time on its own. After a couple of weeks, falling asleep gets much easier.</p>
-      <p><b>How I make it work:</b> I set an alarm for 9 p.m. Not to wake up, but to start getting ready for bed. The laptop closes and the lights go down.</p>
-      <div class="res"><i>Research:</i> in 60,977 people, a regular sleep schedule predicted a longer life better than the number of hours slept. The most regular sleepers had a 20–48% lower risk of dying early. Windred et al., Sleep, 2023</div>
-    </div>
-  </div>
-
-  <div class="tip rule2" style="--c: var(--c2)">
-    <div class="ph"><img src="img/lake.jpg" alt=""><div class="lab"><div class="cap">rule 2 · just as important</div><h2>Breathwork every night</h2></div></div>
-    <div class="body">
-      <p>I almost never go to sleep without a short breathing practice. For me it's non-negotiable, like brushing my teeth.</p>
-      <p>It takes five minutes. A slow breath with a long breath out tells your body it is safe. Your heart slows down, and your mind gets one simple thing to follow instead of replaying the day.</p>
-      <p>I put my three favourite techniques for sleep into a free app, so you don't have to count. <b>Choose the one that fits how you feel:</b></p>
-      <a class="tech" style="--c: var(--c1)" href="../app/#setup-coherent"><div class="if">Heart racing?<b>Coherent · 5 min</b></div><div class="go"></div></a>
-      <a class="tech" style="--c: var(--c2)" href="../app/#setup-b48"><div class="if">Body tense?<b>4-8 · 5 min</b></div><div class="go"></div></a>
-      <a class="tech" style="--c: var(--c3)" href="../app/#setup-b478"><div class="if">Thoughts racing?<b>4-7-8 · 4 rounds</b></div><div class="go"></div></a>
-      <div class="res"><i>Research:</i> a review of 15 studies found that slow breathing calms the heart rhythm and the nervous system and reduces anxiety. Zaccaro et al., Frontiers in Human Neuroscience, 2018</div>
-    </div>
-  </div>
-
-  <div class="intro">These two rules do most of the work. Below is everything else I use, in the order you'll need it, from the morning to the middle of the night. <b>You don't need all of it.</b> Pick two or three things and start there.</div>
-
-  <div class="sec"><span class="cap">during the day</span></div>
-
-  <div class="tip" style="--c: var(--c1)">
-    <div class="ph"><img src="img/window.jpg" alt="" style="object-position:50% 70%"><div class="lab"><div class="num">1</div><h2>Get daylight in the morning</h2></div></div>
-    <div class="body">
-      <p>If you're a night owl like I was, this is the easiest way to move your body clock earlier. <b>Go outside for 10–20 minutes</b> in the first hour after you wake up. Cloudy days count too.</p>
-      <p>Morning light tells your body when the day begins, so you get sleepy earlier in the evening. It makes rule 1 much easier.</p>
-      <div class="res"><i>Research:</i> after a week of camping with only natural light, people's body clocks moved about two hours earlier. Wright et al., Current Biology, 2013</div>
-    </div>
-  </div>
-  <div class="tip" style="--c: var(--c2)">
-    <div class="ph"><img src="img/drink.jpg" alt=""><div class="lab"><div class="num">2</div><h2>Last coffee before lunch, and go easy on wine</h2></div></div>
-    <div class="body">
-      <p>Coffee works for longer than you think. <b>Even six hours before bed it can cost you more than an hour of sleep.</b> So I keep coffee to the morning.</p>
-      <p>A glass of wine helps you fall asleep, but it breaks up the second half of the night. If you often wake at 2 or 3 a.m., try a week without evening alcohol and see what changes.</p>
-      <div class="res"><i>Research:</i> Drake et al., J. Clin. Sleep Med., 2013. Ebrahim et al., Alcohol Clin. Exp. Res., 2013 (review of 27 studies)</div>
-    </div>
-  </div>
-
-  <div class="sec"><span class="cap">in the evening</span></div>
-
-  <div class="tip" style="--c: var(--c2)">
-    <div class="ph plain"><div class="big">3</div><div class="lab"><div class="num">3</div><h2>Take a warm shower, <span style="white-space:nowrap">1–2 hours</span> before bed</h2></div></div>
-    <div class="body">
-      <p>This is my favourite way to wind down. The warm water brings blood to your skin, and when you step out, your body cools quickly. That drop in temperature is one of the signals your body uses to get ready for sleep.</p>
-      <p><b>Ten minutes is enough.</b> Right before bed is too late for the effect.</p>
-      <div class="res"><i>Research:</i> a review of 17 studies found that a warm shower or bath one to two hours before bed helped people fall asleep faster. Haghayegh et al., Sleep Medicine Reviews, 2019</div>
-    </div>
-  </div>
-  <div class="tip" style="--c: var(--c1)">
-    <div class="ph"><img src="img/writing.jpg" alt=""><div class="lab"><div class="num">4</div><h2>Write tomorrow's to-do list</h2></div></div>
-    <div class="body">
-      <p>Take five minutes and <b>write down everything you need to do tomorrow</b>, on paper.</p>
-      <p>Once it's on paper, your mind can stop going over it. That's exactly what it likes to do at 3 a.m.</p>
-      <div class="res"><i>Research:</i> people who wrote a to-do list for 5 minutes fell asleep about 9 minutes faster than people who wrote about what they had already done. Scullin et al., J. Exp. Psychol. Gen., 2018</div>
-    </div>
-  </div>
-  <div class="tip" style="--c: var(--c1)">
-    <div class="ph"><img src="img/phone.jpg" alt="" style="object-position:50% 40%"><div class="lab"><div class="num">5</div><h2>Dim the lights after 9</h2></div></div>
-    <div class="body">
-      <p>Bright light tells your brain it's still day. After my 9 p.m. alarm I <b>switch off the ceiling light</b>, use a lamp, and put the phone away. A slightly cool bedroom helps as well.</p>
-      <p>If you need your phone at night, the Sleep Switch app is made for that: turn the brightness all the way down and you'll see only a soft dot of light.</p>
-      <div class="res"><i>Research:</i> ordinary room light before bed held back melatonin, the hormone that makes you sleepy, in 99% of people tested. Gooley et al., J. Clin. Endocrinol. Metab., 2011</div>
-    </div>
-  </div>
-
-  <div class="sec"><span class="cap">in bed and still awake</span></div>
+  <div class="sec"><span class="cap">when you wake up</span></div>
 
   <div class="tip" style="--c: var(--c3)">
-    <div class="ph"><img src="img/pillow.jpg" alt=""><div class="lab"><div class="num">6</div><h2>Waking up in the night is normal</h2></div></div>
+    <div class="ph"><img src="img/clock.jpg" alt=""><div class="lab"><div class="num">1</div><h2>Don't look at the clock</h2></div></div>
     <div class="body">
-      <p>Almost everyone wakes a few times a night and forgets it by morning. Before electric light, many people slept in two parts, with a quiet hour awake in between. Old diaries call them first sleep and second sleep.</p>
-      <p>So <b>lie still and stay calm.</b> Very often it passes on its own.</p>
-      <div class="res"><i>Research:</i> Ekirch, Sleep, 2016 (historical records). Wehr, J. Sleep Res., 1992 (people kept in long nights slept in two parts)</div>
+      <p>The moment you see “3:12”, you start counting how many hours are left, and the worry wakes you up even more. <b>Turn the clock away from the bed</b> before you sleep, and put your phone face down: it's a clock too.</p>
+      <div class="res"><i>Research:</i> people who could watch a clock took longer to fall asleep and worried more than those who couldn't. Tang, Schmidt &amp; Harvey, J. Behav. Ther. Exp. Psychiatry, 2007</div>
+      <a class="tech" href="../app/#setup-b478"><div class="if">Already looked, and the mind is counting hours?<b>4-7-8 · 4 rounds</b></div><div class="go"></div></a>
     </div>
   </div>
-  <div class="tip" style="--c: var(--c3)">
-    <div class="ph"><img src="img/clock.jpg" alt=""><div class="lab"><div class="num">7</div><h2>Don't look at the clock</h2></div></div>
-    <div class="body">
-      <p>The moment you see 3:12, you start counting the hours left and how tired you'll be tomorrow. That wakes you up even more.</p>
-      <p><b>Turn the clock away</b> before bed, and put your phone face down. It's a clock too.</p>
-      <div class="res"><i>Research:</i> people who could see a clock took longer to fall asleep and worried more. Tang, Schmidt &amp; Harvey, J. Behav. Ther. Exp. Psychiatry, 2007</div>
-    </div>
-  </div>
+
   <div class="tip" style="--c: var(--c1)">
-    <div class="ph plain"><div class="big">8</div><div class="lab"><div class="num">8</div><h2>Relax your body, part by part</h2></div></div>
+    <div class="ph"><img src="img/phone.jpg" alt="" style="object-position:50% 40%"><div class="lab"><div class="num">2</div><h2>Keep the light low</h2></div></div>
     <div class="body">
-      <p>Start with your feet and move slowly up to your head. <b>Let each part get heavy</b> before you move on: feet, legs, belly, hands, shoulders, face.</p>
-      <p>This is the idea behind yoga nidra and the well-known military sleep method. Go slowly, there's no hurry.</p>
-      <div class="res"><i>Source:</i> the military method was described by Bud Winter in “Relax and Win” (1981)</div>
+      <p>No ceiling light, no scrolling. Bright light tells your brain it's morning. Going to the bathroom? Use a night light, not the big light. Sleep Switch is made for this: <b>turn the brightness all the way down</b> and the screen is almost black, with one soft dot of light.</p>
+      <div class="res"><i>Research:</i> ordinary room light before bed delayed melatonin, the hormone that makes you sleepy, in 99% of people tested. Gooley et al., J. Clin. Endocrinol. Metab., 2011</div>
+      <a class="tech" href="../app/#setup-coherent"><div class="if">Heart pounding after a dream or a noise?<b>Coherent · 5 min</b></div><div class="go"></div></a>
     </div>
   </div>
+
   <div class="tip" style="--c: var(--c2)">
-    <div class="ph plain"><div class="big">9</div><div class="lab"><div class="num">9</div><h2>Park the thought</h2></div></div>
+    <div class="ph"><img src="img/lake.jpg" alt=""><div class="lab"><div class="num">3</div><h2>Breathe out longer than you breathe in</h2></div></div>
     <div class="body">
-      <p>If something important comes up, tell yourself: <b>“I don't need to solve this tonight.”</b></p>
-      <p>If it keeps coming back, write one short line on the paper by your bed and go back to resting.</p>
+      <p>This is the core of it. <b>In through the nose for 4, out slowly for 8.</b> The long out-breath is the body's own brake: the heartbeat slows and the muscles let go. Don't count how many rounds are left, just follow the light.</p>
+      <div class="res"><i>Research:</i> a review of 15 studies found that slow breathing calms the heart rhythm and the nervous system and brings relaxation and less anxiety. Zaccaro et al., Frontiers in Human Neuroscience, 2018</div>
+      <a class="tech" href="../app/#setup-b48"><div class="if">Body tense, can't get comfortable?<b>4-8 · 5 min</b></div><div class="go"></div></a>
     </div>
   </div>
+
+  <div class="tip" style="--c: var(--c1)">
+    <div class="ph"><img src="img/pillow.jpg" alt=""><div class="lab"><div class="num">4</div><h2>Stop trying to sleep</h2></div></div>
+    <div class="body">
+      <p>Sleep is like a cat: the more you chase it, the further it runs. Tell yourself, <b>“I'm just going to rest here, awake.”</b> Lie still, eyes closed, and let the effort go. Sleep usually comes on its own once you stop calling it.</p>
+      <div class="res"><i>Research:</i> people told to lie awake on purpose felt less pressure and less effort around falling asleep. Broomfield &amp; Espie, Behav. Cogn. Psychother., 2003</div>
+      <a class="tech" href="../app/#setup-coherent"><div class="if">Want to rest without a goal?<b>Coherent · 10 min, eyes closed</b></div><div class="go"></div></a>
+    </div>
+  </div>
+
+  <div class="sec"><span class="cap">still awake?</span></div>
+
+  <div class="tip" style="--c: var(--c1)">
+    <div class="ph"><img src="img/window.jpg" alt=""><div class="lab"><div class="num">5</div><h2>Get up, then come back</h2></div></div>
+    <div class="body">
+      <p>Wide awake, or getting annoyed? That's usually about 20 minutes, but don't check. <b>Get up and go to another room.</b> Dim light, something calm and dull: a paper book, folding laundry, breathing. No screens. Go back to bed only when your eyes feel heavy. Your bed stays a place for sleep, not for lying awake.</p>
+      <div class="res"><i>Research:</i> this is “stimulus control”, one of the methods the American Academy of Sleep Medicine recommends for long-term insomnia. Edinger et al., J. Clin. Sleep Med., 2021</div>
+      <a class="tech" href="../app/#setup-coherent"><div class="if">Sitting up in the other room?<b>Coherent · 10 min</b></div><div class="go"></div></a>
+    </div>
+  </div>
+
+  <div class="sec"><span class="cap">before you go to bed</span></div>
+
   <div class="tip" style="--c: var(--c3)">
-    <div class="ph plain"><div class="big">10</div><div class="lab"><div class="num">10</div><h2>Give your mind a simple game</h2></div></div>
+    <div class="ph"><img src="img/writing.jpg" alt=""><div class="lab"><div class="num">6</div><h2>Write tomorrow's to-do list</h2></div></div>
     <div class="body">
-      <p>Pick a word, and <b>for each letter, picture a few things that start with it</b>, one at a time. It's hard to picture a banana and worry about Monday at the same time.</p>
-      <div class="game"><b>An example.</b> Take the word BLANKET. B: banana, bicycle, boat. L: lemon, ladder, lamp. A: apple, anchor… A few seconds on each, no hurry.</div>
-      <div class="res"><i>Research:</i> people with insomnia who pictured calm scenes fell asleep faster than people given no instructions. Harvey &amp; Payne, Behaviour Research and Therapy, 2002. The word game is known as the cognitive shuffle (Luc Beaudoin)</div>
+      <p>Tonight, five minutes before bed, write down everything you need to do tomorrow. Paper, not your phone. <b>The list holds it, so your head doesn't have to</b> at 3 a.m.</p>
+      <div class="res"><i>Research:</i> people who wrote a to-do list for 5 minutes fell asleep about 9 minutes faster than those who wrote about what they'd already done. Scullin et al., J. Exp. Psychol. Gen., 2018</div>
+      <a class="tech" href="../app/#setup-b478"><div class="if">List done, lights out?<b>4-7-8 · 4 rounds</b></div><div class="go"></div></a>
     </div>
   </div>
-  <div class="tip" style="--c: var(--c1)">
-    <div class="ph plain"><div class="big">11</div><div class="lab"><div class="num">11</div><h2>Stop trying to fall asleep</h2></div></div>
-    <div class="body">
-      <p>Trying hard to sleep keeps you awake. So does checking every few minutes whether it's working.</p>
-      <p>Tell yourself <b>you're just resting with your eyes closed</b>. Rest is good for you too. Sleep often comes once you stop waiting for it.</p>
-      <div class="res"><i>Research:</i> people told to stay awake on purpose felt less pressure around sleep and fell asleep more easily. Broomfield &amp; Espie, Behav. Cogn. Psychother., 2003</div>
-    </div>
-  </div>
+
   <div class="tip" style="--c: var(--c2)">
-    <div class="ph plain"><div class="big">12</div><div class="lab"><div class="num">12</div><h2>Still wide awake? Get up for a while</h2></div></div>
+    <div class="ph"><img src="img/drink.jpg" alt=""><div class="lab"><div class="num">7</div><h2>Skip the evening drink</h2></div></div>
     <div class="body">
-      <p>If you're wide awake or getting annoyed, <b>get up and go to another room.</b> Keep the light dim and do something quiet and a bit boring: a paper book, folding laundry. No screens.</p>
-      <p>Go back to bed when your eyes feel heavy. This way your bed stays a place for sleep, not for lying awake.</p>
-      <div class="res"><i>Research:</i> this is called stimulus control, one of the methods the American Academy of Sleep Medicine recommends for long-term insomnia. Edinger et al., J. Clin. Sleep Med., 2021</div>
+      <p>A glass of wine helps you drop off, then <b>wakes you up in the second half of the night.</b> If you often wake at 2 or 3 a.m., try a week of caffeine-free herbal tea instead and see what changes. <b>Same for coffee: keep it to the morning.</b></p>
+      <div class="res"><i>Research:</i> a review of 27 studies: alcohol deepens the first half of the night and disrupts the second half. Ebrahim et al., Alcohol Clin. Exp. Res., 2013. And a strong dose of caffeine (about 4 cups of coffee) taken 6 hours before bed still cut sleep by more than an hour. Drake et al., J. Clin. Sleep Med., 2013</div>
+      <a class="tech" href="../app/#setup-b48"><div class="if">Winding down without the glass?<b>4-8 · 5 min in bed</b></div><div class="go"></div></a>
     </div>
   </div>
-
-  <div class="sec"><span class="cap">the next morning</span></div>
-
-  <div class="tip" style="--c: var(--c1)">
-    <div class="ph plain"><div class="big">13</div><div class="lab"><div class="num">13</div><h2>After a bad night, get up at your usual time</h2></div></div>
-    <div class="body">
-      <p>It's tempting to stay in bed and catch up. Don't. <b>Get up at your usual time</b>, go out into the daylight (step 1), and go to bed at your usual time in the evening.</p>
-      <p>One bad night does little harm. A shifted body clock is what makes the next nights hard.</p>
-      <div class="res"><i>Research:</i> a regular wake-up time is part of the insomnia treatments the American Academy of Sleep Medicine recommends. Edinger et al., J. Clin. Sleep Med., 2021</div>
-    </div>
-  </div>
-
-  <div class="boring"><h3>When to see a doctor</h3>If you often wake up gasping, snore loudly, or feel your heart racing at night, mention it to your doctor. The same goes if you've slept badly at least 3 nights a week for 3 months. For long-term insomnia, the first treatment doctors recommend is a short course of CBT-I (Qaseem et al., Ann. Intern. Med., 2016).</div>
 
   <div class="ph end">
     <img src="img/moon.jpg" alt="">
     <div class="lab">
       <div class="cap">tonight</div>
       <h3>Keep Sleep Switch<br>by your bed</h3>
-      <p>Turn the brightness down, choose the practice that fits how you feel, and follow the light.</p>
+      <p>Brightness down, pick the one that fits, follow the light. Then put the phone face down and let sleep come.</p>
       <a class="btn" href="../app/">Open Sleep Switch</a>
     </div>
   </div>
 
   <div class="bye">Take care of yourself,<br>and sleep well.<div class="sig">Leo</div></div>
 
-  <div class="note">This guide is for general wellbeing, not medical advice. If you're pregnant or have a heart, lung or blood pressure condition, check with your doctor before breath holds such as 4-7-8. Photos: Unsplash.</div>
+  <div class="note">This guide is for general wellbeing, not medical advice. If you've slept badly at least 3 nights a week for 3 months, talk to your doctor: the first-choice treatment for long-term insomnia is a short course of CBT-I (cognitive behavioural therapy for insomnia), recommended by the American College of Physicians (Qaseem et al., Ann. Intern. Med., 2016). If you're pregnant or have a heart, lung or blood pressure condition, check with your doctor before breath holds such as 4-7-8. Photos: Unsplash.</div>
   <footer>Leo Soloviev · byleo.org</footer>
 </main>
 <script>
   (function () { let s = 5, out = ''; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < 300; i++) out += `<circle cx="${(r() * 400).toFixed(1)}" cy="${(r() * 7400).toFixed(1)}" r="${(0.5 + r() * 0.9).toFixed(2)}" fill="#fff" opacity="${(0.1 + r() * 0.35).toFixed(2)}"/>`;
+    for (let i = 0; i < 220; i++) out += `<circle cx="${(r() * 400).toFixed(1)}" cy="${(r() * 4000).toFixed(1)}" r="${(0.5 + r() * 0.9).toFixed(2)}" fill="#fff" opacity="${(0.1 + r() * 0.35).toFixed(2)}"/>`;
     document.getElementById('stars').innerHTML = out; })();
 </script>
 </body>
