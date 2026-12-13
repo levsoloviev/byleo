@@ -820,7 +820,12 @@ mark{background:none;color:var(--gold);font-weight:400}
       if (new URLSearchParams(location.search).get("from") === "email") localStorage.setItem("sb.joined", "1");
       for (let i = 0; i < localStorage.length; i++) if ((localStorage.key(i) || "").startsWith("sb.")) { known = true; break; }
     } catch {}
-    if (known) return;
+    if (known) {
+      // Subscribers: open the app in a new tab, so a computer with Sleep Switch installed opens the installed app
+      // (Chrome hands links to an installed app only when they open in a new tab, as links from an email do).
+      document.querySelectorAll('a[href^="https://byleo.org/sleep-switch/app/"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
+      return;
+    }
     document.querySelectorAll('a[href^="https://byleo.org/sleep-switch/app/"]').forEach((a) => { a.href = LANDING; });
   })();
   </script>
