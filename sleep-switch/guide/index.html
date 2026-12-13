@@ -2,15 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The 3 a.m. guide · Sleep Switch</title>
+<title>How I got my sleep back · the 3 a.m. guide · byleo.org</title>
+<meta name="description" content="My story, my two rules for quality sleep, and what to do tonight if you can't sleep. A free guide from breathwork coach Leo Soloviev.">
+<link rel="canonical" href="https://byleo.org/sleep-switch/guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="byleo.org">
+<meta property="og:url" content="https://byleo.org/sleep-switch/guide/">
+<meta property="og:title" content="I used to work until 4 a.m. Here's how I got my sleep back">
+<meta property="og:description" content="My story, my two rules for quality sleep, and what to do tonight if you can't sleep. A free guide from breathwork coach Leo Soloviev.">
+<meta property="og:image" content="https://byleo.org/sleep-switch/guide/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A man working at a laptop by a rainy window at night, with the title of the guide">
+<meta name="twitter:card" content="summary_large_image">
+
 <meta name="theme-color" content="#060A14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* The 3 a.m. guide v2 (Leo 2026-12-11): the Sleep Switch app interface (moon theme, Manrope, thin type),
+  /* v3 draft of the 3 a.m. guide; based on v2 (Leo 2026-12-11): the Sleep Switch app interface (moon theme, Manrope, thin type),
      a photo for every tip (people + night nature, Unsplash), every tip leads into one of the 3 techniques with a link into the app */
   :root { --fg: #F4F1EC; --mute: rgba(244,241,236,0.58); --faint: rgba(244,241,236,0.13); --card: #0A1020; --gold: #F7E3B0;
           --c1: #C9D6F2; --c2: #A8DCE8; --c3: #CFC3F2; }
@@ -18,7 +30,8 @@
   html, body { margin: 0; background: #060A14; }
   body { color: var(--fg); font-family: Manrope, Inter, -apple-system, system-ui, sans-serif; font-weight: 300; -webkit-font-smoothing: antialiased; }
   main { position: relative; max-width: 480px; margin: 0 auto; padding: 0 18px 48px; overflow: hidden; }
-  #stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #stars { display: none; } /* the star dots showed as specks over the text on phones (Leo 2026-12-13) */
+  .ph { isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); } /* iPhone Safari: keep photos clipped to the rounded cards */
   a { color: inherit; }
 
   /* photo cards */
@@ -33,11 +46,16 @@
   .hero img { filter: saturate(.95) brightness(1.15) contrast(1.05); transform: scale(1.35); transform-origin: 50% 100%; }
   .hero h1 { font-size: 36px; text-wrap: balance; font-weight: 300; line-height: 1.06; letter-spacing: -.02em; margin: 8px 0 10px; }
   .hero p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(244,241,236,.8); max-width: 330px; }
+  .hero::after { background: linear-gradient(180deg, rgba(6,10,20,0) 25%, rgba(6,10,20,.6) 55%, rgba(6,10,20,.95) 100%), linear-gradient(180deg, rgba(42,61,107,.22), rgba(42,61,107,.22)); }
+  .hero .cap { color: var(--gold); font-size: 11.5px; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+  .hero h1 { color: #fff; font-weight: 400; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+  .hero p { color: rgba(255,255,255,.92); text-shadow: 0 1px 10px rgba(0,0,0,.6); }
   .moon { position: absolute; right: 20px; top: 20px; z-index: 1; }
 
   /* intro + key */
   .intro { position: relative; margin: 26px 4px 0; font-size: 16px; line-height: 1.6; color: rgba(244,241,236,.82); }
   .intro b { color: var(--fg); font-weight: 500; }
+  .intro p { margin: 0 0 14px; } .intro p:last-child { margin-bottom: 0; }
   .key { position: relative; margin: 24px 0 0; padding: 4px 18px; border-radius: 22px; background: var(--card); border: 1px solid var(--faint); }
   .key .cap { padding: 16px 0 6px; }
   .key .now { margin: 16px 0 2px; padding: 12px 14px; border-radius: 14px; background: rgba(247,227,176,.08); border: 1px dashed rgba(247,227,176,.35); font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.8); }
@@ -60,8 +78,8 @@
   .body { padding: 18px 20px 20px; }
   .body p { margin: 0; font-size: 15px; line-height: 1.62; color: rgba(244,241,236,.8); }
   .body p b { color: var(--fg); font-weight: 500; }
-  .res { margin-top: 14px; font-size: 12px; line-height: 1.5; color: var(--mute); padding-left: 12px; border-left: 2px solid var(--faint); }
-  .res i { font-style: normal; color: rgba(244,241,236,.8); font-weight: 500; }
+  .res { margin-top: 14px; padding: 11px 14px 12px; border-radius: 14px; background: rgba(255,255,255,.05); font-size: 12.5px; line-height: 1.5; color: rgba(244,241,236,.72); }
+  .res i { display: table; margin-bottom: 7px; font-style: normal; font-size: 9px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; background: var(--gold); color: #111; }
   /* the technique each tip leads into */
   .tech { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 13px 16px; border-radius: 18px; text-decoration: none; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 18%, transparent), rgba(255,255,255,.03)); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
   .tech .if { flex: 1; font-size: 13px; line-height: 1.4; color: var(--mute); }
@@ -79,120 +97,732 @@
   .note { position: relative; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--faint); font-size: 11.5px; line-height: 1.6; color: rgba(244,241,236,.42); }
   footer { position: relative; margin-top: 16px; text-align: center; font-size: 11.5px; color: rgba(244,241,236,.42); }
   @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .tip, .key, .end { break-inside: avoid; } }
+
+.plain{background:radial-gradient(120% 140% at 85% 0%,color-mix(in srgb,var(--c) 28%,#0A1020) 0%,#0A1020 70%);}
+.plain::after{display:none}
+.plain .big{position:absolute;right:18px;top:6px;font-size:120px;font-weight:200;line-height:1;color:rgba(244,241,236,.1)}
+.str{display:inline-block;margin-top:12px;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:20px;border:1px solid var(--faint);color:var(--mute)}
+.str.hi{color:#BFE3C4;border-color:rgba(191,227,196,.35)}
+.str.mid{color:var(--gold);border-color:rgba(247,227,176,.35)}
+.str.lo{color:#C9D6F2;border-color:rgba(201,214,242,.35)}
+.tip .ph.plain{height:170px}
+.game{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(247,227,176,.08);border:1px dashed rgba(247,227,176,.35);font-size:14px;line-height:1.55;color:rgba(244,241,236,.85)}
+.quick{position:relative;margin:24px 0 0;padding:16px 18px;border-radius:22px;background:rgba(247,227,176,.07);border:1px solid rgba(247,227,176,.3);font-size:15px;line-height:1.55;color:rgba(244,241,236,.85)}
+.quick ol{margin:10px 0 4px;padding-left:20px}
+.quick li{margin-bottom:6px}
+.quick .qn{margin-top:10px;font-size:12.5px;color:var(--mute)}
+.quick b{color:var(--gold);font-weight:500}
+.share{position:relative;margin:24px 4px 0;padding:14px 14px 12px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--faint);text-align:center}
+.share p{margin:0 0 10px;font-size:14px;line-height:1.45;color:rgba(244,241,236,.85)}
+.share-main{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border:0;border-radius:40px;background:var(--fg);color:#000;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.share-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.share-ic{display:block;padding:0;border:0;background:none;text-decoration:none;cursor:pointer}
+.share-dot{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;transition:filter .2s}
+.share-lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.share-ic .share-dot{border:0;color:#fff}
+.share-ic.wa .share-dot{background:#25D366}.share-ic.tg .share-dot{background:#24A1DE}.share-ic.fb .share-dot{background:#1877F2}.share-ic.ml .share-dot{background:#fff}.share-ic.lk .share-dot{background:#F4F1EC;color:#0B1222}
+.share-ic:hover .share-dot{filter:brightness(1.08)}
+.share-count{margin-top:8px;font-size:12.5px;color:var(--gold)}
+.share-count:empty{display:none}
+.talk{position:relative;margin:40px 4px 0}
+.talk .cap{color:var(--gold)}
+.talk h3{margin:8px 0 12px;font-size:26px;font-weight:300;letter-spacing:-.01em;line-height:1.15}
+.talk > p{margin:0 0 12px;font-size:15.5px;line-height:1.6;color:rgba(244,241,236,.85)}
+.talk-form{margin:18px 0 6px;padding:16px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid var(--faint)}
+.talk-name,.talk-text{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px 14px;border-radius:14px;border:1px solid rgba(244,241,236,.18);background:rgba(0,0,0,.25);color:var(--fg);font:inherit;font-size:16px;font-weight:300;outline:none} /* 16px: iPhone doesn't zoom in on tap */
+.talk-name:focus,.talk-text:focus{border-color:rgba(247,227,176,.6)}
+.talk-text{resize:vertical;min-height:84px;line-height:1.5}
+.talk-name::placeholder,.talk-text::placeholder{color:rgba(244,241,236,.4)}
+.talk-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.talk-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.talk-small{font-size:11.5px;line-height:1.4;color:var(--mute)}
+.talk-send{flex:none;padding:11px 26px;border:0;border-radius:40px;background:var(--fg);color:#000;font:inherit;font-size:14.5px;font-weight:500;letter-spacing:.02em;cursor:pointer}
+.talk-send:disabled{opacity:.5}
+.talk-msg{min-height:0;margin-top:8px;font-size:13px;color:#F0B9A0}
+.talk-msg:empty{display:none}
+.talk-msg.ok{color:var(--gold)}
+.talk-list{margin-top:14px}
+.talk-item{display:flex;gap:12px;padding:16px 0;border-top:1px solid var(--faint)}
+.talk-av{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;border:1px solid rgba(244,241,236,.18)}
+.talk-av svg{display:block}
+.talk-body{flex:1;min-width:0}
+.talk-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.talk-head b{font-weight:500;font-size:14.5px;color:var(--fg)}
+.talk-head span{font-size:11.5px;color:var(--mute)}
+.talk-body p{margin:4px 0 6px;font-size:14.5px;line-height:1.55;color:rgba(244,241,236,.85);overflow-wrap:anywhere}
+.talk-like{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:20px;border:1px solid var(--faint);background:none;color:var(--mute);font:inherit;font-size:12px;cursor:pointer}
+.talk-like:hover{color:var(--fg);border-color:rgba(244,241,236,.4)}
+.talk-like.on{color:var(--gold);border-color:rgba(247,227,176,.45)}
+.talk-like.on svg{color:#E5484D}
+.talk-like.on path{fill:#E5484D;stroke:#E5484D}
+.talk-pages{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.talk-pg{min-width:36px;height:36px;padding:0 10px;border-radius:18px;border:1px solid var(--faint);background:none;color:var(--mute);font:inherit;font-size:14px;cursor:pointer}
+.talk-pg:hover:not(:disabled){color:var(--fg);border-color:rgba(244,241,236,.4)}
+.talk-pg.on{background:var(--fg);color:#000;border-color:var(--fg);font-weight:500}
+.talk-pg.arrow{font-size:18px;line-height:1}
+.talk-pg:disabled{opacity:.3;cursor:default}
+.talk-gap{color:var(--mute);padding:0 2px}
+.talk > p.talk-rules{margin:2px 4px 0;font-size:11.5px;color:rgba(244,241,236,.4)}
+.boring{position:relative;margin:40px 4px 0;font-size:14.5px;line-height:1.6;color:rgba(244,241,236,.8)}
+.boring h3{margin:0 0 8px;font-size:22px;font-weight:300}
+
+.me{position:relative;display:flex;align-items:center;gap:14px;margin:26px 4px 0}
+.me img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:1px solid rgba(244,241,236,.35)}
+.me .who b{display:block;font-weight:400;font-size:24px;letter-spacing:-.01em}
+.me .who span{display:block;font-size:12.5px;line-height:1.5;color:var(--mute);letter-spacing:0}
+
+.cta{position:relative;margin:22px 0 0;padding:14px 18px;border-radius:20px;background:var(--card);border:1px solid var(--faint);font-size:14.5px;line-height:1.55;color:rgba(244,241,236,.82)}
+.cta a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.alt{display:block;text-align:center;margin-top:12px;font-size:13px;color:rgba(244,241,236,.7)}
+
+.frame{position:relative;margin:22px 0 0;padding:20px 20px 22px;border-radius:26px;background:linear-gradient(180deg,rgba(247,227,176,.10),rgba(247,227,176,.04));border:1px solid rgba(247,227,176,.38)}
+.frame .me{margin:0 0 16px}
+.frame p{margin:0 0 14px;font-size:15.5px;line-height:1.62;color:rgba(244,241,236,.88)}
+.frame p:last-child{margin-bottom:0}
+.frame b{color:var(--fg);font-weight:500}
+html{scroll-behavior:smooth}
+#rule1{scroll-margin-top:16px}
+mark{background:none;color:var(--gold);font-weight:400}
+.frame a.jump{color:var(--gold);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}
+.frame .res{margin:-4px 0 14px}
+.frame a.get{display:block;text-align:center;margin:4px 0 16px;padding:14px 0;border-radius:40px;background:var(--gold);color:#060A14;font-weight:500;font-size:15px;text-decoration:none}
+.frame .rule{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);font-size:15px;line-height:1.6}
+.body p + p{margin-top:13px}
+
+.hook{position:relative;margin:16px 0 0;padding:18px 20px 16px;border-radius:26px;background:rgba(247,227,176,.07);border:1px solid rgba(247,227,176,.3)}
+.hook .cap{color:var(--gold);margin-bottom:10px}
+.hook p{margin:0 0 12px;font-size:15px;line-height:1.6;color:rgba(244,241,236,.85)}
+.hook ul{margin:0 0 12px;padding-left:18px;font-size:15px;line-height:1.55;color:rgba(244,241,236,.85)}
+.hook li{margin-bottom:8px}
+.hook b{color:var(--fg);font-weight:500}
+.risk{margin:2px 0 4px;border-top:1px solid var(--faint)}
+.risk div{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--faint)}
+.risk b{font-size:22px;font-weight:300;letter-spacing:-.02em;color:var(--gold);line-height:1.1}
+.risk em{font-style:normal;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-right:4px;vertical-align:3px}
+.risk span{font-size:15px;line-height:1.35;color:var(--fg)}
+.risk small{display:inline;margin-left:8px;font-size:12px;color:var(--mute)}
+@media (max-width:460px){.risk div{grid-template-columns:84px 1fr}.risk small{display:block;margin:2px 0 0}}
+.tip .lab .cap{margin-bottom:8px;color:rgba(244,241,236,.75)}
+.rule1,.rule2{border-color:rgba(247,227,176,.6)}
+.rules-head{position:relative;margin:48px 4px 4px}
+.rules-head .cap{color:var(--gold)}
+.rules-head h2{margin:8px 0 0;font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+.tip.rule1 .lab .cap,.tip.rule2 .lab .cap{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:20px;background:var(--gold);color:#111;font-size:9.5px;font-weight:500;letter-spacing:.14em}
+.rule1 h2,.rule2 h2{font-size:30px!important}
+.rule1 .big,.rule2 .big{position:absolute;right:18px;top:6px;z-index:1;font-size:120px;font-weight:200;line-height:1;color:rgba(247,227,176,.4)}
+.tip .body .tech{margin:18px 0 0}
+.tip .body .tech + .tech{margin-top:10px}
+.tip .body .tech + p,.tip .body .tech + .res,.tip .body .tech + .mine{margin-top:18px}
+.tech .if small{display:block;margin-top:4px;font-size:12.5px;line-height:1.45;color:rgba(244,241,236,.7)}
+
+.awake{margin:14px 0 0;padding:12px 18px;border-radius:40px;border:1px solid rgba(168,220,232,.35);background:rgba(168,220,232,.06);text-align:center;font-size:14.5px;line-height:1.5}
+.awake{padding:0!important;border:0!important;background:none!important}
+.awake a.btn{color:#000;line-height:1.4;padding:14px 20px;letter-spacing:.01em;font-size:14.5px}
+.awake a span{color:#A8DCE8}
+.btn-go{display:flex!important;align-items:center;justify-content:space-between;gap:14px;text-align:left!important;padding:16px 12px 16px 26px!important} /* more air when the text wraps on phones (Leo 2026-12-13) */
+.btn-go .t{color:#000!important;font-size:15px;line-height:1.4;font-weight:400;letter-spacing:.01em}
+.btn-go small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(0,0,0,.5);font-weight:400;margin-bottom:4px}
+.btn-go b{font-weight:500;white-space:nowrap;border-bottom:1px solid #000;padding-bottom:1px}
+.btn-go .arr{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,0,0,.7);display:grid;place-items:center;transition:transform .2s ease}
+.btn-go:hover .arr{transform:translateX(2px)}
+.awake a.jump{display:block;margin-top:2px;font-size:12.5px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.now{position:relative;margin:16px 0 0;padding:18px 20px;border-radius:26px;background:linear-gradient(180deg,rgba(168,220,232,.12),rgba(168,220,232,.04));border:1px solid rgba(168,220,232,.4)}
+.now .cap{color:#A8DCE8;margin-bottom:8px}
+.now p{margin:0 0 8px;font-size:15px;line-height:1.55;color:rgba(244,241,236,.88)}
+.now ol{margin:0 0 6px;padding-left:20px;font-size:15px;line-height:1.55;color:rgba(244,241,236,.88)}
+.now li{margin-bottom:6px}
+.now .small{margin:10px 0 0;font-size:12.5px;color:var(--mute)}
+.mine{margin-top:12px!important;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.04);font-size:14px!important;font-style:italic;color:rgba(244,241,236,.78)!important}
+.plan{position:relative;margin:46px 0 0;padding:22px 20px;border-radius:26px;background:linear-gradient(180deg,rgba(247,227,176,.12),rgba(247,227,176,.04));border:1px solid rgba(247,227,176,.4)}
+.plan .cap{color:var(--gold)}
+.plan h3{margin:6px 0 12px;font-size:26px;font-weight:300}
+.plan ul{list-style:none;margin:0 0 12px;padding:0}
+.plan li{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:15px;line-height:1.5;color:rgba(244,241,236,.9)}
+.plan .box{flex:none;width:20px;height:20px;margin-top:1px;border-radius:6px;border:1.5px solid rgba(247,227,176,.7)}
+.plan p{margin:0 0 16px;font-size:14px;color:var(--mute)}
+.bye img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid rgba(244,241,236,.35);margin-bottom:10px}
+.bye p{margin:0 auto 10px;max-width:340px}
+.bye .ps{margin-top:18px;font-size:13.5px;font-style:italic;color:var(--mute)}
+.bye{display:flex;gap:14px;align-items:flex-start;text-align:left!important;margin:34px 4px 0!important}
+.bye img{flex:none;width:52px!important;height:52px!important;margin:2px 0 0!important}
+.bye-t p{margin:0!important;max-width:none!important}
+.bye .sig{display:inline;margin:0!important;font-size:inherit!important;font-weight:500!important;color:var(--fg)}
+.bye .ps{margin-top:8px!important;font-size:13px!important}
 </style>
 </head>
 <body>
 <main>
-  <svg id="stars" viewBox="0 0 400 4000" preserveAspectRatio="xMidYMid slice"></svg>
+  <svg id="stars" viewBox="0 0 400 7400" preserveAspectRatio="xMidYMid slice"></svg>
 
   <div class="ph hero">
-    <img src="img/hero.jpg" alt="" style="object-position:50% 60%">
+    <img src="img/hero-desk.jpg" alt="" style="object-position:58% 50%;transform:none;filter:saturate(.9) brightness(.95) contrast(1.08)">
     <svg class="moon" width="28" height="28" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="#F7E3B0" opacity=".9"/><circle cx="18" cy="9" r="9" fill="#0B1222"/></svg>
     <div class="lab">
       <div class="cap" style="line-height:1.7">Leo Soloviev · Sleep Switch<br>the 3 a.m. guide</div>
-      <h1>Woke up at night? Fall back asleep.</h1>
-      <p>7 simple things that work, each backed by research, and the technique to use with each one.</p>
+      <h1>I used to work until 4&nbsp;a.m. Here's how I got my sleep back.</h1>
+      <p>My story, my two rules, and what to do tonight if you can't sleep.</p>
     </div>
   </div>
 
-  <p class="intro">First, the good news: <b>waking up in the night is normal.</b> Everyone wakes a few times a night, most of us just don't remember it. The trouble starts when the mind switches on and turns a short wake-up into an hour. Everything here has one goal: <b>keep the mind from switching on.</b></p>
-
-  <div class="key">
-    <div class="now"><b>Reading this in bed right now?</b> Stop here. Brightness down, pick one technique below, breathe. Read the rest tomorrow.</div>
-    <div class="cap">which technique tonight</div>
-    <a href="../app/#setup-coherent" style="color:var(--c1)"><span>heart pounding</span><b>Coherent</b></a>
-    <a href="../app/#setup-b48" style="color:var(--c2)"><span>body tense</span><b>4-8</b></a>
-    <a href="../app/#setup-b478" style="color:var(--c3)"><span>thoughts racing</span><b>4-7-8</b></a>
+  <div class="awake">
+    <a class="btn btn-go" href="https://byleo.org/sleep-switch/app/#setup-b48"><span class="t"><small>Can't sleep?</small>Breathe with me in my free <b>Sleep Switch</b> app</span><span class="arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 
-  <div class="sec"><span class="cap">when you wake up</span></div>
+  <div class="frame">
+    <div class="me">
+      <img src="img/leo.jpg" alt="Leo">
+      <div class="who"><b>Hi, I'm Leo.</b><span>Breathwork and meditation coach<br>Practising since 2013. Coaching&nbsp;since&nbsp;2017</span></div>
+    </div>
+    <p>For years I slept badly and thought it was just part of the job. I was a corporate lawyer on Wall Street, in London and in Moscow. When a big deal was closing and only a couple of hours were left for sleep, <mark>it was often easier to lie down under my desk</mark> than to go home, so I could get straight back to work.</p>
+    <p>Later I left law and started my own online project. There was so much work that I fell into a routine of <b>finishing things at night, until 4–5 a.m.</b>, and then, exhausted, sleeping until lunch. I felt low most of the time, and my health started to suffer, <mark>even though I was getting my 8 hours</mark>. I put it down to tiredness. Now I know my body clock was out of sync.</p>
+    <p>Back then I didn't think about health at all. That changed in 2013, when I had surgery. I started researching health in depth, and one idea stopped me: <mark>your body runs on an internal clock</mark>, and if you keep breaking it, the risk of serious illness goes up.</p>
+    <p>What worried me most were the findings on people who work at night: they had a <b>higher risk of cancer</b>. The study I remember best was about nurses on night shifts.</p>
+    <div class="res"><i>Research</i>Nurses with 30+ years of rotating night shifts had a <mark>36% higher risk of breast cancer</mark>. Schernhammer et al., J. Natl Cancer Inst., 2001. The WHO cancer agency (IARC) lists night shift work as <mark>"probably carcinogenic"</mark>.</div>
+    <p>So it wasn't only how long I slept. It was <b>when</b>. Your biological rhythm has a natural window for sleep, set by day and night, and the key is to fall asleep inside it, <mark>before a certain hour</mark>. Which hour? See <a class="jump" href="#rule1">my first rule ↓</a></p>
+  </div>
 
-  <div class="tip" style="--c: var(--c3)">
-    <div class="ph"><img src="img/clock.jpg" alt=""><div class="lab"><div class="num">1</div><h2>Don't look at the clock</h2></div></div>
+  <div class="hook">
+    <div class="cap">what research shows today</div>
+    <p>Years later, much bigger studies confirmed those fears. When you keep going to sleep late, against your body clock, <mark>the risks add up</mark>:</p>
+    <div class="risk">
+      <div><b><em>up to</em>34%</b><span>early death<small>bright light at night</small></span></div>
+      <div><b>25%</b><span>heart disease<small>asleep after midnight</small></span></div>
+      <div><b>1.9×</b><span>mental health disorders<small>strong night owls</small></span></div>
+      <div><b>30%</b><span>diabetes<small>strong night owls</small></span></div>
+      <div><b>25%</b><span>lung cancer death<small>15+ years of night shifts</small></span></div>
+    </div>
+    <div class="res"><i>Research</i>Windred et al., PNAS, 2024 (89,000 people). Nikbakhtian et al., Eur. Heart J. Digital Health, 2021 (88,000). Knutson &amp; von Schantz, Chronobiol. Int., 2018 (433,000). Gu et al., Am. J. Prev. Med., 2015 (75,000 nurses). Large observational studies: a strong link, not proof of cause.</div>
+  </div>
+
+  <div class="intro">So, back in 2013, I started looking for what really works for sleep and health. I began studying meditation and breathwork, and later trained with teachers from the UK, the US and India. In India I spent several months with traditional teachers, from the south to the Himalayas, including <b>intensive meditation retreats of up to a month</b>. Of everything I tried, two habits made the biggest difference to my sleep and my general well-being. They became my two rules, and to this day <mark>nothing else helps me as much</mark>.</div>
+
+  <div class="rules-head"><div class="cap">my two rules</div><h2>My two most important rules for quality sleep</h2></div>
+
+  <div class="tip rule1" id="rule1" style="--c: var(--gold)">
+    <div class="ph"><img src="img/rule1.jpg" alt="" style="object-position:50% 62%;filter:saturate(1) brightness(1.15)"><div class="big">1</div><div class="lab"><div class="cap">rule 1 · the most important one</div><h2>In bed between 9 and 10&nbsp;p.m.</h2></div></div>
     <div class="body">
-      <p>The moment you see “3:12”, you start counting how many hours are left, and the worry wakes you up even more. <b>Turn the clock away from the bed</b> before you sleep, and put your phone face down: it's a clock too.</p>
-      <div class="res"><i>Research:</i> people who could watch a clock took longer to fall asleep and worried more than those who couldn't. Tang, Schmidt &amp; Harvey, J. Behav. Ther. Exp. Psychiatry, 2007</div>
-      <a class="tech" href="../app/#setup-b478"><div class="if">Already looked, and the mind is counting hours?<b>4-7-8 · 4 rounds</b></div><div class="go"></div></a>
+      <p>I'm in bed between 9 and 10 p.m. every night, weekends too. Most of us need a while to drift off, so if you're in bed by then, you'll fall asleep <mark>right in the window where the heart study above saw the lowest risk</mark>.</p>
+      <p>I know this won't suit everyone, and it took me years to get here. I don't party, and I don't go out at night. That's just me, but it makes a big difference: my days have a clear structure, so going to bed early and getting up early comes easily.</p>
+      <p>Repetition helps too. When you do the same thing every evening, your brain builds new connections for it, and <b>each time it gets easier</b>, until it's simply a habit.</p>
+      <p>One unusual trick really helps: <mark>set an alarm not for the morning, but for bedtime</mark>, say <b>9 p.m.</b>, when it's time to start getting ready for bed. It's amazing how well it works.</p>
+      <p>And mornings take care of themselves: you'll start waking up between <mark>5:30 and 6&nbsp;a.m.</mark> In Ayurveda, India's traditional science of health, the classic daily routine sees waking before 6&nbsp;a.m. as one of the healthiest ways to start the day.</p>
+      <div class="res"><i>Research</i>People with the most regular sleep had a 20–48% lower risk of dying early, and <mark>regularity mattered more than hours</mark>. Windred et al., Sleep, 2023. <mark>A new daily habit becomes automatic in about 66 days</mark> on average. Lally et al., Eur. J. Soc. Psychol., 2010</div>
     </div>
   </div>
+
+  <div class="tip rule2" style="--c: var(--c2)">
+    <div class="ph"><img src="img/rule2.jpg" alt="" style="object-position:50% 50%;filter:saturate(.95) brightness(1.1)"><div class="big">2</div><div class="lab"><div class="cap">rule 2 · just as important</div><h2>Breathwork / meditation every night</h2></div></div>
+    <div class="body">
+      <p>I don't go to sleep without a breathing or meditation practice. I live by a little saying: <mark>“breakfast has to be earned”</mark>, so no breakfast until I've practised. And at night, <mark>no sleep until I've practised again</mark>. Brushing your teeth is hygiene for the body. This is <b>hygiene for the mind</b>.</p>
+      <p>Think about it: the state you fall asleep in, and the thoughts you take to bed, <mark>stay with you for the next 8 hours</mark>. Fall asleep scrolling, and that's what you sleep with. Fall asleep after a few slow breaths, and you take that calm into the night.</p>
+      <p>For most people, just <mark>5 minutes of slow breathing</mark> makes a big difference. Whether you're new to breathwork or not, I recommend starting with <b>3 basic techniques</b>. They're the foundation, they work even in small doses, and for all their simplicity, they're <mark>some of the best for falling asleep</mark>.</p>
+      <p>I put them into my <b>free Sleep Switch app</b>. You choose how long, and there's no voice, just the sound of the breath to follow. Dim the screen, catch the rhythm, then put the phone down and keep breathing.</p>
+      <p><b>Pick the one that fits how you feel tonight:</b></p>
+      <a class="tech" style="--c: var(--c1)" href="https://byleo.org/sleep-switch/app/#setup-coherent"><div class="if">Not sure? Start here<b>Coherent · 5 min</b><small>Even breaths in and out: <mark>the rhythm your heart wants before sleep</mark>.</small></div><div class="go"></div></a>
+      <a class="tech" style="--c: var(--c2)" href="https://byleo.org/sleep-switch/app/#setup-b48"><div class="if">Still wound up after the day?<b>4-8 · 5 min</b><small>The breath out is twice as long. It tells your body it's time to rest.</small></div><div class="go"></div></a>
+      <a class="tech" style="--c: var(--c3)" href="https://byleo.org/sleep-switch/app/#setup-b478"><div class="if">Mind won't stop?<b>4-7-8 · 4 rounds</b><small>Counting the hold leaves no room for worries. Dr Andrew Weil calls it <mark>"a natural tranquilizer for the nervous system"</mark>.</small></div><div class="go"></div></a>
+      <p class="mine">Tip: add it to your home screen. Then it's one tap away in the dark, like any other app.</p>
+      <div class="res"><i>Research</i>Slow breathing <mark>calms the heart rhythm and the nervous system</mark> and <mark>reduces anxiety</mark> (review of 15 studies). Zaccaro et al., Front. Hum. Neurosci., 2018. 20 minutes of slow breathing at bedtime helped people with insomnia <mark>fall asleep faster and wake up less</mark>. Tsai et al., Psychophysiology, 2015.</div>
+    </div>
+  </div>
+
+  <div class="intro"><p>For me, these two rules do most of the work. Then there's everything else.</p>
+    <p>You've probably seen every sleep tip out there: warm socks, magnesium, mouth tape, cherry juice, banana peel tea, lavender on the pillow, white noise.</p>
+    <p>Since 2013 I've tried the ones that made sense to me and kept what works. Below is what I kept, from the morning to the middle of the night, and <mark>I'm sure some of it will help you too</mark>.</p>
+    <p>The one thing that matters most: <mark>don't load yourself with rules</mark>. Change everything at once, and usually nothing sticks. Pick <b>2 or 3 things</b> that really speak to you and change slowly. That's when it works.</p></div>
+
+  <div class="sec"><span class="cap">during the day</span></div>
 
   <div class="tip" style="--c: var(--c1)">
-    <div class="ph"><img src="img/phone.jpg" alt="" style="object-position:50% 40%"><div class="lab"><div class="num">2</div><h2>Keep the light low</h2></div></div>
+    <div class="ph"><img src="img/step1.jpg" alt="" style="object-position:50% 55%;filter:saturate(1.1) brightness(1.3)"><div class="lab"><div class="num">1</div><h2>Get daylight in the morning</h2></div></div>
     <div class="body">
-      <p>No ceiling light, no scrolling. Bright light tells your brain it's morning. Going to the bathroom? Use a night light, not the big light. Sleep Switch is made for this: <b>turn the brightness all the way down</b> and the screen is almost black, with one soft dot of light.</p>
-      <div class="res"><i>Research:</i> ordinary room light before bed delayed melatonin, the hormone that makes you sleepy, in 99% of people tested. Gooley et al., J. Clin. Endocrinol. Metab., 2011</div>
-      <a class="tech" href="../app/#setup-coherent"><div class="if">Heart pounding after a dream or a noise?<b>Coherent · 5 min</b></div><div class="go"></div></a>
+      <p>If you're a night owl like I was, this is the easiest way to reset your body clock. <b>Go outside for 10–20 minutes soon after you wake up.</b> Cloudy days count too.</p>
+      <p>It works even if you woke up late. <mark>Bright light soon after waking moves your body clock earlier</mark>, so you feel sleepy sooner at night. Bright light late in the evening does the opposite.</p>
+      <p>For me it's a must. Almost every day, <mark>one of the first things I do after waking up is go outside</mark>, for at least half an hour. I often do my breathwork or meditation out there too, so I get the best of both worlds: daylight and a calm mind.</p>
+      <div class="res"><i>Research</i>After a week of camping with only natural light, <mark>people's body clocks moved about 2 hours earlier</mark>. Wright et al., Current Biology, 2013</div>
+    </div>
+  </div>
+  <div class="tip" style="--c: var(--c2)">
+    <div class="ph"><img src="img/step2.jpg" alt="" style="object-position:50% 55%;filter:saturate(1) brightness(1.15)"><div class="lab"><div class="num">2</div><h2>Last coffee before lunch, and go easy on wine</h2></div></div>
+    <div class="body">
+      <p>Coffee works for longer than you think. <b>Even 6 hours before bed, it can cost you more than an hour of sleep.</b> So keep your last cup before lunch.</p>
+      <p>I learned this the hard way. As a corporate lawyer I lived on 5–6 cups a day, and a trip down to the office café was my only break. I felt it on myself: <mark>every cup gives you a big spike, then leaves you empty</mark> until the next one.</p>
+      <p>Wine plays a similar trick. A glass helps you fall asleep, but it breaks up the second half of the night. If you often wake at 2 or 3 a.m., try a week without evening alcohol and see what changes.</p>
+      <p>In 2013 I stopped drinking any kind of alcohol, and to my surprise it took no effort at all. <mark>I haven't touched a drop since</mark>, and my energy is very different.</p>
+      <p>People close to me have felt what the research shows, too. One friend used to have a glass of wine to help her fall asleep. It worked, but something felt off. When she started wearing a fitness ring, she saw why: <mark>every night she drank, her sleep score was much worse</mark>.</p>
+      <div class="res"><i>Research</i>Drake et al., J. Clin. Sleep Med., 2013. Ebrahim et al., Alcohol Clin. Exp. Res., 2013 (review of 27 studies)</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="cap">in the evening</span></div>
+
+  <div class="tip" style="--c: var(--c2)">
+    <div class="ph"><img src="img/step3.jpg" alt="" style="object-position:50% 40%;filter:saturate(1) brightness(1.2)"><div class="lab"><div class="num">3</div><h2>Take a warm shower, <span style="white-space:nowrap">1–2 hours</span> before bed</h2></div></div>
+    <div class="body">
+      <p>I absolutely love this one. For me, it's another must on this list. The warm water brings blood to your skin, and when you step out, your body cools quickly. That drop in temperature is one of the signals your body uses to get ready for sleep.</p>
+      <p><b>10 minutes is enough.</b> Research says right before bed is too late for the full effect, but even then, <mark>a warm shower still works wonders for me</mark>.</p>
+      <div class="res"><i>Research</i>A review of 17 studies found that <mark>a warm shower or bath 1–2 hours before bed helped people fall asleep faster</mark>. Haghayegh et al., Sleep Medicine Reviews, 2019</div>
+    </div>
+  </div>
+  <div class="tip" style="--c: var(--c1)">
+    <div class="ph"><img src="img/writing.jpg" alt=""><div class="lab"><div class="num">4</div><h2>Empty your head on paper</h2></div></div>
+    <div class="body">
+      <p>In the evening, take 5–10 minutes with a sheet of paper or your favourite journal. <b>Write tomorrow's to-do list.</b> If something worries you, write it down too, and where it helps, add one small, concrete next step.</p>
+      <p>Your mind stops going over things once they are written down. It no longer has to keep them for you at 3 a.m.</p>
+      <p>Every day I write down my plans, my next steps and what I've done. Find a journal you really enjoy using. I like the Italian Moleskines for how they feel in the hand (this isn't an ad). When it's a pleasure, every step comes easier. <mark>Mine has become like a close friend, the one I tell the most important things.</mark></p>
+      <p class="mine">If something still pops up in bed, I tell myself: "I don't need to solve this tonight."</p>
+      <div class="res"><i>Research</i>People who wrote a to-do list for 5 minutes <mark>fell asleep about 9 minutes faster</mark>. Scullin et al., J. Exp. Psychol. Gen., 2018. Writing worries with a next step <mark>reduced a busy mind before sleep</mark>. Carney &amp; Waters, Behav. Sleep Med., 2006</div>
+    </div>
+  </div>
+  <div class="tip" style="--c: var(--c1)">
+    <div class="ph"><img src="img/step5.jpg" alt="" style="object-position:50% 50%;filter:saturate(1) brightness(1.15)"><div class="lab"><div class="num">5</div><h2>Dim lights, a cool room and warm feet</h2></div></div>
+    <div class="body">
+      <p>Bright light tells your brain it's still day. So in the second half of the day I start winding down: I draw the curtains, switch to <b>one very dim floor lamp</b> and make the place cosy. Little by little, it tells me the day is ending.</p>
+      <p>Bright light in the evening holds back melatonin, your body's sleep hormone. Remember the night-shift nurses? <mark>Scientists think less melatonin is one reason for their higher cancer risk.</mark></p>
+      <p>To fall asleep, your core temperature, the heat deep inside your body, needs to drop a little. That's why a cool bedroom helps, around 18°C (65°F). It sounds odd, but <mark>warm feet help too</mark>: when your hands and feet are warm, blood flows to them and carries heat out of your body. Cold feet keep the heat in. That's why I often wear wool socks.</p>
+      <div class="res"><i>Research</i>Ordinary room light before bed <mark>held back melatonin in 99% of people tested</mark>. Gooley et al., J. Clin. Endocrinol. Metab., 2011. <mark>Warm hands and feet were the best sign of falling asleep quickly</mark>. Kräuchi et al., Nature, 1999</div>
     </div>
   </div>
 
   <div class="tip" style="--c: var(--c2)">
-    <div class="ph"><img src="img/lake.jpg" alt=""><div class="lab"><div class="num">3</div><h2>Breathe out longer than you breathe in</h2></div></div>
+    <div class="ph"><img src="img/step-yoga.jpg" alt="" style="object-position:50% 100%;transform:scaleX(-1);filter:saturate(.9) brightness(1.25) contrast(1.05)"><div class="lab"><div class="num">6</div><h2>Gentle yoga or stretching before bed</h2></div></div>
     <div class="body">
-      <p>This is the core of it. <b>In through the nose for 4, out slowly for 8.</b> The long out-breath is the body's own brake: the heartbeat slows and the muscles let go. Don't count how many rounds are left, just follow the light.</p>
-      <div class="res"><i>Research:</i> a review of 15 studies found that slow breathing calms the heart rhythm and the nervous system and brings relaxation and less anxiety. Zaccaro et al., Frontiers in Human Neuroscience, 2018</div>
-      <a class="tech" href="../app/#setup-b48"><div class="if">Body tense, can't get comfortable?<b>4-8 · 5 min</b></div><div class="go"></div></a>
+      <p>Even 10–15 minutes in the evening is a wonderful thing. It doesn't have to be hard: you simply <b>stay in each pose</b> for a while. Many poses are done lying down, so it's ideal right before bed.</p>
+      <p>I also keep my breath slow and even, <mark>the same count in and out</mark>. It helps me enormously: I can feel my whole body switch off almost straight away.</p>
+      <p>If you're just starting, there are plenty of good routines on YouTube. Search for <b>“evening yoga for beginners 10 minutes”</b> (or 15) and choose one of the most watched, with good comments.</p>
+      <div class="res"><i>Research</i>People with long-term insomnia who did simple yoga every day for 8 weeks <mark>fell asleep faster and slept longer</mark>. Khalsa, Appl. Psychophysiol. Biofeedback, 2004</div>
     </div>
   </div>
 
-  <div class="tip" style="--c: var(--c1)">
-    <div class="ph"><img src="img/pillow.jpg" alt=""><div class="lab"><div class="num">4</div><h2>Stop trying to sleep</h2></div></div>
-    <div class="body">
-      <p>Sleep is like a cat: the more you chase it, the further it runs. Tell yourself, <b>“I'm just going to rest here, awake.”</b> Lie still, eyes closed, and let the effort go. Sleep usually comes on its own once you stop calling it.</p>
-      <div class="res"><i>Research:</i> people told to lie awake on purpose felt less pressure and less effort around falling asleep. Broomfield &amp; Espie, Behav. Cogn. Psychother., 2003</div>
-      <a class="tech" href="../app/#setup-coherent"><div class="if">Want to rest without a goal?<b>Coherent · 10 min, eyes closed</b></div><div class="go"></div></a>
-    </div>
+  <div class="sec"><span class="cap">in bed and still awake</span></div>
+
+  <div class="quick" id="night"><b>Awake at 3 a.m.? Start here.</b>
+    <ol>
+      <li>Turn your screen brightness all the way down.</li>
+      <li>It's normal. Lie still, it often passes on its own.</li>
+      <li>Don't look at the clock.</li>
+      <li>Breathe slowly, with a long breath out.</li>
+      <li>Still wide awake or getting annoyed? Get up for a while.</li>
+    </ol>
+    <a class="tech" style="--c: var(--c2)" href="https://byleo.org/sleep-switch/app/#setup-b48"><div class="if">Breathe with me now<b>4-8 · 5 min</b></div><div class="go"></div></a>
+    <div class="qn">The details for each step are below.</div>
   </div>
-
-  <div class="sec"><span class="cap">still awake?</span></div>
-
-  <div class="tip" style="--c: var(--c1)">
-    <div class="ph"><img src="img/window.jpg" alt=""><div class="lab"><div class="num">5</div><h2>Get up, then come back</h2></div></div>
-    <div class="body">
-      <p>Wide awake, or getting annoyed? That's usually about 20 minutes, but don't check. <b>Get up and go to another room.</b> Dim light, something calm and dull: a paper book, folding laundry, breathing. No screens. Go back to bed only when your eyes feel heavy. Your bed stays a place for sleep, not for lying awake.</p>
-      <div class="res"><i>Research:</i> this is “stimulus control”, one of the methods the American Academy of Sleep Medicine recommends for long-term insomnia. Edinger et al., J. Clin. Sleep Med., 2021</div>
-      <a class="tech" href="../app/#setup-coherent"><div class="if">Sitting up in the other room?<b>Coherent · 10 min</b></div><div class="go"></div></a>
-    </div>
-  </div>
-
-  <div class="sec"><span class="cap">before you go to bed</span></div>
 
   <div class="tip" style="--c: var(--c3)">
-    <div class="ph"><img src="img/writing.jpg" alt=""><div class="lab"><div class="num">6</div><h2>Write tomorrow's to-do list</h2></div></div>
+    <div class="ph"><img src="img/pillow.jpg" alt=""><div class="lab"><div class="num">7</div><h2>Waking up is normal. Just rest</h2></div></div>
     <div class="body">
-      <p>Tonight, five minutes before bed, write down everything you need to do tomorrow. Paper, not your phone. <b>The list holds it, so your head doesn't have to</b> at 3 a.m.</p>
-      <div class="res"><i>Research:</i> people who wrote a to-do list for 5 minutes fell asleep about 9 minutes faster than those who wrote about what they'd already done. Scullin et al., J. Exp. Psychol. Gen., 2018</div>
-      <a class="tech" href="../app/#setup-b478"><div class="if">List done, lights out?<b>4-7-8 · 4 rounds</b></div><div class="go"></div></a>
+      <p>Almost everyone wakes a few times a night and forgets it by morning.</p>
+      <p>The harder you try to sleep, the more awake you get. So stop trying and <mark>just rest with your eyes closed</mark>. Lying still isn't wasted time, and it's far better than reaching for your phone. Often sleep comes on its own once you stop waiting for it.</p>
+      <p>Your mind needs something to gently focus on, so use your breath. You can breathe in and out evenly, like Coherent in the app. Or you can <b>make the breath out twice as long as the breath in</b>, like 4-8: in for 4, out for 8. Both are in the app if you'd like to breathe along. Even better, <mark>learn these patterns by heart</mark>, so next time you wake up you won't need your phone at all.</p>
+      <a class="tech" style="--c: var(--c1)" href="https://byleo.org/sleep-switch/app/#setup-coherent"><div class="if">Even breathing<b>Coherent · 5 min</b><small>Even breaths in and out: <mark>the rhythm your heart wants before sleep</mark>.</small></div><div class="go"></div></a>
+      <a class="tech" style="--c: var(--c2)" href="https://byleo.org/sleep-switch/app/#setup-b48"><div class="if">A long breath out<b>4-8 · 5 min</b><small>The breath out is twice as long. It tells your body it's time to rest.</small></div><div class="go"></div></a>
+      <div class="res"><i>Research</i>People told to stay awake on purpose <mark>felt less pressure and fell asleep more easily</mark>. Broomfield &amp; Espie, Behav. Cogn. Psychother., 2003</div>
     </div>
   </div>
-
+  <div class="tip" style="--c: var(--c3)">
+    <div class="ph"><img src="img/clock.jpg" alt=""><div class="lab"><div class="num">8</div><h2>Don't look at the clock</h2></div></div>
+    <div class="body">
+      <p>The moment you see 3:12, you start counting the hours left and how tired you'll be tomorrow. That wakes you up even more.</p>
+      <p><b>Turn the clock away</b> before bed, and put your phone face down. It's a clock too.</p>
+      <div class="res"><i>Research</i>People who could see a clock <mark>took longer to fall asleep and worried more</mark>. Tang, Schmidt &amp; Harvey, J. Behav. Ther. Exp. Psychiatry, 2007</div>
+    </div>
+  </div>
   <div class="tip" style="--c: var(--c2)">
-    <div class="ph"><img src="img/drink.jpg" alt=""><div class="lab"><div class="num">7</div><h2>Skip the evening drink</h2></div></div>
+    <div class="ph"><img src="img/step8.jpg" alt="" style="object-position:50% 60%;filter:saturate(.9) brightness(1.1)"><div class="lab"><div class="num">9</div><h2>Heart pounding? Two sips in, one long breath out</h2></div></div>
     <div class="body">
-      <p>A glass of wine helps you drop off, then <b>wakes you up in the second half of the night.</b> If you often wake at 2 or 3 a.m., try a week of caffeine-free herbal tea instead and see what changes. <b>Same for coffee: keep it to the morning.</b></p>
-      <div class="res"><i>Research:</i> a review of 27 studies: alcohol deepens the first half of the night and disrupts the second half. Ebrahim et al., Alcohol Clin. Exp. Res., 2013. And a strong dose of caffeine (about 4 cups of coffee) taken 6 hours before bed still cut sleep by more than an hour. Drake et al., J. Clin. Sleep Med., 2013</div>
-      <a class="tech" href="../app/#setup-b48"><div class="if">Winding down without the glass?<b>4-8 · 5 min in bed</b></div><div class="go"></div></a>
+      <p>After a bad dream or a noise, the fastest way I know to calm down: <b>breathe in through your nose, then take a second small sip of air on top, and let it all out slowly through your mouth.</b> Do it 3 or 4 times.</p>
+      <p>Then switch to slow, even breathing. Again, Coherent in the app is made for exactly this moment.</p>
+      <a class="tech" style="--c: var(--c1)" href="https://byleo.org/sleep-switch/app/#setup-coherent"><div class="if">Heart still racing? Try even breathing: 5.5 seconds in, 5.5 out<b>Coherent · 5 min</b></div><div class="go"></div></a>
+    </div>
+  </div>
+  <div class="tip" style="--c: var(--c2)">
+    <div class="ph"><img src="img/step9.jpg" alt="" style="object-position:50% 10%;filter:saturate(1) brightness(1.1)"><div class="lab"><div class="num">10</div><h2>Still wide awake? Get up for a while</h2></div></div>
+    <div class="body">
+      <p>Before you get up, try one more breath: <b>4-7-8</b>. Breathe in for 4, hold for 7, breathe out for 8, and do 4 rounds. Counting the hold leaves no room for worries. <mark>Learn it by heart</mark>, and you can do it any night without your phone.</p>
+      <a class="tech" style="--c: var(--c3)" href="https://byleo.org/sleep-switch/app/#setup-b478"><div class="if">Mind won't stop?<b>4-7-8 · 4 rounds</b><small>Dr Andrew Weil calls it <mark>"a natural tranquilizer for the nervous system"</mark>.</small></div><div class="go"></div></a>
+      <p>Still wide awake or getting annoyed? <b>Get up and go to another room.</b> Keep the light dim and do something quiet and a bit boring: a paper book, folding laundry. No screens.</p>
+      <p>Go back to bed when your eyes feel heavy. This way your bed stays a place for sleep, not for lying awake.</p>
+      <div class="res"><i>Research</i>This is called stimulus control, <mark>one of the methods the American Academy of Sleep Medicine recommends</mark> for long-term insomnia. Edinger et al., J. Clin. Sleep Med., 2021</div>
     </div>
   </div>
 
-  <div class="ph end">
-    <img src="img/moon.jpg" alt="">
-    <div class="lab">
-      <div class="cap">tonight</div>
-      <h3>Keep Sleep Switch<br>by your bed</h3>
-      <p>Brightness down, pick the one that fits, follow the light. Then put the phone face down and let sleep come.</p>
-      <a class="btn" href="../app/">Open Sleep Switch</a>
+  <div class="sec"><span class="cap">the next morning</span></div>
+
+  <div class="tip" style="--c: var(--c1)">
+    <div class="ph"><img src="img/step10.jpg" alt="" style="object-position:50% 40%;filter:saturate(.95) brightness(1)"><div class="lab"><div class="num">11</div><h2>After a bad night, get up at your usual time</h2></div></div>
+    <div class="body">
+      <p>It's tempting to stay in bed and catch up. Don't. <b>Get up at your usual time</b>, go out into the daylight (step 1), and go to bed at your usual time in the evening.</p>
+      <p>One bad night does little harm. A shifted body clock is what makes the next nights hard.</p>
+      <p>After you wake up and before breakfast, give yourself <mark>5 minutes of Coherent breathing</mark>. Remember, “breakfast has to be earned”. It's a simple way to step into the day calm and clear, and it sets a steady rhythm for everything that follows. 5 minutes is perfectly fine to start with. Once you start enjoying it, you may want to make it longer.</p>
+      <a class="tech" style="--c: var(--c1)" href="https://byleo.org/sleep-switch/app/#setup-coherent"><div class="if">Start the day calm<b>Coherent · 5 min</b><small>Even breaths in and out set a steady rhythm for the whole day.</small></div><div class="go"></div></a>
+      <div class="res"><i>Research</i><mark>A regular wake-up time is part of the insomnia treatments</mark> the American Academy of Sleep Medicine recommends. Edinger et al., J. Clin. Sleep Med., 2021. 15 minutes of breathing at about 6 breaths a minute, the Coherent pace, <mark>lifted mood and kept blood pressure lower under stress</mark>. Steffen et al., Front. Public Health, 2017</div>
     </div>
   </div>
 
-  <div class="bye">Take care of yourself,<br>and sleep well.<div class="sig">Leo</div></div>
+  <div class="plan">
+    <div class="cap">your plan for tonight</div>
+    <h3>Start with just 3 things</h3>
+    <ul>
+      <li><span class="box"></span>Set an evening alarm for the time you want to start getting ready for bed.</li>
+      <li><span class="box"></span>Take a warm shower 1–2 hours before bed.</li>
+      <li><span class="box"></span>In bed, phone on the lowest brightness: 5 minutes with Sleep Switch.</li>
+    </ul>
+    <p>Give it a week. Then add one more thing from this guide.</p>
+    <a class="btn btn-go" href="https://byleo.org/sleep-switch/app/"><span class="t">Open <b>Sleep Switch</b></span><span class="arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </div>
 
-  <div class="note">This guide is for general wellbeing, not medical advice. If you've slept badly at least 3 nights a week for 3 months, talk to your doctor: the first-choice treatment for long-term insomnia is a short course of CBT-I (cognitive behavioural therapy for insomnia), recommended by the American College of Physicians (Qaseem et al., Ann. Intern. Med., 2016). If you're pregnant or have a heart, lung or blood pressure condition, check with your doctor before breath holds such as 4-7-8. Photos: Unsplash.</div>
+    <div class="bye">
+    <img src="img/leo.jpg" alt="Leo">
+    <div class="bye-t">
+      <p>Thank you for reading this far. I hope tonight is a little easier than last night. <span class="sig">Sleep well, Leo</span></p>
+      <p class="ps">P.S. If you try only one thing tonight, make it the long breath out. It's the one I never skip ;)</p>
+    </div>
+  </div>
+
+  <section class="share" id="share">
+    <p>If this guide helped, pass it on to someone who sleeps badly.</p>
+    <div class="share-row" id="shareRow">
+      <button class="share-main" type="button" id="shareMain"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share this guide</button>
+      <a class="share-ic wa" id="shWa" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><span class="share-dot"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.2a8.6 8.6 0 0 0-7.4 13l-1.1 4 4.1-1.1A8.6 8.6 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.1 8.3c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.7 1 1.4 1.7 1.9.6.4 1 .6 1.3.7.2.1.3 0 .4-.1l.6-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.1-.7 1.4-.6.4-1.4.6-2.4.3a9.2 9.2 0 0 1-5.3-4.6c-.6-1.2-.5-2.4.3-3.2z" fill="currentColor"/></svg></span><span class="share-lb">WhatsApp</span></a>
+      <a class="share-ic tg" id="shTg" target="_blank" rel="noopener" aria-label="Share on Telegram"><span class="share-dot"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.6 4.3 3.4 11c-.8.3-.8 1.4 0 1.7l4.2 1.4 1.6 5c.2.7 1.1.9 1.6.3l2.3-2.3 4.3 3.2c.6.4 1.4.1 1.6-.6l2.9-13.3c.2-.8-.6-1.5-1.3-1.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m7.6 14.1 9.6-6.6-7 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="share-lb">Telegram</span></a>
+      <a class="share-ic fb" id="shFb" target="_blank" rel="noopener" aria-label="Share on Facebook"><span class="share-dot"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13.6 21v-7.7h2.6l.4-3h-3V8.4c0-.9.3-1.5 1.5-1.5h1.6V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21z" fill="currentColor"/></svg></span><span class="share-lb">Facebook</span></a>
+      <a class="share-ic ml" id="shMail" aria-label="Share by email"><span class="share-dot"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3.5 8v10c0 .6.4 1 1 1H7V11.2L3.5 8z" fill="#4285F4"/><path d="M20.5 8v10c0 .6-.4 1-1 1H17V11.2L20.5 8z" fill="#34A853"/><path d="M17 6.3 12 10 7 6.3V11.2l5 3.7 5-3.7z" fill="#EA4335"/><path d="M3.5 8 7 11.2V6.3L5.6 5.2C4.7 4.6 3.5 5.2 3.5 6.3z" fill="#C5221F"/><path d="M20.5 8 17 11.2V6.3l1.4-1.1c.9-.6 2.1 0 2.1 1.1z" fill="#FBBC04"/></svg></span><span class="share-lb">Email</span></a>
+      <button class="share-ic lk" type="button" id="shCopy" aria-label="Copy link"><span class="share-dot"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="share-lb" id="shCopyLb">Copy link</span></button>
+    </div>
+    <div class="share-count" id="shareCount" aria-live="polite"></div>
+  </section>
+  <script>
+  (() => {
+    const URL_ = "https://byleo.org/sleep-switch/guide/";
+    const TITLE = "How I got my sleep back · the 3 a.m. guide";
+    const TEXT = "A simple guide to sleeping better, from Leo. I thought it might help you.";
+    const e = encodeURIComponent, $ = (id) => document.getElementById(id);
+    $("shWa").href = "https://wa.me/?text=" + e(TEXT + " " + URL_);
+    $("shTg").href = "https://t.me/share/url?url=" + e(URL_) + "&text=" + e(TEXT);
+    $("shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + e(URL_);
+    $("shMail").href = "mailto:?subject=" + e(TITLE) + "&body=" + e(TEXT + "\n\n" + URL_);
+    // ---- share counter: the Claude draft keeps it in its db, the site in the Cloudflare worker ----
+    const API = "https://byleo-signup.leo-daf.workers.dev/shares";
+    const countEl = $("shareCount");
+    let count = 0, db = null, counted = false;
+    const show = () => { countEl.textContent = count ? (count === 1 ? "Shared once so far" : "Shared " + count.toLocaleString("en-GB") + " times so far") : ""; };
+    const bump = async () => {
+      if (counted) return; counted = true; // one count per visit
+      count += 1; show();
+      try {
+        if (db) await db.collection("guide_shares").add({ at: new Date().toISOString() });
+        else await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ thread: "guide" }) });
+      } catch {}
+    };
+    (async () => {
+      const c = window.claude;
+      if (c && typeof c.use === "function") { try { db = await c.use("db"); } catch { db = null; } }
+      if (db) {
+        db.collection("guide_shares").onSnapshot((snap) => { count = Math.max(count, snap.docs.length); show(); }, () => {});
+      } else {
+        try { const j = await (await fetch(API + "?thread=guide")).json(); if (j.ok) { count = j.count || 0; show(); } } catch {}
+      }
+    })();
+    ["shWa", "shTg", "shFb", "shMail"].forEach((id) => $(id).addEventListener("click", bump));
+
+    const copy = $("shCopy");
+    copy.addEventListener("click", async () => {
+      bump();
+      try { await navigator.clipboard.writeText(URL_); $("shCopyLb").textContent = "Copied"; }
+      catch { window.prompt("Copy this link:", URL_); }
+      setTimeout(() => { $("shCopyLb").textContent = "Copy link"; }, 2000);
+    });
+    const main = $("shareMain");
+    if (navigator.share) {
+      main.addEventListener("click", () => { navigator.share({ title: TITLE, text: TEXT, url: URL_ }).then(bump).catch(() => {}); });
+    } else {
+      main.style.display = "none"; // no share sheet on this device: the row below does the job
+    }
+  })();
+  </script>
+
+  <section class="talk" id="community">
+    <div class="cap">your thoughts</div>
+    <h3>Let's look after our sleep together</h3>
+    <p>Sharing what works for me brings me real joy. The other joy is building a community of people who look after themselves and help each other do the same.</p>
+    <p>So tell me below what you'll try tonight, or what already helps you. I can't reply here, but I read every single comment. And <mark>your words may be exactly what someone else needs</mark>.</p>
+
+    <form class="talk-form" id="talkForm" autocomplete="off" novalidate>
+      <input class="talk-name" id="talkName" name="name" type="text" maxlength="40" placeholder="Your first name" required>
+      <textarea class="talk-text" id="talkText" name="text" maxlength="600" rows="3" placeholder="Share your thoughts…" required></textarea>
+      <input class="talk-hp" name="website" type="text" tabindex="-1" aria-hidden="true">
+      <div class="talk-row">
+        <span class="talk-small">No sign-up, and we don't collect any data. Just your first name.</span>
+        <button class="talk-send" type="submit">Post</button>
+      </div>
+      <div class="talk-msg" id="talkMsg" role="status"></div>
+    </form>
+    <p class="talk-rules">Comments with insults, spam or links are removed.</p>
+
+    <div class="talk-list" id="talkList"></div>
+    <nav class="talk-pages" id="talkPages" aria-label="Comment pages"></nav>
+  </section>
+
+  <script>
+  (() => {
+    // ---- settings ----
+    const API = "https://byleo-signup.leo-daf.workers.dev/comments"; // site: Cloudflare worker (thread=guide)
+    const THREAD = "guide";
+    const SHOW_SAMPLES = false; // PREVIEW ONLY: 10 example comments. Set to false (or delete SAMPLES) before going live.
+    const PAGE_SIZE = SHOW_SAMPLES ? 4 : 30; // 30 comments per page; 4 only so the preview shows how pages work
+
+    // ---- 100 avatars: 10 nature / pattern motifs x 10 palettes in the guide's colours ----
+    const PALETTES = [
+      ["#0B1222", "#F7E3B0", "#2A3D6B"], ["#18223A", "#A8DCE8", "#3E5C8A"], ["#121A2E", "#E9C98B", "#5B4A3A"],
+      ["#0F1B2B", "#9CC9B4", "#2F5048"], ["#1B1730", "#C9B8F0", "#433A6E"], ["#0A1020", "#F4F1EC", "#2A3D6B"],
+      ["#1A2238", "#F0C96A", "#7A5C2E"], ["#102028", "#7FC4D6", "#1F4A57"], ["#20182A", "#E7A98B", "#5E3A3A"],
+      ["#0E1626", "#B8D4F0", "#34507A"]
+    ];
+    const MOTIFS = [
+      (f, a) => `<path d="M24 9a11 11 0 1 0 7 19.5A9 9 0 0 1 24 9z" fill="${f}"/><circle cx="12" cy="12" r="1.2" fill="${f}"/><circle cx="31" cy="13" r=".9" fill="${f}"/>`,
+      (f, a) => `<circle cx="20" cy="20" r="13" fill="none" stroke="${a}" stroke-width="2"/><circle cx="20" cy="20" r="8" fill="${f}"/>`,
+      (f, a) => `<path d="M3 32 L15 17 L22 25 L28 18 L38 32 Z" fill="${a}"/><path d="M9 32 L19 21 L27 32 Z" fill="${f}" opacity=".85"/><circle cx="29" cy="10" r="3" fill="${f}"/>`,
+      (f, a) => `<path d="M4 16 q4-4 8 0 t8 0 t8 0 t8 0" fill="none" stroke="${f}" stroke-width="2" stroke-linecap="round"/><path d="M4 22 q4-4 8 0 t8 0 t8 0 t8 0" fill="none" stroke="${a}" stroke-width="2" stroke-linecap="round"/><path d="M4 28 q4-4 8 0 t8 0 t8 0 t8 0" fill="none" stroke="${f}" stroke-width="2" stroke-linecap="round" opacity=".6"/>`,
+      (f, a) => `<path d="M20 7 L27 18 H23 L29 26 H24 L30 33 H10 L16 26 H11 L17 18 H13 Z" fill="${f}"/><rect x="18.5" y="33" width="3" height="3" fill="${a}"/>`,
+      (f, a) => `<path d="M10 30 C10 16 18 9 31 9 C31 22 24 30 10 30 Z" fill="${f}"/><path d="M11 29 L27 13" stroke="${a}" stroke-width="1.5" stroke-linecap="round"/>`,
+      (f, a) => `<path d="M8 27 a12 12 0 0 1 24 0 Z" fill="${f}"/><g stroke="${f}" stroke-width="1.6" stroke-linecap="round"><path d="M20 9v4M9 15l3 3M31 15l-3 3M5 23h3M32 23h3"/></g><path d="M4 30h32" stroke="${a}" stroke-width="2"/>`,
+      (f, a) => `<circle cx="20" cy="20" r="14" fill="none" stroke="${a}" stroke-width="1.5"/><circle cx="20" cy="20" r="10" fill="none" stroke="${f}" stroke-width="1.5" opacity=".7"/><circle cx="20" cy="20" r="5.5" fill="${f}"/>`,
+      (f, a) => { let d = ""; for (let y = 8; y <= 32; y += 6) for (let x = 8; x <= 32; x += 6) d += `<circle cx="${x}" cy="${y}" r="${(x + y) % 12 ? 1.7 : 2.5}" fill="${f}" opacity="${(x + y) % 12 ? .5 : 1}"/>`; return d; },
+      (f, a) => `<g stroke-width="3"><path d="M-2 14 L14 -2" stroke="${f}"/><path d="M-2 26 L26 -2" stroke="${a}"/><path d="M2 38 L38 2" stroke="${f}"/><path d="M14 42 L42 14" stroke="${a}"/><path d="M26 42 L42 26" stroke="${f}"/></g>`
+    ];
+    const avatar = (i) => {
+      i = ((i % 100) + 100) % 100;
+      const [bg, f, a] = PALETTES[Math.floor(i / 10)];
+      return `<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" fill="${bg}"/>${MOTIFS[i % 10](f, a)}</svg>`;
+    };
+
+    // ---- PREVIEW examples (not real people) ----
+    const H = 3600e3, D = 24 * H, now = Date.now();
+    const SAMPLES = [
+      ["Anna", "The evening alarm is genius. I set it for 9:30 and this is the first week I've been in bed before 11.", 14, 2 * D, 7],
+      ["Tom", "4-8 in the middle of the night worked better than I expected. I was asleep again before the 5 minutes were up.", 11, 3 * D, 23],
+      ["Maria", "\"Breakfast has to be earned\" is my new favourite line. 5 minutes of Coherent this morning before anything else.", 9, 5 * H, 41],
+      ["James", "Wool socks. Who knew.", 7, 4 * D, 58],
+      ["Olga", "I didn't know about the nurses study. That's what finally made me take bedtime seriously.", 6, 6 * D, 12],
+      ["Sam", "Tried the two sips in and one long breath out after a bad dream. My heart calmed down in about a minute.", 5, 9 * H, 86],
+      ["Priya", "Writing tomorrow's list in my notebook helps me most. My head stops spinning.", 4, 2 * D, 34],
+      ["Daniel", "Not looking at the clock was the hardest one for me, but it really helps.", 3, 1 * D, 69],
+      ["Lucy", "Day 3 of being in bed by 10. I'm waking up before my alarm now.", 2, 30 * 60e3, 95],
+      ["Mark", "Dimmed the lights after dinner tonight. The whole evening felt slower, in a good way.", 1, 2 * H, 50]
+    ].map(([name, text, likes, ago, av], k) => ({ id: "sample" + k, name, text, likes, at: new Date(now - ago).toISOString(), av, sample: true }));
+
+    // ---- moderation (same rules as the worker) ----
+    const BAD = [
+      /f+u+c+k/, /sh[i1!]+t/, /b[i1!]+tch/, /c+u+n+t/, /a+ss+h+o+l+e/, /d[i1]ck/, /b+a+s+t+a+r+d/, /wh[o0]re/, /sl+u+t/,
+      /n[i1]gg/, /f[a@]gg?[o0]t/, /retard/, /m[o0]therf/, /wank/, /bollock/, /prick/, /\bcock\b/, /\bpuss(y|ies)(?![а-яё])/,
+      /\bidiot/, /\bstupid\b/, /\bmoron/, /\bdumb(ass)?\b/, /\bloser\b/, /\bshut up\b/, /\bhate you\b/, /\bkill (your|ur)self\b/, /\bkys\b/, /\bgo die\b/,
+      /\bbullsh/, /\bgarbage\b/, /\btrash\b/, /\bscam(mer)?\b/, /\bfraud\b/,
+      /ху[йеияёю]/, /пизд/, /(?<![а-яё])еб[аоуиыё]/, /(?<![а-яё])ёб/, /[ао]ху[ея]/, /бля[дт]?/, /(?<![а-яё])сук[аиу]/, /муда[кч]/, /пид[оа]р/, /залуп/, /гандон/, /шлю[хш]/, /дерьм/, /говн/,
+      /(?<![а-яё])идиот/, /(?<![а-яё])дебил/, /(?<![а-яё])туп(ой|ая|ые|ица)/, /(?<![а-яё])урод/, /(?<![а-яё])сдохни/, /(?<![а-яё])заткнись/, /(?<![а-яё])мошенн/, /(?<![а-яё])развод/,
+      /disgust/, /\bpathetic/, /\bworthless/, /\buseless\b/, /\bugly\b/, /\bgross\b/, /\bnonsense\b/, /\bcrap/, /\bsucks?\b/, /\bliar/, /\bcharlatan/, /\bquack/, /\bclown/, /\brubbish\b/, /\bhorrible\b/, /\bwtf\b/, /\bbs\b/, /\bhate (this|it|you|him|leo)(?![а-яё])/, /\bwaste of (time|money)(?![а-яё])/, /\bfake\b/, /\bshame on/, /\bdumb/, /\bvile\b/, /\bsick of you/, /\bembarrassing\b/,
+      /отвратит/, /(?<![а-яё])мерз(к|ость)/, /(?<![а-яё])жалк/, /(?<![а-яё])бред/, /(?<![а-яё])ебл/, /(?<![а-яё])дура?к?(?![а-яё])/, /(?<![а-яё])чушь/, /(?<![а-яё])ерунд/, /(?<![а-яё])фигн/, /(?<![а-яё])отстой/, /(?<![а-яё])лох/, /(?<![а-яё])клоун/, /(?<![а-яё])шарлатан/, /(?<![а-яё])бездар/, /(?<![а-яё])ненавиж/, /(?<![а-яё])позор/, /(?<![а-яё])вран/, /(?<![а-яё])лжец/, /(?<![а-яё])гадост/, /(?<![а-яё])убог/, /(?<![а-яё])дно(?![а-яё])/,
+      /viagra/, /casino/, /crypto/, /bitcoin/, /forex/, /\bloan\b/, /onlyfans/, /\bsex\b/, /porn/, /follow (me|back)/, /check my (page|profile)/, /\bdm me\b/
+    ];
+    const LINK = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|ru|io|ly|co|me|info|xyz|link|site|shop)\b|@[a-z0-9_.]{3,}|\b\S+@\S+\.\S+)/i;
+    const PHONE = /(\+?\d[\d\s().-]{7,}\d)/;
+    const norm = (t) => t.toLowerCase().replace(/0/g, "o").replace(/[1!|]/g, "i").replace(/3/g, "e").replace(/[4@]/g, "a").replace(/[5$]/g, "s").replace(/7/g, "t").replace(/[*_.\-~]+/g, "").replace(/(.)\1{2,}/g, "$1$1");
+    const refuse = (name, text) => {
+      const all = name + " " + text;
+      if (LINK.test(all) || PHONE.test(all)) return "Links, emails and phone numbers can't be posted here.";
+      if (BAD.some((re) => re.test(norm(all)))) return "This comment can't be posted. Please keep it kind.";
+      const letters = text.replace(/[^A-Za-zА-Яа-яЁё]/g, "");
+      if (letters.length >= 12 && letters === letters.toUpperCase() && letters !== letters.toLowerCase()) return "Please don't write in capitals.";
+      if (/(.)\1{6,}/.test(text)) return "This looks like spam.";
+      return null;
+    };
+    const clean = (s, max) => String(s || "").replace(/[\u0000-\u001F\u007F<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+
+    // ---- state ----
+    const $ = (id) => document.getElementById(id);
+    const list = $("talkList"), form = $("talkForm"), msg = $("talkMsg"), pages = $("talkPages");
+    let page = 1;
+    let comments = [];      // real ones: {id, name, text, at, av, likes}
+    let sampleLikes = {};   // preview only, in memory
+    const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+    let me = store.get("talk-me");
+    if (!me) { me = Math.random().toString(36).slice(2, 12); store.set("talk-me", me); }
+    const liked = new Set(JSON.parse(store.get("talk-liked") || "[]"));
+    const saveLiked = () => store.set("talk-liked", JSON.stringify([...liked]));
+
+    const ago = (iso) => {
+      const s = Math.max(1, (Date.now() - new Date(iso)) / 1000);
+      if (s < 60) return "just now";
+      const m = s / 60, h = m / 60, d = h / 24;
+      if (m < 60) return Math.floor(m) + (Math.floor(m) === 1 ? " minute ago" : " minutes ago");
+      if (h < 24) return Math.floor(h) + (Math.floor(h) === 1 ? " hour ago" : " hours ago");
+      if (d < 30) return Math.floor(d) + (Math.floor(d) === 1 ? " day ago" : " days ago");
+      return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    };
+
+    const heart = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
+    const render = () => {
+      const all = comments.concat(SHOW_SAMPLES ? SAMPLES.map((c) => ({ ...c, likes: c.likes + (sampleLikes[c.id] || 0) })) : []);
+      // the newest comment always comes first; after it, the most liked (equal likes: newest first)
+      all.sort((a, b) => (b.likes || 0) - (a.likes || 0) || new Date(b.at) - new Date(a.at));
+      if (all.length > 1) {
+        let k = 0;
+        all.forEach((c, j) => { if (new Date(c.at) > new Date(all[k].at)) k = j; });
+        all.unshift(all.splice(k, 1)[0]);
+      }
+      const total = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
+      if (page > total) page = total;
+      list.textContent = "";
+      for (const c of all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)) {
+        const el = document.createElement("div"); el.className = "talk-item";
+        const av = document.createElement("div"); av.className = "talk-av"; av.innerHTML = avatar(c.av);
+        const body = document.createElement("div"); body.className = "talk-body";
+        const head = document.createElement("div"); head.className = "talk-head";
+        const nm = document.createElement("b"); nm.textContent = c.name;
+        const when = document.createElement("span"); when.textContent = ago(c.at);
+        head.append(nm, when);
+        const tx = document.createElement("p"); tx.textContent = c.text;
+        const like = document.createElement("button"); like.type = "button"; like.className = "talk-like" + (liked.has(c.id) ? " on" : "");
+        like.innerHTML = heart; const n = document.createElement("span"); n.textContent = c.likes ? String(c.likes) : "Like"; like.append(n);
+        like.setAttribute("aria-label", liked.has(c.id) ? "Remove your like" : "Like this comment"); like.title = liked.has(c.id) ? "You liked this" : "Like";
+        like.addEventListener("click", () => toggleLike(c));
+        body.append(head, tx, like);
+        el.append(av, body); list.append(el);
+      }
+      renderPages(total);
+    };
+
+    const goTo = (p) => { page = p; render(); const top = list.getBoundingClientRect().top + window.scrollY - 24; window.scrollTo({ top, behavior: "smooth" }); };
+    const renderPages = (total) => {
+      pages.textContent = "";
+      if (total < 2) return;
+      const btn = (label, p, cls, aria) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "talk-pg" + (cls ? " " + cls : "");
+        b.textContent = label; if (aria) b.setAttribute("aria-label", aria);
+        if (p === page && !cls) { b.classList.add("on"); b.setAttribute("aria-current", "page"); }
+        if (p < 1 || p > total) b.disabled = true; else b.addEventListener("click", () => goTo(p));
+        pages.append(b);
+      };
+      btn("‹", page - 1, "arrow", "Previous page");
+      // 1 … around the current page … last
+      const shown = new Set([1, total, page - 1, page, page + 1].filter((p) => p >= 1 && p <= total));
+      let prev = 0;
+      for (const p of [...shown].sort((a, b) => a - b)) {
+        if (p - prev > 1) { const s = document.createElement("span"); s.className = "talk-gap"; s.textContent = "…"; pages.append(s); }
+        btn(String(p), p); prev = p;
+      }
+      btn("›", page + 1, "arrow", "Next page");
+    };
+
+    // ---- backends: the Claude preview's shared db, or the site's Cloudflare worker ----
+    let db = null, likeDocs = [];
+    const applyLikes = () => {
+      const count = {};
+      for (const d of likeDocs) count[d.c] = (count[d.c] || 0) + 1;
+      comments = comments.map((c) => ({ ...c, likes: count[c.id] || 0 }));
+    };
+    let rawComments = [];
+    const fromDb = () => { comments = rawComments.slice(); applyLikes(); render(); };
+
+    const startDb = () => {
+      db.collection("guide_comments").onSnapshot((snap) => {
+        rawComments = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        fromDb();
+      }, () => {});
+      db.collection("guide_likes").onSnapshot((snap) => {
+        likeDocs = snap.docs.map((d) => d.data());
+        fromDb();
+      }, () => {});
+    };
+
+    const loadApi = async () => {
+      try {
+        const r = await fetch(API + "?thread=" + THREAD);
+        const j = await r.json();
+        if (j.ok) { comments = (j.comments || []).map((c) => ({ ...c })); render(); }
+      } catch {}
+    };
+
+    const toggleLike = async (c) => {
+      const on = !liked.has(c.id);
+      on ? liked.add(c.id) : liked.delete(c.id); saveLiked();
+      if (c.sample) { sampleLikes[c.id] = (sampleLikes[c.id] || 0) + (on ? 1 : -1); render(); return; }
+      if (db) {
+        const ref = db.collection("guide_likes").doc(c.id + "_" + me);
+        try { on ? await ref.set({ c: c.id, at: new Date().toISOString() }) : await ref.delete(); } catch {}
+        return;
+      }
+      c.likes = (c.likes || 0) + (on ? 1 : -1); render();
+      try { await fetch(API + "/like", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ thread: THREAD, id: c.id, on }) }); } catch {}
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.textContent = ""; msg.className = "talk-msg";
+      if (form.website.value) return;
+      const name = clean($("talkName").value, 40), text = clean($("talkText").value, 600);
+      if (!name) { msg.textContent = "Please add your first name."; return; }
+      if (text.length < 3) { msg.textContent = "Please write a few words."; return; }
+      const why = refuse(name, text);
+      if (why) { msg.textContent = why; return; }
+      const last = Number(store.get("talk-last") || 0);
+      if (Date.now() - last < 60e3) { msg.textContent = "Thank you! Please wait a minute before posting again."; return; }
+      const c = { name, text, at: new Date().toISOString(), av: Math.floor(Math.random() * 100) };
+      const btn = form.querySelector(".talk-send"); btn.disabled = true;
+      try {
+        if (db) {
+          await db.collection("guide_comments").add(c);
+        } else {
+          const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ thread: THREAD, ...c }) });
+          const j = await r.json().catch(() => ({}));
+          if (j.error === "blocked") { msg.textContent = j.reason === "links" ? "Links, emails and phone numbers can't be posted here." : "This comment can't be posted. Please keep it kind."; return; }
+          if (j.error === "slow down") { msg.textContent = "Thank you! Please wait a minute before posting again."; return; }
+          if (!r.ok || !j.ok) throw new Error(j.error || "failed");
+          comments.unshift({ id: j.comment?.id || "new" + Date.now(), likes: 0, ...c }); render();
+        }
+        store.set("talk-last", String(Date.now()));
+        page = 1; render();
+        $("talkText").value = "";
+        msg.textContent = "Thank you for sharing."; msg.className = "talk-msg ok";
+      } catch {
+        msg.textContent = "Sorry, it didn't go through. Please try again in a moment.";
+      } finally { btn.disabled = false; }
+    });
+
+    render();
+    (async () => {
+      const c = window.claude;
+      if (c && typeof c.use === "function") {
+        try { db = await c.use("db"); } catch { db = null; }
+      }
+      if (db) startDb(); else loadApi();
+    })();
+  })();
+  </script>
+
+
+  <div class="note">This guide is for general wellbeing, not medical advice. If you're pregnant or have a heart, lung or blood pressure condition, check with your doctor before breath holds such as 4-7-8. Photos: Unsplash and Pexels.</div>
   <footer>Leo Soloviev · byleo.org</footer>
 </main>
 <script>
   (function () { let s = 5, out = ''; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < 220; i++) out += `<circle cx="${(r() * 400).toFixed(1)}" cy="${(r() * 4000).toFixed(1)}" r="${(0.5 + r() * 0.9).toFixed(2)}" fill="#fff" opacity="${(0.1 + r() * 0.35).toFixed(2)}"/>`;
+    for (let i = 0; i < 300; i++) out += `<circle cx="${(r() * 400).toFixed(1)}" cy="${(r() * 7400).toFixed(1)}" r="${(0.5 + r() * 0.9).toFixed(2)}" fill="#fff" opacity="${(0.1 + r() * 0.35).toFixed(2)}"/>`;
     document.getElementById('stars').innerHTML = out; })();
 </script>
+<script>
+  // Who is reading? (2026-12-13) Subscribers go straight into the app; everyone else to the landing page with the email form.
+  // Known = signed up on this device (landing sets sb.joined), opened the guide from the welcome email (?from=email),
+  // or has used the app on this device (it saves sb.* keys). Same origin byleo.org, so the guide can see them.
+  (() => {
+    const LANDING = "https://byleo.org/";
+    let known = false;
+    try {
+      if (new URLSearchParams(location.search).get("from") === "email") localStorage.setItem("sb.joined", "1");
+      for (let i = 0; i < localStorage.length; i++) if ((localStorage.key(i) || "").startsWith("sb.")) { known = true; break; }
+    } catch {}
+    if (known) return;
+    document.querySelectorAll('a[href^="https://byleo.org/sleep-switch/app/"]').forEach((a) => { a.href = LANDING; });
+  })();
+  </script>
 </body>
 </html>
