@@ -62,6 +62,8 @@
   .consent { position: relative; color: rgba(244,241,236,.4); font-size: 10.5px; text-align: center; margin: 8px auto 0; line-height: 1.5; max-width: 320px; }
   .consent a { color: inherit; }
   .gift b { color: #F7E3B0; font-weight: 400; }
+  .gift .lead { display: block; margin-bottom: 6px; font-size: 15px; color: var(--fg); }
+  .consent { margin-top: 12px; }
   /* technique cards (Leo 2026-12-13): the guide's .tech cards and lines; tap = go to the email field */
   .techs { position: relative; margin: 26px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .tech { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-radius: 18px; text-decoration: none; color: var(--fg); background: linear-gradient(90deg, color-mix(in srgb, var(--c) 18%, transparent), rgba(255,255,255,.03)), #060A14; border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
@@ -72,6 +74,8 @@
   .tech .go { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(244,241,236,.55); display: grid; place-items: center; }
   .tech .go::before { content: ""; border-left: 9px solid var(--fg); border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 3px; }
   .how { position: relative; margin: 10px 0 26px; padding: 12px 16px 14px; border-radius: 18px; background: linear-gradient(rgba(255,255,255,.05), rgba(255,255,255,.05)), #060A14; font-size: 13px; line-height: 1.55; color: rgba(244,241,236,.78); }
+  .how p { margin: 0 0 10px; } .how p:last-child { margin-bottom: 0; }
+  .how mark { background: none; color: #F7E3B0; }
   .how i { display: table; margin-bottom: 8px; font-style: normal; font-size: 9px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; background: #F7E3B0; color: #111; }
   /* intro (Leo 2026-12-11): phone turns to face you, then we zoom into its ring, which lands exactly on the page ring */
   #intro { position: fixed; inset: 0; z-index: 50; background: #060A14; perspective: 1100px; overflow: hidden; animation: introOut .55s ease 2.45s forwards; cursor: pointer; }
@@ -169,15 +173,14 @@
     <a class="tech" style="--c: #A8DCE8" href="#get"><div class="if">Still wound up after the day?<b>4-8 · 5 min</b><small>The breath out is twice as long. It tells your body it’s time to rest.</small></div><div class="go"></div></a>
     <a class="tech" style="--c: #CFC3F2" href="#get"><div class="if">Mind won’t stop?<b>4-7-8 · 4 rounds</b><small>Counting the hold leaves no room for worries. Dr Andrew Weil calls it <mark>“a natural tranquilizer for the nervous system”</mark>.</small></div><div class="go"></div></a>
   </div>
-  <p class="how"><i>How it works</i>You choose how long, and there’s no voice, just a soft breathing sound that paces each breath in and out for you. Dim the screen, catch the rhythm, then put the phone down and keep breathing.</p>
+  <div class="how"><i>How it works</i><p>It’s <mark>a real app</mark> that works on any phone, even offline. You choose how long, and there’s <mark>no voice</mark>, just <mark>a soft breathing sound that paces each breath in and out</mark> for you.</p><p>Dim the screen, catch the rhythm, then put the phone down and keep breathing.</p><p>Free, with no ads. All I ask for is your email, so I can send you the guide. The app itself <mark>doesn’t collect any&nbsp;data</mark>.</p></div>
   <!-- Live 2026-12-11: email -> byleo signup worker (Cloudflare) -> systeme.io contact + tag "general" -> rule sends the Sleep Switch welcome email; the page then opens the app -->
-  <div class="gift">+ in your inbox: my <b>3 a.m. guide</b><br>how to fall back asleep when you wake up at night</div>
+  <div class="gift"><span class="lead">Leave your email and the app opens right away</span>+ in your inbox: my <b>3 a.m. guide</b><br>how to fall back asleep when you wake up at night</div>
   <form id="get" novalidate>
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <input type="email" name="email" required placeholder="Your email" autocomplete="email">
     <button type="submit">Open my app</button>
   </form>
-  <div class="small">Free · no ads · works on any phone, even offline</div>
   <div class="consent">By signing up you’ll get the app, the guide and my occasional emails on breathing and sleep. Unsubscribe any time. <a href="/sleep-switch/privacy/">Privacy</a></div>
   <section class="guide" id="guide">
     <p class="gcap">The 3 a.m. guide</p>
