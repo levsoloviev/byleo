@@ -31,7 +31,8 @@
   html, body { margin: 0; background: #060A14; }
   body { color: var(--fg); font-family: Manrope, Inter, -apple-system, system-ui, sans-serif; font-weight: 300; -webkit-font-smoothing: antialiased; }
   main { position: relative; max-width: 480px; margin: 0 auto; padding: 0 18px 48px; overflow: hidden; }
-  #stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #stars { display: none; } /* the star dots showed as specks over the text on phones (Leo 2026-12-13) */
+  .ph { isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); } /* iPhone Safari: keep photos clipped to the rounded cards */
   a { color: inherit; }
 
   /* photo cards */
@@ -129,7 +130,7 @@
 .talk h3{margin:8px 0 12px;font-size:26px;font-weight:300;letter-spacing:-.01em;line-height:1.15}
 .talk > p{margin:0 0 12px;font-size:15.5px;line-height:1.6;color:rgba(244,241,236,.85)}
 .talk-form{margin:18px 0 6px;padding:16px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid var(--faint)}
-.talk-name,.talk-text{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px 14px;border-radius:14px;border:1px solid rgba(244,241,236,.18);background:rgba(0,0,0,.25);color:var(--fg);font:inherit;font-size:15px;font-weight:300;outline:none}
+.talk-name,.talk-text{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px 14px;border-radius:14px;border:1px solid rgba(244,241,236,.18);background:rgba(0,0,0,.25);color:var(--fg);font:inherit;font-size:16px;font-weight:300;outline:none} /* 16px: iPhone doesn't zoom in on tap */
 .talk-name:focus,.talk-text:focus{border-color:rgba(247,227,176,.6)}
 .talk-text{resize:vertical;min-height:84px;line-height:1.5}
 .talk-name::placeholder,.talk-text::placeholder{color:rgba(244,241,236,.4)}
@@ -167,9 +168,9 @@
 .boring h3{margin:0 0 8px;font-size:22px;font-weight:300}
 
 .me{position:relative;display:flex;align-items:center;gap:14px;margin:26px 4px 0}
-.me img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:1px solid rgba(244,241,236,.35)}
+.me img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:1px solid rgba(244,241,236,.35)}
 .me .who b{display:block;font-weight:400;font-size:24px;letter-spacing:-.01em}
-.me .who span{font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+.me .who span{display:block;font-size:12.5px;line-height:1.5;color:var(--mute);letter-spacing:0}
 
 .cta{position:relative;margin:22px 0 0;padding:14px 18px;border-radius:20px;background:var(--card);border:1px solid var(--faint);font-size:14.5px;line-height:1.55;color:rgba(244,241,236,.82)}
 .cta a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
@@ -201,6 +202,7 @@ mark{background:none;color:var(--gold);font-weight:400}
 .risk em{font-style:normal;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-right:4px;vertical-align:3px}
 .risk span{font-size:15px;line-height:1.35;color:var(--fg)}
 .risk small{display:inline;margin-left:8px;font-size:12px;color:var(--mute)}
+@media (max-width:460px){.risk div{grid-template-columns:84px 1fr}.risk small{display:block;margin:2px 0 0}}
 .tip .lab .cap{margin-bottom:8px;color:rgba(244,241,236,.75)}
 .rule1,.rule2{border-color:rgba(247,227,176,.6)}
 .rules-head{position:relative;margin:48px 4px 4px}
@@ -270,19 +272,19 @@ mark{background:none;color:var(--gold);font-weight:400}
   <div class="frame">
     <div class="me">
       <img src="img/leo.jpg" alt="Leo">
-      <div class="who"><b>Hi, I'm Leo.</b><span>Breathwork and meditation coach<br>Practising since 2013 · coaching since 2017</span></div>
+      <div class="who"><b>Hi, I'm Leo.</b><span>Breathwork and meditation coach<br>Practising since 2013. Coaching since 2017</span></div>
     </div>
     <p>For years I slept badly and thought it was just part of the job. I was a corporate lawyer on Wall Street, in London and in Moscow. When a big deal was closing and only a couple of hours were left for sleep, <mark>it was often easier to lie down under my desk</mark> than to go home, so I could get straight back to work.</p>
     <p>Later I left law and started my own online project. There was so much work that I fell into a routine of <b>finishing things at night, until 4–5 a.m.</b>, and then, exhausted, sleeping until lunch. I felt low most of the time, and my health started to suffer, <mark>even though I was getting my 8 hours</mark>. I put it down to tiredness. Now I know my body clock was out of sync.</p>
     <p>Back then I didn't think about health at all. That changed in 2013, when I had surgery. I started researching health in depth, and one idea stopped me: <mark>your body runs on an internal clock</mark>, and if you keep breaking it, the risk of serious illness goes up.</p>
-    <p>What scared me most was cancer. People whose work kept them awake at night had a <b>higher risk of cancer</b>, and the study I remember best was about nurses on night shifts.</p>
+    <p>What worried me most were the findings on people who work at night: they had a <b>higher risk of cancer</b>. The study I remember best was about nurses on night shifts.</p>
     <div class="res"><i>Research</i>Nurses with 30+ years of rotating night shifts had a <mark>36% higher risk of breast cancer</mark>. Schernhammer et al., J. Natl Cancer Inst., 2001. The WHO cancer agency (IARC) lists night shift work as <mark>"probably carcinogenic"</mark>.</div>
     <p>So it wasn't only how long I slept. It was <b>when</b>. Your biological rhythm has a natural window for sleep, set by day and night, and the key is to fall asleep inside it, <mark>before a certain hour</mark>. Which hour? See <a class="jump" href="#rule1">my first rule ↓</a></p>
   </div>
 
   <div class="hook">
     <div class="cap">what research shows today</div>
-    <p>Years later, much bigger studies confirmed what scared me back then. When you keep going to sleep late, against your body clock, <mark>the risks add up</mark>:</p>
+    <p>Years later, much bigger studies confirmed those fears. When you keep going to sleep late, against your body clock, <mark>the risks add up</mark>:</p>
     <div class="risk">
       <div><b><em>up to</em>34%</b><span>early death<small>bright light at night</small></span></div>
       <div><b>25%</b><span>heart disease<small>asleep after midnight</small></span></div>
@@ -293,7 +295,7 @@ mark{background:none;color:var(--gold);font-weight:400}
     <div class="res"><i>Research</i>Windred et al., PNAS, 2024 (89,000 people). Nikbakhtian et al., Eur. Heart J. Digital Health, 2021 (88,000). Knutson &amp; von Schantz, Chronobiol. Int., 2018 (433,000). Gu et al., Am. J. Prev. Med., 2015 (75,000 nurses). Large observational studies: a strong link, not proof of cause.</div>
   </div>
 
-  <div class="intro">So, back in 2013, I started looking for what really works. I began studying meditation and breathwork, and later trained with teachers from the UK, the US and India. In India I spent several months with traditional teachers, from the south to the Himalayas, including <b>intensive meditation retreats of up to a month</b>. Of everything I tried, two habits made the biggest difference. They became my two rules, and to this day <mark>they matter more than anything else</mark>.</div>
+  <div class="intro">So, back in 2013, I started looking for what really works for sleep and health. I began studying meditation and breathwork, and later trained with teachers from the UK, the US and India. In India I spent several months with traditional teachers, from the south to the Himalayas, including <b>intensive meditation retreats of up to a month</b>. Of everything I tried, two habits made the biggest difference to my sleep and my general well-being. They became my two rules, and to this day <mark>nothing else helps me as much</mark>.</div>
 
   <div class="rules-head"><div class="cap">my two rules</div><h2>My two most important rules for quality sleep</h2></div>
 
@@ -301,9 +303,9 @@ mark{background:none;color:var(--gold);font-weight:400}
     <div class="ph"><img src="img/rule1.jpg" alt="" style="object-position:50% 62%;filter:saturate(1) brightness(1.15)"><div class="big">1</div><div class="lab"><div class="cap">rule 1 · the most important one</div><h2>In bed between 9 and 10&nbsp;p.m.</h2></div></div>
     <div class="body">
       <p>I'm in bed between 9 and 10 p.m. every night, weekends too. Most of us need a while to drift off, so if you're in bed by then, you'll fall asleep <mark>right in the window where the heart study above saw the lowest risk</mark>.</p>
-      <p>I know this won't suit everyone, and it took me years to get here. I don't party, and I don't go out at night. That's just me, and it makes a big difference: my days have a clear structure, so going to bed early and getting up early comes easily.</p>
+      <p>I know this won't suit everyone, and it took me years to get here. I don't party, and I don't go out at night. That's just me, but it makes a big difference: my days have a clear structure, so going to bed early and getting up early comes easily.</p>
       <p>Repetition helps too. When you do the same thing every evening, your brain builds new connections for it, and <b>each time it gets easier</b>, until it's simply a habit.</p>
-      <p>One unusual trick really helps: <mark>set an alarm not for the morning, but for bedtime</mark>, say <b>9 p.m.</b>, when it's time to start getting ready. It's amazing how well it works.</p>
+      <p>One unusual trick really helps: <mark>set an alarm not for the morning, but for bedtime</mark>, say <b>9 p.m.</b>, when it's time to start getting ready for bed. It's amazing how well it works.</p>
       <p>And mornings take care of themselves: you'll start waking up between <mark>5:30 and 6&nbsp;a.m.</mark> In Ayurveda, India's traditional science of health, the classic daily routine sees waking before 6&nbsp;a.m. as one of the healthiest ways to start the day.</p>
       <div class="res"><i>Research</i>People with the most regular sleep had a 20–48% lower risk of dying early, and <mark>regularity mattered more than hours</mark>. Windred et al., Sleep, 2023. <mark>A new daily habit becomes automatic in about 66 days</mark> on average. Lally et al., Eur. J. Soc. Psychol., 2010</div>
     </div>
@@ -383,6 +385,16 @@ mark{background:none;color:var(--gold);font-weight:400}
     </div>
   </div>
 
+  <div class="tip" style="--c: var(--c2)">
+    <div class="ph"><img src="img/step-yoga.jpg" alt="" style="object-position:50% 100%;transform:scaleX(-1);filter:saturate(.9) brightness(1.25) contrast(1.05)"><div class="lab"><div class="num">6</div><h2>Gentle yoga or stretching before bed</h2></div></div>
+    <div class="body">
+      <p>Even 10–15 minutes of yoga or stretching in the evening works wonders. Nothing difficult: just <b>stay in each pose</b> for a while and let your body soften. Many poses can be done lying down, which makes this perfect right before bed.</p>
+      <p>There are lots of good routines online. Just search YouTube for <b>“evening yoga for beginners 10 minutes”</b> or 15 minutes, and pick one of the most watched, with good comments.</p>
+      <p>Add your breath to it: <mark>slow, even breaths, in and out for the same count</mark>. This helps me enormously. For me, it's an instant switch.</p>
+      <div class="res"><i>Research</i>People with long-term insomnia who did simple yoga every day for 8 weeks <mark>fell asleep faster and slept longer</mark>. Khalsa, Appl. Psychophysiol. Biofeedback, 2004</div>
+    </div>
+  </div>
+
   <div class="sec"><span class="cap">in bed and still awake</span></div>
 
   <div class="quick" id="night"><b>Awake at 3 a.m.? Start here.</b>
@@ -398,7 +410,7 @@ mark{background:none;color:var(--gold);font-weight:400}
   </div>
 
   <div class="tip" style="--c: var(--c3)">
-    <div class="ph"><img src="img/pillow.jpg" alt=""><div class="lab"><div class="num">6</div><h2>Waking up is normal. Just rest</h2></div></div>
+    <div class="ph"><img src="img/pillow.jpg" alt=""><div class="lab"><div class="num">7</div><h2>Waking up is normal. Just rest</h2></div></div>
     <div class="body">
       <p>Almost everyone wakes a few times a night and forgets it by morning.</p>
       <p>The harder you try to sleep, the more awake you get. So stop trying and <mark>just rest with your eyes closed</mark>. Lying still isn't wasted time, and it's far better than reaching for your phone. Often sleep comes on its own once you stop waiting for it.</p>
@@ -409,7 +421,7 @@ mark{background:none;color:var(--gold);font-weight:400}
     </div>
   </div>
   <div class="tip" style="--c: var(--c3)">
-    <div class="ph"><img src="img/clock.jpg" alt=""><div class="lab"><div class="num">7</div><h2>Don't look at the clock</h2></div></div>
+    <div class="ph"><img src="img/clock.jpg" alt=""><div class="lab"><div class="num">8</div><h2>Don't look at the clock</h2></div></div>
     <div class="body">
       <p>The moment you see 3:12, you start counting the hours left and how tired you'll be tomorrow. That wakes you up even more.</p>
       <p><b>Turn the clock away</b> before bed, and put your phone face down. It's a clock too.</p>
@@ -417,7 +429,7 @@ mark{background:none;color:var(--gold);font-weight:400}
     </div>
   </div>
   <div class="tip" style="--c: var(--c2)">
-    <div class="ph"><img src="img/step8.jpg" alt="" style="object-position:50% 60%;filter:saturate(.9) brightness(1.1)"><div class="lab"><div class="num">8</div><h2>Heart pounding? Two sips in, one long breath out</h2></div></div>
+    <div class="ph"><img src="img/step8.jpg" alt="" style="object-position:50% 60%;filter:saturate(.9) brightness(1.1)"><div class="lab"><div class="num">9</div><h2>Heart pounding? Two sips in, one long breath out</h2></div></div>
     <div class="body">
       <p>After a bad dream or a noise, the fastest way I know to calm down: <b>breathe in through your nose, then take a second small sip of air on top, and let it all out slowly through your mouth.</b> Do it 3 or 4 times.</p>
       <p>Then switch to slow, even breathing. Again, Coherent in the app is made for exactly this moment.</p>
@@ -425,7 +437,7 @@ mark{background:none;color:var(--gold);font-weight:400}
     </div>
   </div>
   <div class="tip" style="--c: var(--c2)">
-    <div class="ph"><img src="img/step9.jpg" alt="" style="object-position:50% 10%;filter:saturate(1) brightness(1.1)"><div class="lab"><div class="num">9</div><h2>Still wide awake? Get up for a while</h2></div></div>
+    <div class="ph"><img src="img/step9.jpg" alt="" style="object-position:50% 10%;filter:saturate(1) brightness(1.1)"><div class="lab"><div class="num">10</div><h2>Still wide awake? Get up for a while</h2></div></div>
     <div class="body">
       <p>Before you get up, try one more breath: <b>4-7-8</b>. Breathe in for 4, hold for 7, breathe out for 8, and do 4 rounds. Counting the hold leaves no room for worries. <mark>Learn it by heart</mark>, and you can do it any night without your phone.</p>
       <a class="tech" style="--c: var(--c3)" href="https://byleo.org/sleep-switch/app/#setup-b478"><div class="if">Mind won't stop?<b>4-7-8 · 4 rounds</b><small>Dr Andrew Weil calls it <mark>"a natural tranquilizer for the nervous system"</mark>.</small></div><div class="go"></div></a>
@@ -438,11 +450,11 @@ mark{background:none;color:var(--gold);font-weight:400}
   <div class="sec"><span class="cap">the next morning</span></div>
 
   <div class="tip" style="--c: var(--c1)">
-    <div class="ph"><img src="img/step10.jpg" alt="" style="object-position:50% 40%;filter:saturate(.95) brightness(1)"><div class="lab"><div class="num">10</div><h2>After a bad night, get up at your usual time</h2></div></div>
+    <div class="ph"><img src="img/step10.jpg" alt="" style="object-position:50% 40%;filter:saturate(.95) brightness(1)"><div class="lab"><div class="num">11</div><h2>After a bad night, get up at your usual time</h2></div></div>
     <div class="body">
       <p>It's tempting to stay in bed and catch up. Don't. <b>Get up at your usual time</b>, go out into the daylight (step 1), and go to bed at your usual time in the evening.</p>
       <p>One bad night does little harm. A shifted body clock is what makes the next nights hard.</p>
-      <p>After you wake up and before breakfast, give yourself <mark>5 minutes of Coherent breathing</mark>. Remember, breakfast has to be earned. It's a simple way to step into the day calm and clear, and it sets a steady rhythm for everything that follows. 5 minutes is perfectly fine to start with. Once you start enjoying it, you may want to make it longer.</p>
+      <p>After you wake up and before breakfast, give yourself <mark>5 minutes of Coherent breathing</mark>. Remember, “breakfast has to be earned”. It's a simple way to step into the day calm and clear, and it sets a steady rhythm for everything that follows. 5 minutes is perfectly fine to start with. Once you start enjoying it, you may want to make it longer.</p>
       <a class="tech" style="--c: var(--c1)" href="https://byleo.org/sleep-switch/app/#setup-coherent"><div class="if">Start the day calm<b>Coherent · 5 min</b><small>Even breaths in and out set a steady rhythm for the whole day.</small></div><div class="go"></div></a>
       <div class="res"><i>Research</i><mark>A regular wake-up time is part of the insomnia treatments</mark> the American Academy of Sleep Medicine recommends. Edinger et al., J. Clin. Sleep Med., 2021. 15 minutes of breathing at about 6 breaths a minute, the Coherent pace, <mark>lifted mood and kept blood pressure lower under stress</mark>. Steffen et al., Front. Public Health, 2017</div>
     </div>
@@ -534,7 +546,7 @@ mark{background:none;color:var(--gold);font-weight:400}
     <div class="cap">your thoughts</div>
     <h3>Let's look after our sleep together</h3>
     <p>Sharing what works for me brings me real joy. The other joy is building a community of people who look after themselves and help each other do the same.</p>
-    <p>So tell me below what you'll try tonight, or what already helps you. I love reading these, and <mark>your words may be exactly what someone else needs</mark>.</p>
+    <p>So tell me below what you'll try tonight, or what already helps you. I can't reply here, but I read every single comment. And <mark>your words may be exactly what someone else needs</mark>.</p>
 
     <form class="talk-form" id="talkForm" autocomplete="off" novalidate>
       <input class="talk-name" id="talkName" name="name" type="text" maxlength="40" placeholder="Your first name" required>
