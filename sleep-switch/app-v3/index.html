@@ -708,8 +708,12 @@ function renderCar(log) {
 function carDot(t) {
   const dur = t.phases.reduce((a, q) => a + q.s, 0);
   let path, extra = '';
-  if (t.shape === 'wave') { path = WAVE_D; extra = ` keyPoints="0;${(WLA.L / (WLA.L + WLB.L)).toFixed(4)};1" keyTimes="0;${(t.phases[0].s / dur).toFixed(4)};1" calcMode="linear"`; }
-  else if (t.shape === 'circle') path = `M ${C.x} ${C.y + C.r} A ${C.r} ${C.r} 0 0 1 ${C.x} ${C.y - C.r} A ${C.r} ${C.r} 0 0 1 ${C.x} ${C.y + C.r}`;
+  if (t.shape === 'wave') {
+    const g = pathGeom(t), N = 48, v = [], kt = []; for (let i = 0; i <= N; i++) { v.push(g.at(i / N)[1].toFixed(1)); kt.push((i / N).toFixed(4)); }
+    const a = `dur="${dur}s" repeatCount="indefinite" calcMode="linear" values="${v.join(';')}" keyTimes="${kt.join(';')}"`;
+    return `<g class="cdot"><circle cx="${C.x}" r="30" fill="${TH.dot}" opacity=".14"><animate attributeName="cy" ${a}/></circle><circle cx="${C.x}" r="10" fill="${TH.dot}"><animate attributeName="cy" ${a}/></circle></g>`;
+  }
+  if (t.shape === 'circle') path = `M ${C.x} ${C.y + C.r} A ${C.r} ${C.r} 0 0 1 ${C.x} ${C.y - C.r} A ${C.r} ${C.r} 0 0 1 ${C.x} ${C.y + C.r}`;
   else {
     const { A, B, V } = TRI, d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), l1 = d(V, A), l2 = d(A, B), l3 = d(B, V), L = l1 + l2 + l3;
     path = `M ${V[0]} ${V[1]} L ${A[0]} ${A[1]} L ${B[0]} ${B[1]} Z`;
@@ -825,8 +829,16 @@ function bez(P, t) { const u = 1 - t; return [0, 1].map(k => u * u * u * P[0][k]
 function bezLut(P) { const pts = [], len = [0]; for (let i = 0; i <= 80; i++) { pts.push(bez(P, i / 80)); if (i) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); } return { pts, len, L: len[80] }; }
 function lutAt(T, f) { const d = Math.max(0, Math.min(1, f)) * T.L; let i = 1; while (i < 80 && T.len[i] < d) i++; const k = (d - T.len[i - 1]) / ((T.len[i] - T.len[i - 1]) || 1), a = T.pts[i - 1], b = T.pts[i]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; }
 const WLA = bezLut(WAVE.a), WLB = bezLut(WAVE.b);
+// v4 (Leo 2026-12-14): the 4-8 wave scrolls past and the dot stays in the middle, riding up for the 4 and down for the 8, like a loop
+const WSTEP = 372; let wId = 0; // one breath = one wave, 372 wide; tiles repeat it without a seam
+function waveTiles(col, w) { return [-1, 0, 1].map(k => `<path d="${WAVE_D}" transform="translate(${k * WSTEP} 0)" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`).join(''); }
+function waveEdge(id) { return `<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="0" x2="400" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><rect width="400" height="400" fill="url(#${id}g)"/></mask>`; }
 function shapeBase(p, col, w) {
-  if (p.shape === 'wave') return `<path d="${WAVE_D}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+  if (p.shape === 'wave') { // scrolls in step with carDot (same timing, same samples)
+    const id = 'wm' + (++wId), g = pathGeom(p), N = 48, v = [], kt = [];
+    for (let i = 0; i <= N; i++) { v.push((C.x - g.at(i / N)[0]).toFixed(1) + ' 0'); kt.push((i / N).toFixed(4)); }
+    return `<defs>${waveEdge(id)}</defs><g mask="url(#${id})"><g>${waveTiles(col, w)}<animateTransform attributeName="transform" type="translate" dur="${g.total}s" repeatCount="indefinite" calcMode="linear" values="${v.join(';')}" keyTimes="${kt.join(';')}"/></g></g>`;
+  }
   if (p.shape === 'circle') return `<circle cx="${C.x}" cy="${C.y}" r="${C.r}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
   return `<path d="M ${TRI.A} L ${TRI.B} L ${TRI.V} Z" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
 }
@@ -886,7 +898,7 @@ async function start() {
   run = { nightsBefore: Object.keys(store.get('log', {})).length, p, g, rounds, t0: performance.now() + (location.hash.startsWith('#play-') ? -2600 : 3000), lastPhase: -1, lastRound: -1, done: false };
   store.set('last', cur);
   document.getElementById('pGlow').style.background = `radial-gradient(100% 60% at 50% 30%, ${p.hue[1]}88 0%, ${TH.bg} 70%)`;
-  document.getElementById('shapeP').innerHTML = `<defs><radialGradient id="halo"><stop offset="0" stop-color="${p.hue[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${p.hue[0]}" stop-opacity="0"/></radialGradient></defs>${shapeBase(p, 'rgba(255,255,255,.16)', 1.5)}<path id="trail" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle id="halo1" r="44" fill="url(#halo)"/><circle id="ballc" r="9" fill="${TH.dot}"/>`;
+  document.getElementById('shapeP').innerHTML = p.shape === 'wave' ? `<defs><radialGradient id="halo"><stop offset="0" stop-color="${p.hue[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${p.hue[0]}" stop-opacity="0"/></radialGradient>${waveEdge('pwm')}<linearGradient id="pwpg" gradientUnits="userSpaceOnUse" x1="30" x2="200" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="pwp" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><rect width="200" height="400" fill="url(#pwpg)"/></mask></defs><g mask="url(#pwm)"><g id="wt1">${waveTiles('rgba(255,255,255,.16)', 1.5)}</g><g mask="url(#pwp)"><g id="wt2">${waveTiles('rgba(255,255,255,.9)', 2)}</g></g></g><path id="trail" d=""/><circle id="halo1" r="44" fill="url(#halo)"/><circle id="ballc" r="9" fill="${TH.dot}"/>` : `<defs><radialGradient id="halo"><stop offset="0" stop-color="${p.hue[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${p.hue[0]}" stop-opacity="0"/></radialGradient></defs>${shapeBase(p, 'rgba(255,255,255,.16)', 1.5)}<path id="trail" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle id="halo1" r="44" fill="url(#halo)"/><circle id="ballc" r="9" fill="${TH.dot}"/>`;
   document.getElementById('msg').textContent = ''; const em = document.getElementById('endMoon'); em.className = ''; em.innerHTML = ''; document.getElementById('endQuote').innerHTML = ''; document.getElementById('practice').classList.remove('ended', 'shown'); const pt = document.getElementById('ptip'); pt.innerHTML = cur === 'b478' ? (store.get('pace', 1) === 'fast' ? 'Faster count: the same 4-7-8 pattern with a shorter hold.' : 'If holding for 7 feels too long, switch to a faster count. Same 4-7-8 pattern, shorter hold.<button onclick="fasterNow()">Faster count</button>') : (PTIP[cur] || ''); pt.style.opacity = 1; pt.style.pointerEvents = '';
   show('practice');
 }
@@ -902,6 +914,7 @@ function toggleDim() { document.getElementById('dimmer').classList.toggle('on');
 function fmt(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 const SKY = document.getElementById('sky');
 function skyLevel(l) { if (l == null) { SKY.style.opacity = ''; SKY.style.removeProperty('--s'); return; } SKY.style.opacity = (0.35 + 0.65 * l).toFixed(3); SKY.style.setProperty('--s', (0.75 + 0.6 * l).toFixed(3)); }
+function placeAt(g, u) { const [x, y] = g.at(u); if (run && run.p.shape === 'wave') { const tr = `translate(${(C.x - x).toFixed(2)} 0)`; document.getElementById('wt1')?.setAttribute('transform', tr); document.getElementById('wt2')?.setAttribute('transform', tr); setBall(C.x, y); } else setBall(x, y); }
 function setBall(x, y) { const b = document.getElementById('ballc'), h = document.getElementById('halo1'); if (!b) return; b.setAttribute('cx', x); b.setAttribute('cy', y); h.setAttribute('cx', x); h.setAttribute('cy', y); }
 
 function frame(now) {
@@ -912,7 +925,7 @@ function frame(now) {
     const [bx0, by0] = g.at(0);
     if (el < 0) {
       W.textContent = 'Get ready'; N.textContent = Math.ceil(-el); H.textContent = 'first, breathe all the air out'; L.textContent = rounds + ' rounds';
-      setBall(bx0, by0); document.getElementById('trail').setAttribute('d', '');
+      placeAt(g, 0); document.getElementById('trail').setAttribute('d', '');
     } else if (el < rounds * g.total) {
       const round = Math.floor(el / g.total), t = el - round * g.total;
       let acc = 0, i = 0; while (i < p.phases.length - 1 && t >= acc + p.phases[i].s) { acc += p.phases[i].s; i++; }
@@ -931,13 +944,13 @@ function frame(now) {
       N.textContent = ul > Math.floor(cnt) ? Math.floor(cnt) : Math.max(1, Math.ceil(ul - 1e-6));
       H.textContent = ph.hint;
       L.textContent = rounds > 12 ? fmt(rounds * g.total - el) + ' left' : (round + 1) + ' / ' + rounds + ' · ' + fmt(rounds * g.total - el); // long sessions: just the time, no "1 / 300"
-      const u = t / g.total; const [bx, by] = g.at(u); setBall(bx, by);
-      document.getElementById('trail').setAttribute('d', g.trail(u));
+      const u = t / g.total; placeAt(g, u);
+      if (p.shape !== 'wave') document.getElementById('trail').setAttribute('d', g.trail(u));
       if (round >= 1) { const pt = document.getElementById('ptip'); pt.style.opacity = 0; pt.style.pointerEvents = 'none'; } // the tip is for the first round only (Leo 2026-12-14)
       const half = Math.floor(rounds / 2);
       document.getElementById('msg').textContent = rounds >= 6 && round === half ? 'halfway there' : round === 3 && t < 8 ? 'got the rhythm? put the phone down, close your eyes, follow the sound' : '';
     } else if (!run.done) {
-      run.done = true; skyLevel(null); try { wake?.release(); } catch (e) {}
+      run.done = true; skyLevel(null); { const pt = document.getElementById('ptip'); pt.style.opacity = 0; pt.style.pointerEvents = 'none'; } try { wake?.release(); } catch (e) {} // never show the first-round tip on the end screen
       logSession(rounds * g.total / 60);
       // ending (Leo 2026-12-11): calm goodnight, a quiet streak line, then the screen fades to black on its own
       const hr = new Date().getHours(), day = hr >= 6 && hr < 18;
@@ -946,7 +959,7 @@ function frame(now) {
       H.textContent = day ? 'Let your breath find its own pace. Have a good day.' : 'Let your breath find its own pace. Put the phone down.';
       const nights = Object.keys(log).length; // v4: a warm line when someone comes back after a break
       document.getElementById('msg').textContent = total === 1 ? (day ? 'Your first session with Sleep Switch' : 'Your first night with Sleep Switch') : n >= 2 ? (day ? n + ' days in a row' : 'Night ' + n + ' in a row') : nights > 1 ? 'Welcome back. Every night counts.' : '';
-      L.textContent = 'done'; setBall(bx0, by0); bowl(146.83);
+      L.textContent = 'done'; placeAt(g, 0); bowl(146.83);
       document.getElementById('practice').classList.add('ended');
       setTimeout(() => endMoon(run && run.nightsBefore), 2200);
       if (!day) run.fade = setTimeout(() => document.getElementById('dimmer').classList.add('sleep'), 10000);
