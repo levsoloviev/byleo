@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Sleep Switch">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon2-192.png">
+<link rel="icon" href="icon2-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
   .glow { position: absolute; inset: 0; pointer-events: none; transition: background .6s; }
 
   /* home */
-  .days { display: flex; gap: 14px; justify-content: flex-start; margin: 8px 0 26px; }
+  .days { display: flex; gap: 14px; justify-content: flex-start; margin: 8px 0 20px; }
   .days span { font-size: 10px; letter-spacing: .1em; color: var(--mute); width: 22px; text-align: center; padding-bottom: 6px; }
   .days span.on { color: var(--fg); border-bottom: 1px solid var(--fg); }
   .days span.done { color: #F7E3B0; }
@@ -42,31 +42,58 @@
   .menu button { display: block; font-size: 26px; font-weight: 300; letter-spacing: .02em; text-transform: uppercase; line-height: 1.5; text-align: left; }
   .menu button small { font-size: 11px; letter-spacing: .12em; color: var(--mute); margin-left: 10px; vertical-align: middle; }
   .rule { height: 1px; background: var(--faint); margin: 26px 0 18px; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .stats b { display: block; font-size: 34px; font-weight: 300; letter-spacing: -.02em; }
-  .stats span { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); line-height: 1.3; display: block; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stats > div { border-radius: 18px; padding: 14px 10px 12px; background: rgba(255,255,255,.05); }
+  .stats svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .stats b { display: block; font-size: 28px; font-weight: 300; letter-spacing: -.02em; margin-top: 6px; }
+  .stats span { font-size: 11px; color: var(--mute); line-height: 1.3; display: block; }
+  /* v4 Home (Leo 2026-12-14): tip with a bulb, the 3 a.m. guide with its own cover */
+  .tipcard { display: flex; gap: 14px; margin-top: 12px; padding: 16px; border-radius: 20px; background: linear-gradient(135deg, rgba(201,214,242,.12), rgba(255,255,255,.03)); border: 1px solid rgba(201,214,242,.16); }
+  .tipcard .bulb { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(247,227,176,.14); color: #F7E3B0; }
+  .tipcard p { margin: 3px 0 0; font-size: 14.5px; line-height: 1.45; color: rgba(244,241,236,.92); }
+  .guidecard { position: relative; display: block; height: 190px; margin-top: 12px; border-radius: 22px; overflow: hidden; background: #0A1020 url(img/hero-desk.jpg) 58% 50%/cover; color: inherit; text-decoration: none; }
+  .guidecard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,20,.05) 25%, rgba(6,10,20,.88)); }
+  .guidecard > div { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; }
+  .guidecard .cap { color: #F7E3B0; }
+  .guidecard h4 { margin: 4px 0 2px; font-weight: 400; font-size: 21px; }
+  .guidecard span { font-size: 13px; color: #F7E3B0; }
   .saved { margin-top: 14px; font-size: 11.5px; line-height: 1.5; color: rgba(244,241,236,.45); }
   .leo { display: flex; gap: 14px; align-items: center; font-size: 12px; line-height: 1.5; color: var(--mute); }
   .leo img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; }
   .leo b { color: var(--fg); font-weight: 400; }
   .disc { margin: 22px 0 0; font-size: 10.5px; line-height: 1.55; color: rgba(244,241,236,.38); }
   .disc a { color: inherit; }
-  .install { margin-top: 26px; font-size: 13px; color: var(--mute); line-height: 1.5; }
-  .install b { color: var(--fg); font-weight: 400; }
-  .install .how { margin-top: 8px; color: rgba(244,241,236,.8); }
-  .install .how span { display: inline-block; min-width: 64px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
-  .install .ib { margin-top: 10px; border: 1px solid rgba(244,241,236,.6); border-radius: 30px; padding: 8px 18px; font-size: 13px; }
+  .install { display: flex; gap: 14px; align-items: flex-start; margin-top: 18px; padding: 14px 16px; border-radius: 20px; background: rgba(255,255,255,.05); border: 1px solid var(--faint); font-size: 12.5px; color: var(--mute); line-height: 1.45; }
+  .install img { width: 44px; height: 44px; border-radius: 11px; flex: none; }
+  .install > div > b { display: block; color: var(--fg); font-weight: 500; font-size: 14px; margin-bottom: 2px; }
+  .install .how { margin-top: 8px; padding: 7px 10px; border-radius: 10px; background: rgba(247,227,176,.08); color: rgba(244,241,236,.85); font-size: 12.5px; }
+  .install .how b { color: #F7E3B0; font-weight: 500; }
+  .install .how svg { width: 14px; height: 14px; vertical-align: -2px; fill: none; stroke: #F7E3B0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .install .ib { margin-top: 10px; border-radius: 30px; padding: 8px 16px; font-size: 13px; font-weight: 600; background: #F7E3B0; color: #0A1020; }
 
   /* tab bar */
+  #guideView { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; background: #060A14; transform: translateY(100%); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  #guideView.on { transform: none; }
+  #guideView .gbar { display: flex; align-items: center; justify-content: space-between; padding: calc(env(safe-area-inset-top) + 8px) 12px 8px; border-bottom: 1px solid var(--faint); font-size: 13px; color: var(--mute); }
+  #guideView .gbar button { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); }
+  #guideView .gbar svg { width: 18px; height: 18px; fill: none; stroke: var(--fg); stroke-width: 2; stroke-linecap: round; }
+  #guideView iframe { flex: 1; width: 100%; border: 0; background: #060A14; }
   .tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; gap: 4px; padding: 6px; border-radius: 40px; background: rgba(30,30,30,.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 10; }
-  .tabs button { font-size: 13px; font-weight: 400; padding: 10px 20px; border-radius: 30px; color: var(--mute); }
+  .tabs button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 76px; font-size: 11px; font-weight: 500; padding: 8px 14px 6px; border-radius: 26px; color: var(--mute); }
+  .tabs button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  .tabs button img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; opacity: .65; border: 1.5px solid transparent; }
   .tabs button.on { background: rgba(255,255,255,.12); color: var(--fg); }
+  .tabs button.on svg { stroke: #F7E3B0; } .tabs button.on svg circle[fill] { fill: #F7E3B0; }
+  .tabs button.on img { opacity: 1; border-color: #F7E3B0; }
 
   /* setup = build your practice */
   .nav { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
   .nav .arrow { font-size: 22px; width: 36px; }
   .nav .ttl { font-size: 13px; font-weight: 400; border-bottom: 1px solid var(--fg); padding-bottom: 4px; }
-  #shapeS { display: block; width: 100%; max-width: 300px; margin: 34px auto 18px; position: relative; z-index: 2; }
+  .slide.shero { height: 310px; margin-top: 14px; cursor: default; z-index: 2; }
+  .slide.shero svg { width: 170px; top: 26px; }
+  .slide.shero h3 { font-size: 26px; padding-right: 0; }
+  #sDots { position: relative; z-index: 2; }
   .tech { text-align: center; position: relative; z-index: 2; }
   .tech .row { display: flex; align-items: center; justify-content: space-between; }
   .tech .row button { font-size: 22px; color: var(--mute); width: 36px; }
@@ -74,14 +101,40 @@
   .tag { display: inline-block; margin: 8px 0 12px; font-size: 9px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; color: #111; }
   .tech p { font-size: 13px; color: var(--mute); line-height: 1.5; margin: 0 auto; max-width: 300px; }
   .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 24px; position: relative; z-index: 2; }
-  .tiles button { background: var(--tile); border-radius: 16px; padding: 12px 6px; text-align: center; }
-  .tiles span { display: block; font-size: 10px; color: var(--mute); margin-bottom: 3px; }
-  .tiles b { font-size: 14px; font-weight: 400; }
+  .tiles button { background: #0A1020; border: 1px solid var(--faint); border-radius: 16px; padding: 9px 6px 9px; text-align: center; }
+  .tiles .ti { width: 14px; height: 14px; flex: none; fill: none; stroke: #F7E3B0; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .tiles span { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 11px; color: var(--mute); margin-bottom: 3px; white-space: nowrap; }
+  .tiles b { display: block; font-size: 13.5px; font-weight: 500; white-space: nowrap; letter-spacing: -.01em; }
   /* hook + research on the setup screen (Leo 2026-12-11) */
   .hook { margin: 16px auto 0; max-width: 320px; font-size: 15px; line-height: 1.5; color: var(--fg); position: relative; z-index: 2; text-align: center; }
+  /* v4 (Leo 2026-12-14): short description, then the one line that matters as a quote card */
+  .sdesc { position: relative; z-index: 2; margin: 22px 0 0; padding: 0 0 20px; border-radius: 22px; background: #0A1020; border: 1px solid var(--faint); overflow: hidden; }
+  .sdesc > p { padding: 0 20px; }
+  .sdesc .pic { position: relative; height: 150px; margin-bottom: 14px; background: #0A1020 center/cover no-repeat; }
+  .sdesc .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,20,0) 35%, rgba(10,16,32,.95) 100%); }
+  .sdesc .pic .cap { position: absolute; left: 20px; bottom: 6px; z-index: 1; margin: 0; color: var(--fg); }
+  .sdesc.day .pic { height: 130px; }
+  .sdesc.day .pic::after { background: linear-gradient(180deg, rgba(40,28,20,0) 35%, rgba(46,36,34,.96) 100%); }
+  .sdesc .cap { margin-bottom: 8px; display: flex; align-items: center; gap: 7px; }
+  .sdesc.day { margin-top: 12px; background: linear-gradient(180deg, #2E2422 0%, #3A2C24 100%); border-color: rgba(247,227,176,.28); }
+  .sdesc.day .pic .cap { color: #FBE2B4; }
+  .sdesc.day p { color: rgba(244,241,236,.88); }
+  .sdesc p { margin: 0; font-size: 15px; line-height: 1.62; color: rgba(244,241,236,.8); }
+  .sdesc b { color: var(--fg); font-weight: 500; }
+  .sdesc mark, .hookq mark { background: none; color: #F7E3B0; font-weight: 400; }
+  .hookq { position: relative; z-index: 2; margin: 18px 0 0; padding: 18px 18px 16px; border-radius: 22px; background: radial-gradient(120% 140% at 0% 0%, rgba(247,227,176,.13) 0%, rgba(247,227,176,.04) 45%, rgba(255,255,255,.03) 100%); border: 1px solid rgba(247,227,176,.16); font-size: 18px; line-height: 1.45; font-weight: 300; }
+  .hookq .mark { display: block; height: 18px; font-family: Georgia, serif; font-size: 34px; line-height: 1; color: #F7E3B0; }
+  .hookq cite { display: block; margin-top: 10px; font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  .nextstep { position: relative; z-index: 2; display: block; width: 100%; text-align: left; margin-top: 14px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--faint); font-size: 14px; line-height: 1.45; color: rgba(244,241,236,.85); }
+  .nextstep small { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #F7E3B0; margin-bottom: 3px; }
   .res { margin-top: 14px; position: relative; z-index: 2; display: grid; gap: 8px; }
-  .res div { padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,.05); border-left: 2px solid var(--rc, rgba(255,255,255,.4)); font-size: 12.5px; line-height: 1.45; color: rgba(244,241,236,.78); text-align: left; }
+  .res div { padding: 12px 16px; border-radius: 16px; background: rgba(255,255,255,.05); font-size: 12.5px; line-height: 1.45; color: rgba(244,241,236,.78); text-align: left; }
   .res b { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-bottom: 3px; }
+  .pace { position: relative; z-index: 2; display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 10px; padding: 10px 12px 10px 16px; border-radius: 16px; background: #0A1020; border: 1px solid var(--faint); font-size: 13.5px; }
+  .pace small { display: block; font-size: 11px; color: var(--mute); margin-top: 2px; line-height: 1.35; }
+  .seg2 { flex: none; display: flex; padding: 3px; border-radius: 30px; background: rgba(255,255,255,.06); }
+  .seg2 button { padding: 7px 12px; border-radius: 30px; font-size: 12.5px; color: var(--mute); }
+  .seg2 button.on { background: #F7E3B0; color: #0A1020; font-weight: 600; }
   .warn { display: none; margin-top: 12px; padding: 11px 14px; border-radius: 14px; background: rgba(247,227,176,.08); border: 1px dashed rgba(247,227,176,.4); font-size: 12.5px; line-height: 1.45; color: rgba(244,241,236,.85); position: relative; z-index: 2; }
   .warn.on { display: block; }
   .warn b { color: #F7E3B0; font-weight: 500; }
@@ -96,6 +149,20 @@
   .itip { margin-top: 14px; padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,.05); font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.8); }
   .itip b { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ic, #fff); margin-bottom: 3px; }
   .isafe { margin-top: 12px !important; font-size: 11.5px !important; color: rgba(244,241,236,.45) !important; }
+  /* v4 sheets (Leo 2026-12-14) */
+  .ghead { margin: 16px 4px 2px; font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #A8DCE8; }
+  .ghead:first-child { margin-top: 4px; }
+  .ghead.long { color: #F7E3B0; }
+  .pick .chk { width: 20px; height: 20px; flex: none; fill: none; stroke: #F7E3B0; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .pick button.opt small.about { font-size: 12px; color: var(--mute); letter-spacing: 0; text-transform: none; }
+  .pick button.opt.snd { justify-content: flex-start; gap: 14px; }
+  .pick button.opt.snd > span { flex: 1; }
+  .pick button.opt.snd small { display: block; margin-top: 2px; font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--mute); }
+  .pick .sic { width: 34px; height: 34px; flex: none; padding: 7px; border-radius: 11px; background: rgba(247,227,176,.12); fill: none; stroke: #F7E3B0; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .itip { display: flex; gap: 12px; align-items: flex-start; }
+  .info li::before { background: rgba(247,227,176,.16); border-color: rgba(247,227,176,.55) !important; color: #F7E3B0 !important; font-weight: 600; }
+  .itip .bulb { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(247,227,176,.14); }
+  .itip .bulb svg { width: 19px; height: 19px; fill: none; stroke: #F7E3B0; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .pick button.opt { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 15px 4px; border-bottom: 1px solid var(--faint); font-size: 17px; text-align: left; }
   .pick button.opt.sel { color: #F7E3B0; }
   .pick button.opt small { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
@@ -113,6 +180,10 @@
   #word { font-size: 30px; font-weight: 300; letter-spacing: .02em; position: relative; z-index: 2; }
   #count { font-size: 64px; font-weight: 300; line-height: 1.1; letter-spacing: -.03em; position: relative; z-index: 2; }
   #hint { font-size: 13px; color: var(--mute); position: relative; z-index: 2; min-height: 20px; max-width: 280px; margin: 0 auto; text-wrap: balance; line-height: 1.5; }
+  /* v4 (Leo 2026-12-14): a quiet tip at the bottom of the 4-7-8 practice, for people who skipped How to do it */
+  #ptip { position: fixed; left: 24px; right: 24px; bottom: calc(env(safe-area-inset-bottom) + 22px); z-index: 2; text-align: center; font-size: 12.5px; line-height: 1.45; color: rgba(244,241,236,.5); transition: opacity .8s; }
+  #practice.ended #ptip { opacity: 0; }
+  #ptip button { display: block; margin: 8px auto 0; padding: 7px 14px; border-radius: 30px; border: 1px solid rgba(247,227,176,.5); color: #F7E3B0; font-size: 12.5px; }
   #msg { font-size: 13px; color: var(--fg); min-height: 20px; margin-top: 22px; letter-spacing: .02em; position: relative; z-index: 2; }
   #dimmer { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 1s; z-index: 20; }
   #dimmer.on { opacity: .6; }
@@ -138,6 +209,190 @@
   .price b { font-size: 40px; font-weight: 300; } .price span { font-size: 12px; color: var(--mute); }
   .sheet .fine { text-align: center; font-size: 12px; color: var(--mute); margin-top: 12px; line-height: 1.5; }
   .sheet .fine button { text-decoration: underline; font-size: 12px; color: var(--mute); }
+
+  /* ---------- v3 (Leo 2026-12-14): welcome + 3-question check, moon that grows, quote + tip of the night, About ---------- */
+  .hello { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 14px; }
+  .hello h1 { font-size: 24px; font-weight: 300; margin: 0; letter-spacing: -.01em; }
+  .hello button { display: flex; }
+  /* today's wisdom (Leo 2026-12-14): a nugget of wisdom for every day, in its own card under the practice */
+  .quote { position: relative; margin: 0 0 28px; padding: 16px 18px 15px; border-radius: 26px; background: radial-gradient(120% 140% at 0% 0%, rgba(247,227,176,.13) 0%, rgba(247,227,176,.04) 45%, rgba(255,255,255,.03) 100%); border: 1px solid rgba(247,227,176,.16); overflow: hidden; }
+  .quote .cap { color: #F7E3B0; opacity: .85; }
+  .quote .mark { display: inline-block; width: 18px; font-size: 26px; line-height: 0; vertical-align: -9px; color: #F7E3B0; font-family: Georgia, serif; letter-spacing: 0; }
+  .quote q { display: block; margin-top: 8px; font-size: 15.5px; line-height: 1.5; font-weight: 300; quotes: "“" "”"; text-wrap: balance; position: relative; }
+  .quote cite { display: block; margin-top: 9px; font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  .quote.in { animation: rise .9s ease both; }
+  .moonrow { display: flex; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 22px; background: rgba(255,255,255,.05); margin: 26px 0 0; cursor: pointer; text-align: left; width: 100%; }
+  .moonrow b { display: block; font-size: 16px; font-weight: 400; }
+  .moonrow span { display: block; font-size: 12.5px; color: var(--mute); margin-top: 3px; line-height: 1.4; }
+  .bar { height: 3px; border-radius: 3px; background: var(--faint); margin-top: 9px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #F7E3B0; border-radius: 3px; transition: width 1.2s ease; }
+  .why { font-size: 13px; color: var(--mute); line-height: 1.5; margin: -4px 0 12px; }
+  .card { display: block; width: 100%; text-align: left; padding: 16px 18px; border-radius: 22px; background: rgba(255,255,255,.05); margin-top: 12px; }
+  .card .cap { margin-bottom: 6px; }
+  .card p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(244,241,236,.9); }
+  .card .go { display: block; margin-top: 8px; font-size: 12.5px; color: #F7E3B0; }
+  /* v4 (Leo 2026-12-14): no questions on first open. New users see this card on Home instead */
+  .startcard { position: relative; display: block; width: 100%; text-align: left; margin: -8px 0 30px; padding: 20px 22px; border-radius: 26px; background: linear-gradient(135deg, rgba(247,227,176,.16) 0%, rgba(247,227,176,.05) 100%); border: 1px solid rgba(247,227,176,.28); }
+  .startcard b { display: block; font-size: 19px; font-weight: 400; }
+  .startcard p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: rgba(244,241,236,.82); }
+  .startcard .go { display: inline-block; margin-top: 14px; padding: 9px 16px; border-radius: 999px; background: #F7E3B0; color: #0A1020; font-size: 13.5px; font-weight: 600; }
+  .startcard .go small { font-weight: 400; opacity: .7; }
+  /* v4 home top (Leo 2026-12-14) */
+  .intro { position: relative; overflow: hidden; margin: 0 0 16px; padding: 18px 18px 14px; border-radius: 26px; background: radial-gradient(90% 120% at 100% 0%, rgba(201,214,242,.20) 0%, rgba(46,37,96,.35) 45%, rgba(10,16,32,.9) 100%); border: 1px solid rgba(201,214,242,.16); }
+  .intro .mark { position: absolute; right: 14px; top: 14px; opacity: .9; }
+  .intro .cap { color: #F7E3B0; opacity: .85; margin-right: 70px; }
+  .intro h2 { font-size: 26px; font-weight: 300; line-height: 1.15; margin: 8px 58px 10px 0; letter-spacing: -.01em; }
+  .intro h2 .n { font-weight: 500; color: #F7E3B0; }
+  .intro p { margin: 0 0 4px; font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.7); }
+  .intro p.lead { font-size: 15.5px; color: rgba(244,241,236,.92); margin-bottom: 6px; }
+  .intro p b.t { font-weight: 500; color: #F7E3B0; }
+  .intro .time { display: flex; gap: 12px; align-items: center; margin: 10px 0 10px; padding: 10px 12px; border-radius: 16px; background: rgba(247,227,176,.08); }
+  .intro .time b { flex: none; font-size: 22px; font-weight: 500; color: #F7E3B0; letter-spacing: -.01em; }
+  .intro .time span { font-size: 13px; line-height: 1.45; color: rgba(244,241,236,.85); }
+  .intro .go { display: block; width: 100%; text-align: left; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--faint); font-size: 13px; color: var(--mute); }
+  .intro .go u { color: #F7E3B0; text-decoration: none; }
+  .cdots { display: flex; gap: 8px; justify-content: center; margin: 14px 0 26px; }
+  .cdots button { width: 7px; height: 7px; padding: 0; border-radius: 50%; background: var(--faint); transition: all .3s; }
+  .cdots button.on { width: 20px; border-radius: 4px; }
+  .car { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -22px; padding: 0 22px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .car::-webkit-scrollbar { display: none; }
+  .slide { position: relative; flex: 0 0 82%; height: 300px; border-radius: 28px; overflow: hidden; scroll-snap-align: center; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; cursor: pointer; text-align: left; }
+  .slide svg { position: absolute; left: 50%; top: 30px; width: 150px; transform: translateX(-50%); }
+  .slide h3 { position: relative; padding-right: 58px; font-size: 22px; font-weight: 400; margin: 6px 0 2px; letter-spacing: -.01em; }
+  .slide .cap, .slide .meta { position: relative; }
+  .slide .cdot { opacity: 0; transition: opacity .8s; }
+  .slide.live .cdot { opacity: 1; }
+  .slide .meta { font-size: 13px; color: rgba(244,241,236,.7); }
+  .slide .play { right: 18px; bottom: 20px; width: 50px; height: 50px; }
+  .slide .pick { position: absolute; left: 16px; top: 16px; padding: 4px 10px; border-radius: 999px; background: #F7E3B0; color: #0A1020; font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .testlink { display: block; width: 100%; margin: -12px 0 24px; padding: 4px 0; font-size: 14px; color: var(--mute); text-align: center; }
+  .testlink u { color: #F7E3B0; text-decoration: none; }
+  .list3 button { display: flex; gap: 14px; width: 100%; text-align: left; padding: 12px 14px; margin-top: 8px; border-radius: 18px; background: rgba(255,255,255,.05); align-items: center; }
+  .list3 svg { flex: none; }
+  .list3 i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+  .list3 b { display: block; font-weight: 500; font-size: 15px; }
+  .list3 b small { font-size: 12px; color: var(--mute); margin-left: 6px; }
+  .list3 span { display: block; font-size: 12.5px; color: var(--mute); margin-top: 2px; }
+  .list3 em { margin-left: auto; font-style: normal; color: var(--mute); font-size: 12px; white-space: nowrap; }
+  .linkrow { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 14px 0; border-bottom: 1px solid var(--faint); font-size: 15px; text-align: left; }
+  .linkrow small { color: var(--mute); font-size: 18px; }
+  /* welcome */
+  #welcome { position: fixed; inset: 0; z-index: 40; display: none; background: radial-gradient(90% 60% at 50% 30%, #18233F 0%, #060A14 70%); overflow-y: auto; }
+  #welcome.on { display: block; }
+  .wstep { display: none; max-width: 480px; margin: 0 auto; min-height: 100%; padding: calc(env(safe-area-inset-top) + 30px) 26px calc(env(safe-area-inset-bottom) + 30px); flex-direction: column; }
+  .wstep.on { display: flex; animation: rise .7s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .wtop { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--mute); min-height: 40px; }
+  .wbtn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.07); }
+  .wbtn svg { width: 18px; height: 18px; fill: none; stroke: var(--fg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .wprog { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .wprog span { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  .wq { margin-top: 5vh !important; }
+  .dots { display: flex; gap: 6px; } .dots i { width: 26px; height: 3px; border-radius: 3px; background: var(--faint); } .dots i.on { background: #F7E3B0; }
+  .wstep h2 { font-size: 30px; font-weight: 300; line-height: 1.2; margin: 0 0 12px; letter-spacing: -.01em; text-wrap: balance; }
+  .wstep p.lead { font-size: 16px; line-height: 1.55; color: rgba(244,241,236,.75); margin: 0; text-wrap: balance; }
+  .wmoon { display: block; margin: 7vh auto 6vh; }
+  .wmoon .ring { stroke-dasharray: 943; stroke-dashoffset: 943; animation: draw 2.4s ease .2s forwards; }
+  .wmoon .dot { opacity: 0; animation: fadein .8s ease 2.2s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fadein { to { opacity: 1; } }
+  .three { margin: 22px 0 0; display: grid; gap: 10px; }
+  .three div { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--faint); font-size: 15px; }
+  .three small { font-size: 12px; color: var(--mute); }
+  .wfoot { margin-top: auto; padding-top: 26px; }
+  .ghost { display: block; width: 100%; margin-top: 12px; padding: 10px 0; font-size: 13px; color: var(--mute); }
+  .ans { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; padding: 14px 14px; margin-top: 10px; border-radius: 20px; background: #0A1020; border: 1px solid var(--faint); font-size: 16.5px; transition: background .2s, border-color .2s; }
+  .ans i { flex: none; width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: rgba(247,227,176,.12); color: #F7E3B0; font-style: normal; }
+  .ans i svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .ans i b { font-size: 15px; font-weight: 600; }
+  .ans span { flex: 1; }
+  .ans small { display: block; font-size: 12.5px; color: var(--mute); margin-top: 3px; }
+  .ans em svg { width: 18px; height: 18px; fill: none; stroke: var(--mute); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ans:active, .ans.sel { background: rgba(247,227,176,.14); border-color: rgba(247,227,176,.45); }
+  .slide.rescard { flex: none; height: 270px; margin-top: 16px; cursor: default; }
+  .slide.rescard svg { width: 140px; top: 24px; }
+  .slide.rescard h3 { font-size: 24px; padding-right: 0; }
+  .wwhy { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; padding: 14px 16px; border-radius: 20px; background: #0A1020; border: 1px solid var(--faint); }
+  .wwhy img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex: none; border: 1.5px solid rgba(247,227,176,.5); }
+  .wwhy p { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(244,241,236,.85); }
+  .wwhy b { color: var(--fg); font-weight: 500; }
+  .wany { display: flex; gap: 12px; align-items: flex-start; margin-top: 8px; padding: 14px 16px; border-radius: 20px; background: linear-gradient(135deg, rgba(247,227,176,.12), rgba(247,227,176,.03)); border: 1px solid rgba(247,227,176,.2); }
+  .wany svg { flex: none; width: 22px; height: 22px; margin-top: 1px; fill: none; stroke: #F7E3B0; stroke-width: 1.7; color: #F7E3B0; }
+  .wany p { margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.85); }
+  .wany b { color: #F7E3B0; font-weight: 500; }
+  /* moon sheet + level up */
+  .msnote { margin: 14px 4px 0; font-size: 12px; line-height: 1.45; color: var(--mute); text-align: center; }
+  .levels div { display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--faint); font-size: 15px; }
+  .levels div span { margin-left: auto; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  .levels div.got { color: var(--fg); } .levels div.not { color: rgba(244,241,236,.4); }
+  /* v4 (Leo 2026-12-14): at the end the breathing shape gives way to your progress */
+  #shapeP { transition: opacity .9s ease; }
+  #practice.ended #shapeP { opacity: 0; }
+  #practice.shown #shapeP { display: none; }
+  #endMoon { display: none; margin: 34px auto 26px; max-width: 320px; position: relative; z-index: 2; }
+  #endMoon.on { display: block; animation: rise 1.2s ease both; }
+  #endMoon .t1 { font-size: 17px; color: #F7E3B0; margin-top: 12px; letter-spacing: .01em; }
+  #endMoon .t2 { font-size: 13px; color: var(--mute); margin-top: 4px; }
+  #endMoon .bar { max-width: 200px; margin: 12px auto 0; }
+  .month { margin: 26px auto 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px 0; max-width: 260px; }
+  .month span { font-size: 9.5px; letter-spacing: .1em; color: var(--mute); }
+  .month i { justify-self: center; width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
+  .month i.d { width: 10px; height: 10px; background: #F7E3B0; }
+  .month i.t { box-shadow: 0 0 0 3px rgba(247,227,176,.25); }
+  .month i.f { background: none; }
+  .month + .t2 { margin-top: 10px; }
+  #endQuote { position: relative; z-index: 2; max-width: 340px; margin: 22px auto 0; }
+  #endQuote .eq { padding: 16px 18px 14px; border-radius: 20px; background: linear-gradient(135deg, rgba(247,227,176,.16) 0%, rgba(247,227,176,.06) 100%); border: 1px solid rgba(247,227,176,.26); font-size: 16px; line-height: 1.5; font-weight: 300; color: var(--fg); }
+  .sharebtn { display: flex; gap: 8px; align-items: center; justify-content: center; width: 100%; margin-top: 14px; padding: 14px 0; border-radius: 40px; background: #F7E3B0; color: #0A1020; font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+  #endQuote cite { display: block; margin-top: 6px; font-style: normal; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  #endQuote:empty { display: none; }
+  /* about */
+  #about .ahero h2 { font-size: 28px; font-weight: 300; margin: 2px 58px 10px 0; }
+  #about .ahero { margin-bottom: 18px; }
+  #about .ahero .mark { width: 44px; height: 44px; top: 12px; right: 12px; }
+  #about .ahero h2 { margin-right: 52px; }
+  #about .ahero p.lead { margin-top: 20px; }
+  .howto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .howto > div { position: relative; padding: 14px 11px 13px; border-radius: 18px; background: rgba(255,255,255,.05); font-size: 12.5px; line-height: 1.4; color: rgba(244,241,236,.85); }
+  .howto i, .arow i { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 10px; border-radius: 11px; background: rgba(247,227,176,.12); color: #F7E3B0; }
+  .howto svg, .arow svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .howto b { position: absolute; right: 12px; top: 12px; font-size: 11px; font-weight: 600; color: var(--mute); }
+  .aday { display: flex; gap: 14px; align-items: center; margin-top: 8px; padding: 14px 16px; border-radius: 20px; background: linear-gradient(160deg, #2E2422 0%, #3A2C24 100%); border: 1px solid rgba(247,227,176,.22); }
+  .aday i { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(251,226,180,.14); }
+  .aday svg { width: 22px; height: 22px; fill: none; stroke: #FBE2B4; stroke-width: 1.7; stroke-linecap: round; }
+  .aday p { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(244,241,236,.88); }
+  .aday b { color: #FBE2B4; font-weight: 500; }
+  .amoon { display: flex; gap: 14px; align-items: center; margin-top: 12px; padding: 14px 16px; border-radius: 20px; background: linear-gradient(135deg, rgba(247,227,176,.12), rgba(247,227,176,.03)); border: 1px solid rgba(247,227,176,.18); }
+  .amoon span { flex: none; }
+  .amoon p { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(244,241,236,.85); }
+  .amoon b { color: #F7E3B0; font-weight: 500; }
+  .arow { display: flex; gap: 14px; align-items: center; width: 100%; margin-top: 8px; padding: 10px 14px; border-radius: 18px; background: rgba(255,255,255,.05); color: inherit; text-decoration: none; font-size: 15px; text-align: left; }
+  .arow i { margin: 0; flex: none; }
+  .arow small { margin-left: auto; color: var(--mute); font-size: 18px; }
+  .leocard { padding: 18px; border-radius: 22px; background: #0A1020; border: 1px solid var(--faint); }
+  .leocard .who { display: flex; gap: 14px; align-items: center; }
+  .leocard img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid rgba(247,227,176,.5); }
+  .leocard .who b { display: block; font-weight: 500; font-size: 17px; }
+  .leocard .who span { display: block; margin-top: 3px; font-size: 12px; color: var(--mute); line-height: 1.3; }
+  .leocard .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 12px; }
+  .leocard .chips span { padding: 6px 10px; border-radius: 999px; background: rgba(247,227,176,.1); color: #F7E3B0; font-size: 11.5px; }
+  .leocard .story { margin-top: 14px; }
+  .leocard .sign { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--faint); }
+  .leocard .sign span { display: block; font-size: 15px; color: rgba(244,241,236,.85); }
+  .leocard .sign b { display: block; margin-top: 2px; font-weight: 500; font-size: 15px; color: #F7E3B0; }
+  .leocard .story p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; color: rgba(244,241,236,.85); }
+  .leocard .story p:last-child { margin: 0; color: var(--fg); }
+  .reasons { margin: 8px 0 22px; }
+  .reasons div { padding: 13px 0; border-bottom: 1px solid var(--faint); }
+  .reasons b { display: block; font-weight: 400; font-size: 16px; }
+  .reasons span { display: block; font-size: 13px; color: var(--mute); margin-top: 3px; line-height: 1.45; }
+  .steps3 { counter-reset: s; margin: 6px 0 22px; padding: 0; list-style: none; }
+  .steps3 li { counter-increment: s; display: flex; gap: 12px; padding: 9px 0; font-size: 15px; line-height: 1.45; }
+  .steps3 li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1px solid #F7E3B0; color: #F7E3B0; font-size: 11px; display: grid; place-items: center; transform: translateY(1px); }
+  .bio { display: flex; gap: 14px; align-items: center; margin: 10px 0 16px; }
+  .bio img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
+  .bio b { display: block; font-weight: 400; font-size: 16px; }
+  .bio span { font-size: 12.5px; color: var(--mute); line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -148,19 +403,26 @@
 <section class="screen on" id="home">
   <div class="glow" id="homeGlow"></div>
   <div style="position:relative;z-index:2">
+    <div class="hello"><h1 id="hello">Good evening</h1><button onclick="openMoon()" aria-label="Your moon" id="helloMoon"></button></div>
     <div class="days" id="days"></div>
-    <div class="hero" id="hero" onclick="openSetup(tonight())">
-      <div class="glow" id="heroGlow" style="border-radius:30px"></div>
-      <svg id="heroShape" viewBox="0 0 400 400" style="position:absolute;left:50%;top:34px;width:220px;transform:translateX(-50%)"></svg>
-      <div style="position:relative;padding-right:70px">
-        <div class="cap">for tonight</div>
-        <h2 id="heroName"></h2>
-        <div class="meta" id="heroMeta"></div>
-      </div>
-      <div class="play"></div>
+    <!-- v4 (Leo 2026-12-14): the app says what it is, all three practices are visible at once -->
+    <div class="intro" id="intro">
+      <svg class="mark" width="58" height="58" viewBox="0 0 400 400"><circle cx="200" cy="200" r="150" fill="none" stroke="rgba(244,241,236,.45)" stroke-width="3"/><g><circle cx="200" cy="50" r="34" fill="#F7E3B0" opacity=".14"/><circle cx="200" cy="50" r="12" fill="#F7E3B0"/><animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="11s" repeatCount="indefinite"/></g></svg>
+      <div class="cap">sleep switch</div>
+      <h2><span class="n">3</span> breaths to switch into sleep</h2>
+      <p class="lead">Simple yet powerful, from gentle to deep. All backed by research.</p>
+      <p><b class="t">Just 5 minutes a night.</b> Each one works on its own. Together they make a sleep mini-course.</p>
+      <button class="go" onclick="openWelcome(1)">New here? Start with step 1, or <u>take the 20&#8209;second test ›</u></button>
     </div>
-    <div class="cap" style="margin-bottom:10px">breathe</div>
-    <div class="menu" id="menu"></div>
+    <div class="car" id="car"></div>
+    <div class="cdots" id="chips"></div>
+    <button class="testlink" id="testlink" onclick="openWelcome(1)">Not sure which one? <u>Take the 20&#8209;second test</u> ›</button>
+    <div class="quote" id="quote"></div>
+    <div class="cap" style="margin-bottom:4px">your sleep mini-course</div>
+    <div class="list3" id="menu"></div>
+    <button class="moonrow" onclick="openMoon()"><span id="moonIcon" style="margin:0;flex:none"></span><div style="flex:1"><b id="moonName"></b><span id="moonNext"></span><div class="bar"><i id="moonBar" style="width:0"></i></div></div></button>
+    <div class="tipcard" id="tipCard"></div>
+    <a class="guidecard" href="../guide/" onclick="openGuide(); return false;"><div><div class="cap">free guide</div><h4>Woke up at 3 a.m.?</h4><span>How to fall back asleep ›</span></div></a>
     <div class="reset" id="resetCard" onclick="openReset()" style="display:none">
       <span class="lock" id="resetLock">🔒 $27</span>
       <div class="cap">guided by Leo</div>
@@ -170,11 +432,41 @@
     </div>
     <div class="rule"></div>
     <div class="cap" style="margin-bottom:12px">my nights</div>
-    <div class="stats"><div><b id="stStreak">0</b><span>night<br>streak</span></div><div><b id="stSess">0</b><span>sessions</span></div><div><b id="stMin">0</b><span>minutes<br>breathed</span></div></div>
+    <div class="stats"><div><svg viewBox="0 0 24 24" style="color:#F7E3B0"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><b id="stNights">0</b><span>nights breathed</span></div><div><svg viewBox="0 0 24 24" style="color:#F2B37A"><path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-3 4-3 8a6 6 0 0 0 6 6z"/></svg><b id="stStreak">0</b><span>nights in a row</span></div><div><svg viewBox="0 0 24 24" style="color:#C9D6F2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b id="stMin">0</b><span>minutes breathed</span></div></div>
     <div class="saved">Your progress is saved only on this phone. We never see or keep it. Remove the app and it's gone.</div>
     <div class="install" id="install"></div>
-    <div class="rule"></div>
-    <div class="leo"><img src="data:image/jpeg;base64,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" alt="Leo Soloviev" width="52" height="52"><div><b>Leo Soloviev</b> · founder of Sleep Switch<br>Ex-corporate lawyer · New York, London, Moscow<br>Practising breathwork and meditation since 2013, coaching since 2017. Trained with teachers from the UK, US and India</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="screen" id="about">
+  <!-- v4 (Leo 2026-12-14): About in cards with icons, less text -->
+  <div style="position:relative;z-index:2">
+    <div class="nav" style="margin-bottom:14px"><button class="arrow" onclick="show('home')" aria-label="Back to Home">←</button><span class="ttl">About</span><span style="width:36px"></span></div>
+    <div class="intro ahero">
+      <svg class="mark" width="58" height="58" viewBox="0 0 400 400"><circle cx="200" cy="200" r="150" fill="none" stroke="rgba(244,241,236,.45)" stroke-width="3"/><g><circle cx="200" cy="50" r="34" fill="#F7E3B0" opacity=".14"/><circle cx="200" cy="50" r="12" fill="#F7E3B0"/><animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="11s" repeatCount="indefinite"/></g></svg>
+      <h2>Sleep Switch</h2>
+      <p class="lead">Three simple yet powerful breaths that <b class="t">switch your body into sleep</b>.</p>
+      <p>From gentle to deep, each one backed by research, and <b class="t">5 minutes a night</b> is enough to feel it. Take them step by step like a mini-course, or pick the one you need tonight. Free, for everyone.</p>
+    </div>
+    <div class="cap" style="margin:6px 2px 10px">how to use it</div>
+    <div class="howto">
+      <div><i><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></i><b>1</b>In bed, lights low, pick your step</div>
+      <div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="2.2" fill="currentColor" stroke="none"/></svg></i><b>2</b>Follow the light for 2–3 rounds</div>
+      <div><i><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i><b>3</b>Tap dim, phone down, follow the sound</div>
+    </div>
+    <div class="aday"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></i><p><b>By day too.</b> The same breaths give a calm, clear start to the morning or a quick reset when stress builds up. Each practice shows how in its “By day” card.</p></div>
+    <div class="amoon"><span id="aboutMoon"></span><p>Do it every evening, even for 3 minutes. <b>Your moon grows</b> with every night you breathe, and so does the habit.</p></div>
+    <div class="cap" style="margin:28px 2px 10px">who made it</div>
+    <div class="leocard">
+      <div class="who"><img src="data:image/jpeg;base64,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" alt="Leo Soloviev" width="72" height="72"><div><b>Leo Soloviev</b><span>Creator of Sleep Switch · ex-corporate lawyer in New York, London and Moscow</span></div></div>
+      <div class="story">
+        <p>For years I worked as a corporate lawyer in New York, London and Moscow. Long days, late nights, and never enough sleep. Then I started my own online project and fell into working until 4 or 5 a.m. and sleeping until lunch. I felt low, even though I was getting my 8 hours.</p>
+        <p>In 2013 I started looking for a way to switch off at night. That's how I found breathwork and meditation, and they changed how I sleep and how I live. I trained with teachers from the UK, US and India, and I've been coaching since 2017.</p>
+        <p>Sleep Switch is what I wish someone had given me back then: the three breaths I'd start with if I were starting again. That's why it's free, for everyone.</p>
+      </div>
+      <div class="sign"><span>Breathe well, sleep well.</span><b>Leo</b></div>
+    </div>
     <p class="disc">Sleep Switch is for relaxation and general wellbeing. It is not medical advice and does not replace your doctor. Stop and breathe normally if you feel dizzy. If you are pregnant or have a heart, lung or blood pressure condition, ask your doctor before breath holds such as 4-7-8. Trouble sleeping for 3 months or more? Talk to your doctor.<br><a href="../privacy/">Privacy</a> · byleo.org</p>
   </div>
 </section>
@@ -183,21 +475,26 @@
 <section class="screen" id="setup">
   <div class="glow" id="setGlow"></div>
   <div class="nav"><button class="arrow" onclick="show('home')">←</button><span class="ttl">Breathe</span><span style="width:36px"></span></div>
-  <svg id="shapeS" viewBox="0 0 400 400"></svg>
-  <div class="tech">
-    <div class="row"><button onclick="step(-1)">‹</button><h2 id="sName"></h2><button onclick="step(1)">›</button></div>
-    <span class="tag" id="sTag"></span>
-    <p id="sWhen"></p>
-    <div class="hook" id="sHook"></div>
+  <!-- v4 (Leo 2026-12-14): the practice screen continues the card you tapped on Home -->
+  <div class="slide shero live" id="sHero">
+    <svg id="shapeS" viewBox="0 0 400 400"></svg>
+    <div class="cap" id="sTag" style="color:rgba(244,241,236,.75)"></div><h3 id="sName"></h3><div class="meta" id="sMeta"></div>
   </div>
-  <div class="tiles">
-    <button onclick="openInfo()"><span>How it works</span><b id="tTech"></b></button>
-    <button onclick="openPick('time')"><span>Duration</span><b id="tTime"></b></button>
-    <button onclick="openPick('sound')"><span>Sound</span><b id="tSound"></b></button>
+  <div class="cdots" id="sDots" style="margin-bottom:4px"></div>
+  <!-- v4 (Leo 2026-12-14): Start right under the card, then the choices, then the explanation -->
+  <button class="startb" onclick="start()">Start</button>
+  <div class="tiles" style="margin-top:12px">
+    <button onclick="openInfo()"><span><svg class="ti" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="18" r="1.3"/></svg>How to do it</span><b id="tTech"></b></button>
+    <button onclick="openPick('time')"><span><svg class="ti" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Duration</span><b id="tTime"></b></button>
+    <button onclick="openPick('sound')"><span><svg class="ti" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Sound</span><b id="tSound"></b></button>
   </div>
+  <div class="pace" id="sPace"><span>Count<small>Faster keeps the same 4-7-8 pattern with a shorter hold</small></span><div class="seg2"><button id="pNorm" onclick="setPace(false);tiles()">Normal</button><button id="pFast" onclick="setPace(true);tiles()">Faster</button></div></div>
   <div class="warn" id="sWarn"></div>
-  <button class="startb" onclick="start()">Begin</button>
+  <div class="sdesc night"><div class="pic" id="sPicN"><div class="cap"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="#F7E3B0"/></svg>at night</div></div><p id="sWhen"></p></div>
+  <div class="sdesc day"><div class="pic" id="sPicD"><div class="cap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FBE2B4" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#FBE2B4" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>by day</div></div><p id="sDay"></p></div>
+  <div class="hookq" id="sHook"></div>
   <div class="res" id="sRes"></div>
+  <button class="nextstep" id="sNext"></button>
   <div class="more" style="text-align:center"><button onclick="openInfo()" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">how to do it ›</button></div>
 </section>
 
@@ -206,10 +503,13 @@
   <div class="glow" id="pGlow"></div>
   <div class="nav"><button class="pill" onclick="stop()">end</button><span id="left"></span><button class="pill" onclick="toggleDim()">dim</button></div>
   <svg id="shapeP" viewBox="0 0 400 400"></svg>
+  <div id="endMoon"></div>
   <div id="word"></div>
   <div id="count"></div>
   <div id="hint"></div>
   <div id="msg"></div>
+  <div id="endQuote"></div>
+  <div id="ptip"></div>
 </section>
 
 
@@ -231,8 +531,8 @@
 </div>
 
 <div class="sheet info" id="info" onclick="if(event.target===this)closeInfo()">
-  <div class="in"><div class="cap" id="iCap"></div><h3 id="iName"></h3><p id="iAbout"></p>
-    <div class="cap" style="margin-top:18px">how to do it</div><ol id="iHow"></ol>
+  <div class="in"><div class="cap" id="iCap"></div><h3 id="iName"></h3>
+    <div class="cap" style="margin-top:6px">how to do it, step by step</div><ol id="iHow"></ol>
     <div class="itip" id="iTip"></div>
     <p class="isafe">Feel dizzy or light-headed? Stop and breathe normally. Not medical advice.</p>
     <button class="startb" style="margin-top:14px" onclick="closeInfo()">Got it</button></div>
@@ -241,47 +541,85 @@
   <div class="in"><div class="cap" id="pickCap"></div><div id="pickList" style="margin-top:8px"></div></div>
 </div>
 
+<div id="welcome">
+  <div class="wstep" id="w0">
+    <div class="wtop"><span></span><button onclick="closeWelcome()">Skip</button></div>
+    <svg class="wmoon" width="190" height="190" viewBox="0 0 400 400"><circle class="ring" cx="200" cy="200" r="150" fill="none" stroke="rgba(244,241,236,.8)" stroke-width="2"/><g class="dot"><circle cx="200" cy="50" r="34" fill="#F7E3B0" opacity=".12"/><circle cx="200" cy="50" r="10" fill="#F7E3B0"/><animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="11s" begin="2.6s" repeatCount="indefinite"/></g></svg>
+    <h2>Switch your body into sleep</h2>
+    <p class="lead">Three simple breaths for sleep, from gentle to deep.</p>
+    <div class="three"><div>Step 1<small>Coherent breathing</small></div><div>Step 2<small>4-8 breathing</small></div><div>Step 3<small>4-7-8 breathing</small></div></div>
+    <div class="wfoot"><button class="startb" onclick="wGo(1)">Find my breath</button><div class="saved" style="text-align:center">3 quick questions · 20 seconds</div></div>
+  </div>
+  <div class="wstep" id="w1"><div class="wtop"><span style="width:40px"></span><div class="wprog"><span>Question 1 of 3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div></div><button class="wbtn" onclick="closeWelcome()" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <h2 class="wq">Have you done breathing practices before?</h2>
+    <div id="q1"></div></div>
+  <div class="wstep" id="w2"><div class="wtop"><button class="wbtn" onclick="wGo(1)" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wprog"><span>Question 2 of 3</span><div class="dots"><i class="on"></i><i class="on"></i><i class=""></i></div></div><button class="wbtn" onclick="closeWelcome()" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <h2 class="wq">How does your mind feel tonight?</h2>
+    <div id="q2"></div></div>
+  <div class="wstep" id="w3"><div class="wtop"><button class="wbtn" onclick="wGo(2)" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wprog"><span>Question 3 of 3</span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div></div><button class="wbtn" onclick="closeWelcome()" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <h2 class="wq">How much time do you have tonight?</h2>
+    <div id="q3"></div></div>
+  <div class="wstep" id="w4"><div class="wtop"><button class="wbtn" onclick="wGo(3)" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="cap">my suggestion for tonight</span><button class="wbtn" onclick="closeWelcome()" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="slide rescard" id="wres"></div>
+    <div class="wwhy" id="wwhy"></div>
+    <div class="wany"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="2.2" fill="currentColor" stroke="none"/></svg><p><b>This is where I'd start.</b> After that, go by feel: you can do any of the three on any night.</p></div>
+    <div class="wfoot"><button class="startb" onclick="wBegin()">Start</button><button class="ghost" onclick="wKeep()">See all three</button></div></div>
+</div>
+<div class="sheet" id="moonSheet" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="in"><div style="text-align:center" id="msMoon"></div><h3 style="text-align:center;margin-bottom:4px" id="msName"></h3><p style="text-align:center;font-size:13.5px;color:var(--mute);margin:0 0 16px;line-height:1.5" id="msText"></p>
+    <div class="levels" id="msLevels"></div>
+    <p class="msnote">This moon grows with your practice. It doesn't follow the real moon in the sky.</p>
+    <button class="startb" onclick="document.getElementById('moonSheet').classList.remove('on')">Close</button></div>
+</div>
 <!-- Leo 2026-12-11: Home = start screen; Breathe = the technique you breathed last -->
-<nav class="tabs" id="tabs"><button class="on" onclick="show('home')">Home</button><button onclick="openSetup(tonight())">Breathe</button></nav>
+<!-- v4 (Leo 2026-12-14): the 3 a.m. guide opens as a window inside the app (guide.html = copy without app buttons, sharing or comments) -->
+<div id="guideView" aria-hidden="true"><div class="gbar"><button onclick="closeGuide()" aria-label="Close the guide"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span>The 3 a.m. guide</span><span style="width:40px"></span></div><iframe id="guideFrame" title="The 3 a.m. guide"></iframe></div>
+<nav class="tabs" id="tabs"><button class="on" onclick="show('home')"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg>Home</button><button onclick="openSetup(tonight())"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="2.2" fill="currentColor" stroke="none"/></svg>Breathe</button><button onclick="show('about')"><img id="tabLeo" alt="">About</button></nav>
 
 <script>
 // ---------- the three practices (Leo 2026-12-10: coherent, 4-8, 4-7-8) ----------
 const P = {
   coherent: {
-    name: 'Coherent Breathing', menu: 'Coherent', short: '5.5 · 5.5', tag: 'racing heart', shape: 'circle', hue: ['#F2A65A', '#B4462E'], tagc: '#F2B37A',
-    when: 'Slow, even breaths in and out through the nose, about 5 a minute. For when your heart is racing and you can\'t switch off.',
+    pic: ['img/lake.jpg', 'img/morning-sea.jpg'], name: 'Coherent Breathing', menu: 'Coherent', short: '5.5 · 5.5', tag: 'step 1', shape: 'circle', hue: ['#F2A65A', '#B4462E'], tagc: '#F2B37A',
+    when: 'Slow, even breaths in and out through the nose, about 5 a minute. The foundation: your heart finds a slow, steady rhythm for sleep.',
     hook: 'The exact breathing rhythm your heart wants before sleep.',
-    res: [['review of 31 studies · Mindfulness, 2024', 'Breathing this slowly raises heart-rate variability, a clear sign your body is shifting to rest, and eases stress and anxiety.']],
+    day: '5 minutes of this breath in the morning set a <mark>calm, clear-headed</mark> tone for the day. In the middle of a busy day, a short round helps you calm down and refocus, so you can think clearly and act calmly. It also works well as a short daily meditation.',
+    desc: '<b>Coherent breathing</b>, also called resonance breathing, is the foundation of breathwork. Breathe in through your nose for 5.5 seconds and out for 5.5. At this pace, about 5 breaths a minute, <mark>your heart and your breath fall into one slow, even rhythm</mark> and your body shifts into rest. It is one of the most studied breathing paces. Start with <b>5 minutes a night</b>. Want a longer session? Choose a longer duration, put the phone down and drift off.',
+    res: [['review of 31 studies · Mindfulness, 2024', 'Breathing this slowly brings the heart into a smooth, gentle rhythm with the breath, a clear sign the body is shifting to rest. It also eases stress and anxiety.']],
     durs: [{ m: 1 }, { m: 3 }, { m: 5 }, { m: 10 }, { m: 15 }, { m: 20 }, { m: 30 }, { m: 45 }, { m: 60 }], def: 2, recMax: 20 * 60,
-    warn: '<b>Longer than most studies.</b> Research usually uses 10–20 minutes. Many people enjoy longer sessions; it\'s your choice and your own responsibility. Stop and breathe normally if you feel dizzy.',
+    warn: '<b>Longer than most studies.</b> Research usually uses 10–20 minutes. Many people enjoy longer sessions. It\'s your choice and your own responsibility. Stop and breathe normally if you feel dizzy.',
     phases: [ { k: 'in', s: 5.5, hint: 'slowly through your nose' }, { k: 'out', s: 5.5, hint: 'softly through your nose' } ],
     about: 'Also called resonance breathing. At about 5½ breaths a minute your heart and your breath settle into one smooth, even rhythm. It is one of the most studied slow-breathing paces.',
-    how: ['Breathe in through your nose for 5.5 seconds.', 'Breathe out through your nose for 5.5 seconds.', 'Follow the light for a few rounds.', 'Once you have the rhythm, tap dim, put the phone down and just follow the sound with your eyes closed.'],
+    how: ['If you\'re lying down, lie on your back, arms and legs a little apart, palms facing up.', 'Breathe in through your nose for 5.5 seconds.', 'Breathe out through your nose for 5.5 seconds.', 'Follow the light for a few rounds.', 'Once you have the rhythm, tap dim, put the phone down, close your eyes and follow the sound.'],
     tip: 'Breathe low into your belly, quiet and soft. No holds, nothing forced.'
   },
   b48: {
-    name: '4-8 Breathing', menu: '4-8', short: '4 · 8', tag: 'tense body', shape: 'circle', hue: ['#5FA8B8', '#1E4A66'], tagc: '#8FD0DC',
+    pic: ['img/mountains.jpg', 'img/morning-hills.jpg'], name: '4-8 Breathing', menu: '4-8', short: '4 · 8', tag: 'step 2', shape: 'wave', hue: ['#5FA8B8', '#1E4A66'], tagc: '#8FD0DC',
     hook: 'Your body already knows this one: the long breath out you let go when you finally sink into bed.',
-    res: [['Stanford University · Cell Reports Medicine, 2023', '5 minutes a day of breathing with long, slow breaths out lifted mood and calmed breathing more than the same time of mindfulness meditation.']],
+    day: 'When stress builds up, a few long breaths out <mark>take the edge off fast</mark>. Use it before a hard conversation, after a tense meeting, or any time you need to calm down. One to three minutes is often enough.',
+    desc: '<b>4-8 breathing</b> builds on the even breath: in through your nose for 4, then a slow breath out through your nose for 8, twice as long. <mark>Your heart slows a little every time you breathe out</mark>, so a longer breath out brings more calm with every breath, and a tense body starts to let go. Start with <b>5 minutes a night</b>. If 8 counts feel too long at first, breathe out for as long as is comfortable and simply rest until the next breath in. It gets easier within a few nights. Want a longer session? Choose a longer duration, put the phone down and drift off.',
+    res: [['Stanford University · Cell Reports Medicine, 2023', '5 minutes a day of long, slow breaths out lifted mood more than 5 minutes of mindfulness meditation, and slowed breathing even at rest.']],
     durs: [{ m: 1 }, { m: 3 }, { m: 5 }, { m: 10 }, { m: 15 }, { m: 20 }, { m: 30 }, { m: 45 }, { m: 60 }], def: 2, recMax: 20 * 60,
     warn: '<b>Longer than most studies.</b> Research usually uses 5–20 minutes. Going longer is your choice and your own responsibility. Stop and breathe normally if you feel dizzy.',
-    when: 'A short breath in and a breath out twice as long. For when your body is tense and won\'t let go.',
-    phases: [ { k: 'in', s: 4, hint: 'gently through your nose' }, { k: 'out', s: 8, hint: 'slowly, let it all go' } ],
+    when: 'A short breath in and a breath out twice as long. Deeper: every long breath out slows your heart and helps your body let go.',
+    phases: [ { k: 'in', s: 4, hint: 'gently through your nose' }, { k: 'out', s: 8, hint: 'slowly through your nose, let it all go' } ],
     about: 'Your heart slows a little every time you breathe out. Make the breath out twice as long as the breath in, and you get more of that calm with every breath.',
-    how: ['Breathe in through your nose for 4.', 'Breathe out slowly for 8, through your nose or softly through your mouth.', 'Follow the light for a few rounds.', 'Once you have the rhythm, tap dim, put the phone down and just follow the sound with your eyes closed.'],
-    tip: 'If 8 feels too long, breathe out more slowly, not harder.'
+    how: ['If you\'re lying down, lie on your back, arms and legs a little apart, palms facing up.', 'Breathe in through your nose for 4.', 'Breathe out slowly through your nose for 8.', 'Follow the light for a few rounds.', 'Once you have the rhythm, tap dim, put the phone down, close your eyes and follow the sound.'],
+    tip: 'If 8 counts feel too long at first, breathe out for as long as is comfortable and rest until the next breath in. It gets easier within a few nights.'
   },
   b478: {
-    name: '4-7-8 Breathing', menu: '4-7-8', short: '4 · 7 · 8', tag: 'racing thoughts', shape: 'triangle', hue: ['#B98AD6', '#4A2A6E'], tagc: '#D3B3EA',
-    hook: 'Taught by Harvard-trained doctor Andrew Weil, from an old yoga breath. He calls it “a natural tranquilizer for the nervous system”.',
-    res: [['Physiological Reports, 2022', 'A few rounds of 4-7-8 improved heart-rate variability and blood pressure in healthy young adults: signs of a calmer body.']],
+    pic: ['img/moon.jpg', 'img/morning-lake.jpg'], name: '4-7-8 Breathing', menu: '4-7-8', short: '4 · 7 · 8', tag: 'step 3', shape: 'triangle', hue: ['#B98AD6', '#4A2A6E'], tagc: '#D3B3EA',
+    hook: 'A natural tranquilizer for the nervous system.', hookBy: 'Dr Andrew Weil, on 4-7-8',
+    day: 'Dr Weil suggests doing it twice a day, even when you feel fine, so it works better when you need it. In an anxious moment, before an exam or a difficult call, <mark>4 rounds help you settle</mark> in about a minute and a half.',
+    desc: '<b>4-7-8 breathing</b> is the deepest of the three. Harvard-trained doctor Andrew Weil built it from an old yoga breath: in through your nose for 4, hold for 7, out slowly through your mouth for 8. <mark>The hold settles the breath, the long breath out slows you down, and counting gives a busy mind one simple job.</mark> Dr Weil\'s standard advice: <b>4 rounds at a time for the first month</b> (about 1½ minutes), then up to 8. Some people enjoy longer sessions. That\'s your own choice and at your own risk.',
+    res: [['Physiological Reports, 2022', 'In healthy young adults, a few rounds of 4-7-8 brought the heart into a calmer rhythm and improved blood pressure: signs the body is relaxing.']],
     durs: [{ m: 1 }, { r: 4 }, { r: 8 }, { m: 5 }, { m: 10 }, { m: 15 }, { m: 20 }], def: 1, recMax: 8 * 19,
-    warn: '<b>More than Dr Weil advises.</b> He suggests 4 rounds at first and no more than 8 once you\'re used to it. The breath holds can make you light-headed. Going longer is your choice and your own risk. Stop if you feel dizzy, and if you are pregnant or have a heart, lung or blood pressure condition, ask your doctor first.',
-    when: 'Breathe in, hold, then a long breath out. For when your thoughts won\'t stop.',
+    warn: '<b>More than Dr Weil advises.</b> He suggests 4 rounds at a time for the first month, then up to 8. The breath holds can make you light-headed. Going longer is your choice and your own risk. Stop if you feel dizzy, and if you are pregnant or have a heart, lung or blood pressure condition, ask your doctor first.',
+    when: 'Breathe in, hold, then a long breath out. The deepest of the three: the hold and the counting quieten a busy mind.',
     phases: [ { k: 'in', s: 4, hint: 'quietly through your nose' }, { k: 'hold', s: 7, hint: 'lips closed, no strain' }, { k: 'out', s: 8, hint: 'slowly through your mouth' } ],
     about: 'Created by Dr Andrew Weil from yoga breathing. The hold lets the breath settle, the long breath out through the mouth slows you down, and the counting gives a busy mind one simple job.',
-    how: ['Breathe in quietly through your nose for 4.', 'Hold your breath for 7, no strain.', 'Breathe out slowly through your mouth for 8, with a soft whoosh.', 'Once you have the rhythm, tap dim, put the phone down and just follow the sound with your eyes closed.'],
-    tip: 'Start with 4 rounds; 8 once you are used to it. Hold feels too long? Count faster, keeping the same 4-7-8 ratio.'
+    how: ['If you\'re lying down, lie on your back, arms and legs a little apart, palms facing up.', 'Breathe in quietly through your nose for 4.', 'Hold your breath for 7, no strain.', 'Breathe out slowly through your mouth for 8, with a soft whoosh.', 'Once you have the rhythm, tap dim, put the phone down, close your eyes and follow the sound.'],
+    tip: '4 rounds at a time for the first month, then up to 8. If holding for 7 feels too long, switch to the faster count: the same 4-7-8 pattern with a shorter hold.'
   }
 };
 const KEYS = Object.keys(P);
@@ -305,11 +643,16 @@ document.querySelectorAll('.screen').forEach(e => e.style.zIndex = 2);
 const WORD = { in: 'Breathe in', hold: 'Hold', out: 'Breathe out' };
 // Leo 2026-12-11: no silent option (with the screen off you still need to hear the breath); durations up to 60 min with a warning past the usual range
 const SOUNDS = ['Breath + bowls', 'Breath only'];
+const CHK = '<svg class="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 let cur = 'coherent', soundIx = 0;
 const sel = {}; // chosen duration index per practice
 const opt = () => ({ breath: true, bowl: soundIx === 0 });
 const durOf = k => P[k].durs[sel[k] ?? P[k].def];
 const durLabel = d => d.r ? `${d.r} rounds` : `${d.m} min`;
+// v4 (Leo 2026-12-14): 4-7-8 can run at a faster count. Same 4-7-8 pattern, each count shorter, so the hold is easier.
+const PACE478 = 0.7;
+function applyPace() { const f = store.get('pace', 1) === 'fast' ? PACE478 : 1; [4, 7, 8].forEach((c, i) => { P.b478.phases[i].c = c; P.b478.phases[i].s = c * f; }); }
+function setPace(fast) { store.set('pace', fast ? 'fast' : 1); applyPace(); }
 const durSecs = (k, d) => d.r ? d.r * P[k].phases.reduce((a, q) => a + q.s, 0) : d.m * 60;
 
 // ---------- tiny per-device memory (streak, last practice) ----------
@@ -317,7 +660,7 @@ const store = { get(k, d) { try { const v = localStorage.getItem('sb.' + k); ret
 // local dates (not UTC), and a night runs until 6 a.m.: a session at 1 a.m. counts for the evening before
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const nightOf = d => ymd(new Date(d.getTime() - 6 * 3600e3));
-function tonight() { return store.get('last', 'coherent'); }
+function tonight() { return store.get('last', store.get('plan', {}).k || 'coherent'); }
 function streakNow(log) {
   const now = new Date(Date.now() - 6 * 3600e3); let streak = 0;
   for (let k = 0; k <= 400; k++) { const d = new Date(now); d.setDate(now.getDate() - k); if (log[ymd(d)]) streak++; else if (k > 0) break; }
@@ -331,15 +674,53 @@ function renderHome() {
   const streak = streakNow(log);
   const vals = Object.values(log);
   document.getElementById('stStreak').textContent = streak;
-  document.getElementById('stSess').textContent = vals.reduce((a, v) => a + v.n, 0);
+  document.getElementById('stNights').textContent = Object.keys(log).length;
   document.getElementById('stMin').textContent = Math.round(vals.reduce((a, v) => a + v.m, 0));
-  const t = P[tonight()];
-  document.getElementById('heroName').textContent = t.name;
-  document.getElementById('heroMeta').textContent = t.short + (t.tag.endsWith('s') ? ' · for ' : ' · for a ') + t.tag;
-  document.getElementById('heroGlow').style.background = `radial-gradient(120% 90% at 50% 0%, ${t.hue[0]} 0%, ${t.hue[1]} 45%, ${TH.card} 100%)`;
-  document.getElementById('heroShape').innerHTML = shapeBase(t, 'rgba(255,255,255,.75)', 2);
-  document.getElementById('menu').innerHTML = KEYS.map(k => `<button onclick="openSetup('${k}')">${P[k].menu}<small>${P[k].tag}</small></button>`).join('');
+  renderCar(log);
+  renderV3(log);
+  document.getElementById('menu').innerHTML = KEYS.map(k => `<button onclick="openSetup('${k}')"><svg width="34" height="34" viewBox="0 0 400 400">${shapeBase(P[k], P[k].tagc, 22)}</svg><div><b>${KEYS.indexOf(k) + 1} · ${P[k].menu}</b><span>${SHORT[k]}</span></div><em>${TIME[k].replace('4 rounds · ', '')} ›</em></button>`).join('');
 }
+function openGuide() { const f = document.getElementById('guideFrame'); if (!f.src) f.src = 'guide.html'; document.getElementById('guideView').classList.add('on'); document.getElementById('tabs').style.display = 'none'; }
+function closeGuide() { document.getElementById('guideView').classList.remove('on'); document.getElementById('tabs').style.display = 'flex'; }
+// a breathing link inside the guide opens that practice right here
+function openFromGuide(k) { closeGuide(); if (P[k]) openSetup(k); }
+function renderAbout() {
+  const n = Object.keys(store.get('log', {})).length; document.getElementById('aboutMoon').innerHTML = moonSVG(Math.max(litOf(n), .5), 44);
+}
+// v4 (Leo 2026-12-14): the three practices as a carousel with dots under it, so nobody thinks there is only one
+const SHORT = { coherent: 'The foundation', b48: 'Deeper · long breath out', b478: 'Deepest · quiet mind' };
+const LINE = { coherent: 'The foundation. Even breaths in and out bring your heart into a slow, steady rhythm.', b48: 'Deeper. A breath out twice as long slows your heart and softens your body.', b478: 'The deepest. In, hold, a long breath out. Counting gives your mind one job, so thoughts go quiet.' };
+// typical time per practice (Leo 2026-12-14: show people it fits into their evening)
+const TIME = { coherent: '5 min', b48: '5 min', b478: '4 rounds · 1½ min' };
+function renderCar(log) {
+  const pick = tonight(), car = document.getElementById('car'), fresh = !Object.keys(log).length, start = store.get('plan', {}).k || 'coherent';
+  const showIntro = Object.keys(log).length < 3;
+  document.getElementById('intro').style.display = showIntro ? 'block' : 'none';
+  document.getElementById('testlink').style.display = showIntro ? 'none' : 'block';
+  document.getElementById('chips').innerHTML = KEYS.map((k, i) => `<button onclick="carTo(${i})" aria-label="Step ${i + 1}"></button>`).join('');
+  car.innerHTML = KEYS.map(k => { const t = P[k]; return `<div class="slide" onclick="openSetup('${k}')" style="background:radial-gradient(120% 90% at 50% 0%, ${t.hue[0]} 0%, ${t.hue[1]} 45%, ${TH.card} 100%)">`
+    + (fresh && k === start ? '<span class="pick">start here</span>' : '')
+    + `<svg viewBox="0 0 400 400">${shapeBase(t, 'rgba(255,255,255,.75)', 2)}${carDot(t)}</svg><div class="cap" style="color:rgba(244,241,236,.75)">${t.tag}</div><h3>${t.name}</h3><div class="meta">${t.short} · ${TIME[k]}</div><div class="play"></div></div>`; }).join('');
+  car.onscroll = () => carMark(Math.round(car.scrollLeft / carStep()));
+  requestAnimationFrame(() => carTo(KEYS.indexOf(pick), true));
+}
+// v4 (Leo 2026-12-14): on the card in view a light dot travels the shape at that practice's own pace
+function carDot(t) {
+  const dur = t.phases.reduce((a, q) => a + q.s, 0);
+  let path, extra = '';
+  if (t.shape === 'wave') { path = WAVE_D; extra = ` keyPoints="0;${(WLA.L / (WLA.L + WLB.L)).toFixed(4)};1" keyTimes="0;${(t.phases[0].s / dur).toFixed(4)};1" calcMode="linear"`; }
+  else if (t.shape === 'circle') path = `M ${C.x} ${C.y + C.r} A ${C.r} ${C.r} 0 0 1 ${C.x} ${C.y - C.r} A ${C.r} ${C.r} 0 0 1 ${C.x} ${C.y + C.r}`;
+  else {
+    const { A, B, V } = TRI, d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), l1 = d(V, A), l2 = d(A, B), l3 = d(B, V), L = l1 + l2 + l3;
+    path = `M ${V[0]} ${V[1]} L ${A[0]} ${A[1]} L ${B[0]} ${B[1]} Z`;
+    let tt = 0; const kt = [0], kp = [0]; t.phases.forEach((q, i) => { tt += q.s; kt.push((tt / dur).toFixed(4)); kp.push(([l1, l1 + l2, L][i] / L).toFixed(4)); });
+    extra = ` keyPoints="${kp.join(';')}" keyTimes="${kt.join(';')}" calcMode="linear"`;
+  }
+  return `<g class="cdot"><circle r="30" fill="${TH.dot}" opacity=".14"/><circle r="10" fill="${TH.dot}"/><animateMotion dur="${dur}s" repeatCount="indefinite" path="${path}"${extra}/></g>`;
+}
+function carStep() { const c = document.getElementById('car').children; return c[1].offsetLeft - c[0].offsetLeft; }
+function carTo(i, instant) { const car = document.getElementById('car'); car.scrollTo({ left: i * carStep(), behavior: instant ? 'auto' : 'smooth' }); carMark(i); }
+function carMark(i) { i = Math.max(0, Math.min(2, i)); document.querySelectorAll('#car .slide').forEach((sl, j) => sl.classList.toggle('live', j === i)); document.querySelectorAll('#chips button').forEach((b, j) => { b.classList.toggle('on', j === i); b.style.background = j === i ? P[KEYS[j]].tagc : ''; }); }
 
 // install hint
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -350,60 +731,85 @@ function renderInstall() {
   const el = document.getElementById('install');
   if (standalone) { el.style.display = 'none'; return; }
   // same wording as the welcome email (Leo 2026-12-11): both phones shown, plus a one-tap button where the browser offers it
-  el.innerHTML = '<b>Add it to your home screen.</b> One tap at night, works offline, and your progress stays saved.'
-    + '<div class="how"><span>iPhone</span> Share ⬆︎ → Add to Home Screen</div><div class="how"><span>Android</span> menu ⋮ → Install app</div>'
-    + (deferred ? '<button class="ib" onclick="deferred.prompt()">Install the app</button>' : '');
+  // v4 (Leo 2026-12-14): one compact card, only the steps for this phone
+  const android = /android/i.test(navigator.userAgent);
+  const how = deferred ? '<button class="ib" onclick="deferred.prompt()">Install the app</button>'
+    : isIOS ? '<div class="how">Tap Share <svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> then <b>Add to Home Screen</b></div>'
+    : android ? '<div class="how">Tap menu <b>⋮</b> then <b>Install app</b></div>'
+    : '<div class="how">iPhone: Share → <b>Add to Home Screen</b> · Android: ⋮ → <b>Install app</b></div>';
+  el.innerHTML = '<img src="icon2-192.png" alt=""><div><b>Add Sleep Switch to your home screen</b><span>One tap at night, works offline, your progress stays saved.</span>' + how + '</div>';
 }
 
 // ---------- screens ----------
 function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   document.getElementById('tabs').style.display = id === 'practice' ? 'none' : 'flex';
-  const b = document.querySelectorAll('#tabs button'); b[0].classList.toggle('on', id === 'home'); b[1].classList.toggle('on', id === 'setup');
+  const b = document.querySelectorAll('#tabs button'); b[0].classList.toggle('on', id === 'home'); b[1].classList.toggle('on', id === 'setup'); b[2].classList.toggle('on', id === 'about');
   if (id === 'home') { renderHome(); renderReset(); }
+  if (id === 'about') renderAbout();
   scrollTo(0, 0);
 }
 function openSetup(k) {
   cur = k; const p = P[k];
+  const pl = store.get('plan', null); if (pl && pl.k === k && sel[k] == null && pl.d != null) sel[k] = pl.d;
   document.getElementById('sName').textContent = p.name;
-  const tg = document.getElementById('sTag'); tg.textContent = p.tag; tg.style.background = p.tagc;
-  document.getElementById('sWhen').textContent = p.when;
-  document.getElementById('sHook').textContent = p.hook;
+  document.getElementById('sTag').textContent = p.tag + ' of 3';
+  document.getElementById('sHero').style.background = `radial-gradient(120% 90% at 50% 0%, ${p.hue[0]} 0%, ${p.hue[1]} 45%, ${TH.card} 100%)`;
+  document.getElementById('sDots').innerHTML = KEYS.map((q, i) => `<button onclick="openSetup('${q}')" aria-label="Step ${i + 1}" class="${q === k ? 'on' : ''}" style="${q === k ? 'background:' + p.tagc : ''}"></button>`).join('');
+  document.getElementById('sWhen').innerHTML = p.desc;
+  document.getElementById('sDay').innerHTML = p.day;
+  document.getElementById('sPicN').style.backgroundImage = `url(${p.pic[0]})`; document.getElementById('sPicD').style.backgroundImage = `url(${p.pic[1]})`;
+  // mini-course (Leo 2026-12-14): every step says what comes next
+  const ix = KEYS.indexOf(k), nx = document.getElementById('sNext');
+  if (ix < 2) { nx.innerHTML = `<small>next step</small>When this feels easy, try step ${ix + 2}: ${P[KEYS[ix + 1]].name.replace(/ /g, '&nbsp;').replace(/-/g, '&#8209;')}&nbsp;›`; nx.onclick = () => openSetup(KEYS[ix + 1]); }
+  else { nx.innerHTML = `<small>the last step</small>This is the deepest breath. From here, pick whichever one you like best each night.`; nx.onclick = null; }
+  document.getElementById('sHook').innerHTML = `<span class="mark">“</span>${p.hook}` + (p.hookBy ? `<cite>${p.hookBy}</cite>` : '');
   const rs = document.getElementById('sRes'); rs.style.setProperty('--rc', p.tagc);
   rs.innerHTML = p.res.map(([s, x]) => `<div><b>${s}</b>${x}</div>`).join('');
-  document.getElementById('setGlow').style.background = `radial-gradient(110% 70% at 50% 100%, ${p.hue[0]} 0%, ${p.hue[1]} 40%, ${TH.bg} 85%)`;
-  document.getElementById('shapeS').innerHTML = shapeBase(p, 'rgba(255,255,255,.85)', 2.2);
+  document.getElementById('setGlow').style.background = `radial-gradient(110% 60% at 50% 100%, ${p.hue[1]}88 0%, ${TH.bg} 80%)`;
+  document.getElementById('shapeS').innerHTML = shapeBase(p, 'rgba(255,255,255,.8)', 2) + carDot(p);
   tiles(); show('setup');
 }
+{ let x0 = null; const h = () => document.getElementById('sHero');
+  addEventListener('touchstart', e => { x0 = h().contains(e.target) ? e.touches[0].clientX : null; }, { passive: true });
+  addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); }, { passive: true }); }
 function step(d) { const i = (KEYS.indexOf(cur) + d + KEYS.length) % KEYS.length; openSetup(KEYS[i]); }
 function openPick(kind) {
   const p = P[cur], L = document.getElementById('pickList');
   if (kind === 'time') {
     document.getElementById('pickCap').textContent = 'how long · ' + p.name;
     const now = sel[cur] ?? p.def;
-    L.innerHTML = p.durs.map((d, i) => { const over = durSecs(cur, d) > p.recMax; return `<button class="opt ${i === now ? 'sel' : ''}" onclick="sel[cur]=${i};closePick();tiles()">${durLabel(d)}${d.r ? ` <span style="font-size:12px;color:var(--mute)">· about ${Math.round(durSecs(cur, d) / 60 * 2) / 2 || 1} min</span>` : ''}<small class="${over ? 'long' : 'rec'}">${over ? 'longer · your choice' : d.m === 1 ? 'quick reset' : 'recommended'}</small></button>`; }).join('');
+    // v4 (Leo 2026-12-14): three groups instead of a label on every row, a gold check on the chosen one
+    const grp = d => durSecs(cur, d) > p.recMax ? 2 : d.m === 1 ? 0 : 1, heads = ['Quick', 'Recommended', 'Longer · your choice'];
+    let html = '', last = -1;
+    p.durs.forEach((d, i) => { const g = grp(d); if (g !== last) { html += `<div class="ghead ${g === 2 ? 'long' : ''}">${heads[g]}</div>`; last = g; }
+      html += `<button class="opt ${i === now ? 'sel' : ''}" onclick="sel[cur]=${i};closePick();tiles()"><span>${durLabel(d)}${d.r ? ` <small class="about">· about ${Math.round(durSecs(cur, d) / 60 * 2) / 2 || 1} min</small>` : ''}</span>${i === now ? CHK : ''}</button>`; });
+    L.innerHTML = html;
   } else {
     document.getElementById('pickCap').textContent = 'sound';
-    L.innerHTML = SOUNDS.map((s, i) => `<button class="opt ${i === soundIx ? 'sel' : ''}" onclick="soundIx=${i};closePick();tiles()">${s}<small>${i === 0 ? 'soft breath, a bowl every few rounds' : 'just the breath'}</small></button>`).join('');
+    const SIC = ['<circle cx="12" cy="15" r="0" /><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 20h8"/><path d="M12 4v3"/>', '<path d="M3 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M3 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0" opacity=".5"/>'];
+    L.innerHTML = SOUNDS.map((s, i) => `<button class="opt snd ${i === soundIx ? 'sel' : ''}" onclick="soundIx=${i};closePick();tiles()"><svg class="sic" viewBox="0 0 24 24">${SIC[i]}</svg><span>${s}<small>${i === 0 ? 'Soft breath, a bowl every few rounds' : 'Just the breath'}</small></span>${i === soundIx ? CHK : ''}</button>`).join('');
   }
   document.getElementById('pick').classList.add('on');
 }
 function openInfo() {
   const p = P[cur];
-  document.getElementById('iCap').textContent = p.short + ' · for ' + (p.tag.endsWith('s') ? '' : 'a ') + p.tag;
+  document.getElementById('iCap').textContent = p.short + ' · ' + p.tag;
   document.getElementById('iName').textContent = p.name;
-  document.getElementById('iAbout').textContent = p.about;
   document.getElementById('iHow').innerHTML = p.how.map(s => `<li>${s}</li>`).join('');
-  document.getElementById('iTip').innerHTML = '<b>Tip</b>' + p.tip;
-  document.querySelector('#info .in').style.setProperty('--ic', p.tagc);
+  document.getElementById('iTip').innerHTML = '<div class="bulb"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></div><div><b>Tip</b>' + p.tip + '</div>';
+  document.querySelector('#info .in').style.setProperty('--ic', '#F7E3B0');
   document.getElementById('info').classList.add('on');
 }
 function closeInfo() { document.getElementById('info').classList.remove('on'); }
 function closePick() { document.getElementById('pick').classList.remove('on'); }
 function tiles() {
+  const fast = store.get('pace', 1) === 'fast'; document.getElementById('sPace').style.display = cur === 'b478' ? 'flex' : 'none';
+  document.getElementById('pNorm').classList.toggle('on', !fast); document.getElementById('pFast').classList.toggle('on', fast);
   const p = P[cur], d = durOf(cur);
   document.getElementById('tTech').textContent = p.short;
   document.getElementById('tTime').textContent = durLabel(d);
+  document.getElementById('sMeta').textContent = p.short + ' · ' + durLabel(d);
   document.getElementById('tSound').textContent = SOUNDS[soundIx];
   const w = document.getElementById('sWarn'); const over = durSecs(cur, d) > p.recMax;
   w.innerHTML = over ? p.warn : ''; w.classList.toggle('on', over);
@@ -412,12 +818,25 @@ function tiles() {
 // ---------- geometry ----------
 const C = { x: 200, y: 200, r: 150 };
 const TRI = { A: [62, 100], B: [338, 100], V: [200, 339] };
+// v4 (Leo 2026-12-14): 4-8 follows a wave: a short rise for the breath in, a long gentle slope for the breath out
+const WAVE = { a: [[14, 320], [60, 320], [82, 70], [138, 70]], b: [[138, 70], [232, 70], [300, 320], [386, 320]] }; // rise = 1/3 of the width, slope = 2/3: you see 4 and 8
+const WAVE_D = 'M 14 320 C 60 320 82 70 138 70 C 232 70 300 320 386 320';
+function bez(P, t) { const u = 1 - t; return [0, 1].map(k => u * u * u * P[0][k] + 3 * u * u * t * P[1][k] + 3 * u * t * t * P[2][k] + t * t * t * P[3][k]); }
+function bezLut(P) { const pts = [], len = [0]; for (let i = 0; i <= 80; i++) { pts.push(bez(P, i / 80)); if (i) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); } return { pts, len, L: len[80] }; }
+function lutAt(T, f) { const d = Math.max(0, Math.min(1, f)) * T.L; let i = 1; while (i < 80 && T.len[i] < d) i++; const k = (d - T.len[i - 1]) / ((T.len[i] - T.len[i - 1]) || 1), a = T.pts[i - 1], b = T.pts[i]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; }
+const WLA = bezLut(WAVE.a), WLB = bezLut(WAVE.b);
 function shapeBase(p, col, w) {
+  if (p.shape === 'wave') return `<path d="${WAVE_D}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
   if (p.shape === 'circle') return `<circle cx="${C.x}" cy="${C.y}" r="${C.r}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
   return `<path d="M ${TRI.A} L ${TRI.B} L ${TRI.V} Z" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
 }
 function pathGeom(p) {
   const total = p.phases.reduce((a, q) => a + q.s, 0);
+  if (p.shape === 'wave') {
+    const sIn = p.phases[0].s;
+    const at = u => { const t = u * total; return t <= sIn ? lutAt(WLA, t / sIn) : lutAt(WLB, (t - sIn) / (total - sIn)); };
+    return { total, at, trail: u => { if (u < 0.002) return ''; const t = u * total, pts = []; if (t <= sIn) { const f = t / sIn; WLA.pts.forEach((q, i) => { if (WLA.len[i] <= f * WLA.L) pts.push(q); }); } else { pts.push(...WLA.pts); const f = (t - sIn) / (total - sIn); WLB.pts.forEach((q, i) => { if (WLB.len[i] <= f * WLB.L) pts.push(q); }); } pts.push(at(u)); return 'M ' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L '); } };
+  }
   if (p.shape === 'circle') {
     const at = u => { const a = u * 6.2832; return [C.x - C.r * Math.sin(a), C.y + C.r * Math.cos(a)]; };
     return { total, at, trail: u => { if (u < 0.002) return ''; const e = at(Math.min(u, 0.9995)), m = at(Math.min(u, 0.5)); let d = `M ${C.x} ${C.y + C.r} A ${C.r} ${C.r} 0 0 1 ${m[0].toFixed(1)} ${m[1].toFixed(1)}`; if (u > 0.5) d += ` A ${C.r} ${C.r} 0 0 1 ${e[0].toFixed(1)} ${e[1].toFixed(1)}`; return d; } };
@@ -464,13 +883,16 @@ async function start() {
   try { wake = await navigator.wakeLock?.request('screen'); } catch (e) {}
   const p = P[cur], g = pathGeom(p);
   const d = durOf(cur); const rounds = d.r || Math.max(1, Math.round(d.m * 60 / g.total));
-  run = { p, g, rounds, t0: performance.now() + (location.hash.startsWith('#play-') ? -2600 : 3000), lastPhase: -1, lastRound: -1, done: false };
+  run = { nightsBefore: Object.keys(store.get('log', {})).length, p, g, rounds, t0: performance.now() + (location.hash.startsWith('#play-') ? -2600 : 3000), lastPhase: -1, lastRound: -1, done: false };
   store.set('last', cur);
   document.getElementById('pGlow').style.background = `radial-gradient(100% 60% at 50% 30%, ${p.hue[1]}88 0%, ${TH.bg} 70%)`;
   document.getElementById('shapeP').innerHTML = `<defs><radialGradient id="halo"><stop offset="0" stop-color="${p.hue[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${p.hue[0]}" stop-opacity="0"/></radialGradient></defs>${shapeBase(p, 'rgba(255,255,255,.16)', 1.5)}<path id="trail" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle id="halo1" r="44" fill="url(#halo)"/><circle id="ballc" r="9" fill="${TH.dot}"/>`;
-  document.getElementById('msg').textContent = '';
+  document.getElementById('msg').textContent = ''; const em = document.getElementById('endMoon'); em.className = ''; em.innerHTML = ''; document.getElementById('endQuote').innerHTML = ''; document.getElementById('practice').classList.remove('ended', 'shown'); const pt = document.getElementById('ptip'); pt.innerHTML = cur === 'b478' ? (store.get('pace', 1) === 'fast' ? 'Faster count: the same 4-7-8 pattern with a shorter hold.' : 'If holding for 7 feels too long, switch to a faster count. Same 4-7-8 pattern, shorter hold.<button onclick="fasterNow()">Faster count</button>') : (PTIP[cur] || ''); pt.style.opacity = 1; pt.style.pointerEvents = '';
   show('practice');
 }
+// quiet tips at the bottom of the practice, first rounds only (Leo 2026-12-14)
+function fasterNow() { setPace(true); tiles(); start(); } // restarts the session at the faster count
+const PTIP = { coherent: 'Breathe low into your belly, quiet and soft. No holds, nothing forced.', b48: 'If breathing out for 8 feels too long, breathe out as long as is comfortable and rest until the next breath in.', b478: 'If holding for 7 feels too long, close your eyes and do the same 4-7-8 pattern on your own, at a faster count.' };
 function logSession(minutes) { const log = store.get('log', {}); const k = nightOf(new Date()); log[k] = { n: (log[k]?.n || 0) + 1, m: (log[k]?.m || 0) + minutes }; store.set('log', log); }
 function stop() {
   if (run && !run.done) { const el = (performance.now() - run.t0) / 1000; if (el > 60) logSession(el / 60); }
@@ -505,13 +927,15 @@ function frame(now) {
       const lvl = ph.k === 'in' ? ease(f) : ph.k === 'hold' ? 1 : 1 - ease(f);
       skyLevel(lvl);
       W.textContent = WORD[ph.k];
-      N.textContent = left > Math.floor(ph.s) ? Math.floor(ph.s) : Math.max(1, Math.ceil(left - 1e-6));
+      const cnt = ph.c || ph.s, per = ph.s / cnt, ul = left / per; // counts, not seconds (the faster 4-7-8 still counts 4, 7, 8)
+      N.textContent = ul > Math.floor(cnt) ? Math.floor(cnt) : Math.max(1, Math.ceil(ul - 1e-6));
       H.textContent = ph.hint;
       L.textContent = rounds > 12 ? fmt(rounds * g.total - el) + ' left' : (round + 1) + ' / ' + rounds + ' · ' + fmt(rounds * g.total - el); // long sessions: just the time, no "1 / 300"
       const u = t / g.total; const [bx, by] = g.at(u); setBall(bx, by);
       document.getElementById('trail').setAttribute('d', g.trail(u));
+      if (round >= 1) { const pt = document.getElementById('ptip'); pt.style.opacity = 0; pt.style.pointerEvents = 'none'; } // the tip is for the first round only (Leo 2026-12-14)
       const half = Math.floor(rounds / 2);
-      document.getElementById('msg').textContent = rounds >= 6 && round === half ? 'halfway there' : round === 1 && t < 5 ? 'got the rhythm? put the phone down, close your eyes, follow the sound' : '';
+      document.getElementById('msg').textContent = rounds >= 6 && round === half ? 'halfway there' : round === 3 && t < 8 ? 'got the rhythm? put the phone down, close your eyes, follow the sound' : '';
     } else if (!run.done) {
       run.done = true; skyLevel(null); try { wake?.release(); } catch (e) {}
       logSession(rounds * g.total / 60);
@@ -519,9 +943,12 @@ function frame(now) {
       const hr = new Date().getHours(), day = hr >= 6 && hr < 18;
       const log = store.get('log', {}), n = streakNow(log), total = Object.values(log).reduce((a, v) => a + v.n, 0);
       W.textContent = day ? 'Well done' : 'Goodnight'; N.textContent = '';
-      H.textContent = day ? 'Let your breath find its own pace.' : 'Let your breath find its own pace. Put the phone down.';
-      document.getElementById('msg').textContent = total === 1 ? (day ? 'Your first session with Sleep Switch' : 'Your first night with Sleep Switch') : n >= 2 ? (day ? n + ' days in a row' : 'Night ' + n + ' in a row') : '';
+      H.textContent = day ? 'Let your breath find its own pace. Have a good day.' : 'Let your breath find its own pace. Put the phone down.';
+      const nights = Object.keys(log).length; // v4: a warm line when someone comes back after a break
+      document.getElementById('msg').textContent = total === 1 ? (day ? 'Your first session with Sleep Switch' : 'Your first night with Sleep Switch') : n >= 2 ? (day ? n + ' days in a row' : 'Night ' + n + ' in a row') : nights > 1 ? 'Welcome back. Every night counts.' : '';
       L.textContent = 'done'; setBall(bx0, by0); bowl(146.83);
+      document.getElementById('practice').classList.add('ended');
+      setTimeout(() => endMoon(run && run.nightsBefore), 2200);
       if (!day) run.fade = setTimeout(() => document.getElementById('dimmer').classList.add('sleep'), 10000);
     }
   }
@@ -553,7 +980,352 @@ function closePay() { document.getElementById('paywall').classList.remove('on');
 function buy() { document.getElementById('payMsg').textContent = 'Draft: checkout will open here (Lemon Squeezy).'; }
 function restore() { document.getElementById('payMsg').textContent = 'Draft: paste the key from your receipt email.'; }
 if (PAID && location.hash === '#paywall') setTimeout(() => document.getElementById('paywall').classList.add('on'), 50);
+
+// ---------- v3 (Leo 2026-12-14) ----------
+// Quotes about the breath: only ones with a known source (checked 2026-12-14). One per night, same for everyone that night.
+// Leo's pick 2026-12-14 (141 of 200). Unconfirmed sources are labelled 'Attributed to…' / 'Popular saying'.
+const QUOTES = [
+  ["Breathing in, I calm my body. Breathing out, I smile.", "Thich Nhat Hanh · Being Peace"],
+  ["Breathing in, I know I am breathing in. Breathing out, I know I am breathing out.", "Thich Nhat Hanh"],
+  ["Feelings come and go like clouds in a windy sky. Conscious breathing is my anchor.", "Thich Nhat Hanh"],
+  ["Breath is the bridge which connects life to consciousness, which unites your body to your thoughts.", "Thich Nhat Hanh · The Miracle of Mindfulness"],
+  ["What we call “I” is just a swinging door which moves when we inhale and when we exhale.", "Shunryu Suzuki · Zen Mind, Beginner's Mind"],
+  ["When the breath wanders, the mind is unsteady. When the breath is still, the mind is still.", "Hatha Yoga Pradipika 2.2"],
+  ["The mind is the master of the senses, and the breath is the master of the mind.", "Hatha Yoga Pradipika 4.29"],
+  ["The mind grows calm by breathing out slowly and resting in the pause.", "Yoga Sutras of Patanjali 1.34"],
+  ["Breath is the life of all beings.", "Taittiriya Upanishad"],
+  ["As long as breath remains in this body, so long is there life.", "Kaushitaki Upanishad"],
+  ["Sometimes the most important thing in a whole day is the rest we take between two deep breaths.", "Attributed to Etty Hillesum"],
+  ["If I had to limit my advice on healthier living to just one tip, it would be simply to learn how to breathe correctly.", "Attributed to Dr Andrew Weil"],
+  ["A natural tranquilizer for the nervous system.", "Dr Andrew Weil, on 4-7-8 breathing"],
+  ["Breathing in long, know that you breathe in long. Breathing out long, know that you breathe out long.", "The Buddha · Anapanasati Sutta"],
+  ["As long as you are breathing, there is more right with you than wrong with you.", "Jon Kabat-Zinn · Full Catastrophe Living"],
+  ["Breathing is the missing pillar of health.", "James Nestor"],
+  ["The restless mind can be steadied by practice and by letting go.", "Bhagavad Gita 6.35"],
+  ["Being aware of your breath forces you into the present moment.", "Eckhart Tolle · A New Earth"],
+  ["Smile, breathe and go slowly.", "Thich Nhat Hanh"],
+  ["Sleep is that golden chain that ties health and our bodies together.", "Thomas Dekker"],
+  ["O sleep, O gentle sleep, nature's soft nurse.", "Shakespeare · Henry IV, Part 2"],
+  ["Blessings on him who invented sleep, the mantle that covers all human thoughts.", "Cervantes · Don Quixote"],
+  ["Sleep, rest of all things, gentlest of the gods, peace of the soul.", "Ovid · Metamorphoses"],
+  ["Take rest; a field that has rested gives a bountiful crop.", "Ovid"],
+  ["O soft embalmer of the still midnight.", "John Keats · To Sleep"],
+  ["Blessed barrier between day and day, dear mother of fresh thoughts and joyous health.", "William Wordsworth · To Sleep"],
+  ["Oh sleep! it is a gentle thing, beloved from pole to pole.", "Samuel Taylor Coleridge"],
+  ["Come sleep! O sleep, the certain knot of peace, the baiting-place of wit, the balm of woe.", "Philip Sidney"],
+  ["There is a time for many words, and there is also a time for sleep.", "Homer · The Odyssey"],
+  ["A ruffled mind makes a restless pillow.", "Charlotte Brontë"],
+  ["A problem difficult at night is resolved in the morning after the committee of sleep has worked on it.", "John Steinbeck"],
+  ["It is no small art to sleep: it is necessary for that purpose to keep awake all day.", "Friedrich Nietzsche"],
+  ["Sleep and watchfulness, both of them, when immoderate, constitute disease.", "Hippocrates · Aphorisms"],
+  ["Sleep is the single most effective thing we can do to reset our brain and body health each day.", "Matthew Walker · Why We Sleep"],
+  ["Sleep is the Swiss army knife of health.", "Matthew Walker · Why We Sleep"],
+  ["The shorter your sleep, the shorter your life span.", "Matthew Walker · Why We Sleep"],
+  ["That we are not much sicker and much madder than we are is due exclusively to that most blessed and blessing of all natural graces, sleep.", "Attributed to Aldous Huxley"],
+  ["For one moderate in food, rest, sleep and waking, yoga takes away sorrow.", "Bhagavad Gita 6.17"],
+  ["When hungry, eat. When tired, sleep.", "Zen saying"],
+  ["A good laugh and a long sleep are the best cures in the doctor's book.", "Irish proverb"],
+  ["Early to bed and early to rise, makes a man healthy, wealthy, and wise.", "Benjamin Franklin"],
+  ["At dawn, when you have trouble getting out of bed, tell yourself: I have to go to work, as a human being.", "Marcus Aurelius · Meditations"],
+  ["Rest is not idleness, and to lie sometimes on the grass under trees on a summer's day is by no means a waste of time.", "John Lubbock"],
+  ["The mind must be given rest. It will rise improved and sharper after a good break.", "Seneca"],
+  ["The worst thing in the world is to try to sleep and not to.", "Attributed to F. Scott Fitzgerald"],
+  ["Almost everything will work again if you unplug it for a few minutes, including you.", "Anne Lamott"],
+  ["Waking up this morning, I smile. Twenty-four brand new hours are before me.", "Thich Nhat Hanh"],
+  ["In quietness and in confidence shall be your strength.", "Isaiah 30:15"],
+  ["You can't stop the waves, but you can learn to surf.", "Jon Kabat-Zinn"],
+  ["Wherever you go, there you are.", "Jon Kabat-Zinn"],
+  ["The present moment is filled with joy and happiness. If you are attentive, you will see it.", "Thich Nhat Hanh"],
+  ["We suffer more often in imagination than in reality.", "Seneca"],
+  ["All of humanity's problems stem from man's inability to sit quietly in a room alone.", "Blaise Pascal"],
+  ["Adopt the pace of nature: her secret is patience.", "Ralph Waldo Emerson"],
+  ["Do you have the patience to wait till your mud settles and the water is clear?", "Tao Te Ching 15 · tr. Stephen Mitchell"],
+  ["Empty your mind of all thoughts. Let your heart be at peace.", "Tao Te Ching 16 · tr. Stephen Mitchell"],
+  ["Sitting quietly, doing nothing, spring comes, and the grass grows by itself.", "Zen verse"],
+  ["Yoga is evenness of mind.", "Bhagavad Gita 2.48"],
+  ["Mind is the forerunner of all things.", "Dhammapada"],
+  ["You do not need to leave your room. Remain sitting at your table and listen. The world will freely offer itself to you.", "Franz Kafka"],
+  ["Be patient toward all that is unsolved in your heart.", "Rainer Maria Rilke"],
+  ["To every thing there is a season, and a time to every purpose under the heaven.", "Ecclesiastes 3:1"],
+  ["Health is the greatest gift, contentment the greatest wealth.", "Dhammapada"],
+  ["An ounce of prevention is worth a pound of cure.", "Benjamin Franklin"],
+  ["The greatest of follies is to sacrifice health for any other kind of happiness.", "Arthur Schopenhauer · The Wisdom of Life"],
+  ["Take good care of your body. It's the only place you have to live.", "Jim Rohn"],
+  ["Very little is needed to make a happy life.", "Marcus Aurelius"],
+  ["Nothing is ours except time.", "Seneca"],
+  ["Life is long if you know how to use it.", "Seneca"],
+  ["Instructions for living a life: Pay attention. Be astonished. Tell about it.", "Mary Oliver"],
+  ["Tell me, what is it you plan to do with your one wild and precious life?", "Mary Oliver"],
+  ["The enjoyment of leisure… requires an artistic temperament which is bent on seeking a perfectly useless afternoon spent in a perfectly useless manner.", "Lin Yutang · The Importance of Living"],
+  ["Sleep is the best meditation.", "Attributed to the Dalai Lama"],
+  ["Tension is who you think you should be. Relaxation is who you are.", "Popular saying"],
+  ["Your body is precious. It is our vehicle for awakening. Treat it with care.", "Attributed to the Buddha"],
+  ["The best bridge between despair and hope is a good night's sleep.", "Attributed to E. Joseph Cossman"],
+  ["Each night, when I go to sleep, I die. And the next morning, when I wake up, I am reborn.", "Attributed to Gandhi"],
+  ["Out beyond ideas of wrongdoing and rightdoing, there is a field. I'll meet you there.", "Rumi · tr. Coleman Barks"],
+  ["When the soul lies down in that grass, the world is too full to talk about.", "Rumi · tr. Coleman Barks"],
+  ["This being human is a guest house. Every morning a new arrival.", "Rumi · tr. Coleman Barks"],
+  ["Be grateful for whoever comes, because each has been sent as a guide from beyond.", "Rumi · tr. Coleman Barks"],
+  ["Let yourself be silently drawn by the strange pull of what you really love. It will not lead you astray.", "Rumi · tr. Coleman Barks"],
+  ["Let the beauty of what you love be what you do.", "Rumi · tr. Coleman Barks"],
+  ["Don't grieve. Anything you lose comes round in another form.", "Rumi · tr. Coleman Barks"],
+  ["Why do you stay in prison when the door is so wide open?", "Rumi · tr. Coleman Barks"],
+  ["Sell your cleverness and buy bewilderment.", "Rumi · tr. Coleman Barks"],
+  ["Don't be satisfied with stories, how things have gone with others. Unfold your own myth.", "Rumi · tr. Coleman Barks"],
+  ["There is a voice that doesn't use words. Listen.", "Rumi · tr. Coleman Barks"],
+  ["When you do things from your soul, you feel a river moving in you, a joy.", "Rumi · tr. Coleman Barks"],
+  ["Respond to every call that excites your spirit.", "Rumi · tr. Coleman Barks"],
+  ["Inside you there's an artist you don't know about.", "Rumi · tr. Coleman Barks"],
+  ["Lovers don't finally meet somewhere. They're in each other all along.", "Rumi · tr. Coleman Barks"],
+  ["Whoever brought me here will have to take me home.", "Rumi · tr. Coleman Barks"],
+  ["Walk out like someone suddenly born into color.", "Rumi · tr. Coleman Barks"],
+  ["Be melting snow. Wash yourself of yourself.", "Rumi · tr. Coleman Barks"],
+  ["Don't you know yet? It is your light that lights the worlds.", "Rumi"],
+  ["Wherever you are, and whatever you do, be in love.", "Rumi"],
+  ["Patience is the key to joy.", "Rumi"],
+  ["The wound is the place where the Light enters you.", "Attributed to Rumi"],
+  ["What you seek is seeking you.", "Attributed to Rumi"],
+  ["Yesterday I was clever, so I wanted to change the world. Today I am wise, so I am changing myself.", "Attributed to Rumi"],
+  ["You are not a drop in the ocean. You are the entire ocean in a drop.", "Attributed to Rumi"],
+  ["Silence is the language of God, all else is poor translation.", "Attributed to Rumi"],
+  ["Raise your words, not voice. It is rain that grows flowers, not thunder.", "Attributed to Rumi"],
+  ["Stop acting so small. You are the universe in ecstatic motion.", "Attributed to Rumi"],
+  ["Let silence take you to the core of life.", "Attributed to Rumi"],
+  ["Your task is not to seek for love, but merely to seek and find all the barriers within yourself that you have built against it.", "Attributed to Rumi"],
+  ["Set your life on fire. Seek those who fan your flames.", "Attributed to Rumi"],
+  ["I want to sing like the birds sing, not worrying about who hears or what they think.", "Attributed to Rumi"],
+  ["Be like a tree and let the dead leaves drop.", "Attributed to Rumi"],
+  ["Close your eyes, fall in love, stay there.", "Attributed to Rumi"],
+  ["Sit, be still, and listen.", "Attributed to Rumi"],
+  ["Try not to resist the changes that come your way.", "Attributed to Rumi"],
+  ["Try something different. Surrender.", "Attributed to Rumi"],
+  ["Love is the bridge between you and everything.", "Attributed to Rumi"],
+  ["The ability to observe without evaluating is the highest form of intelligence.", "Attributed to J. Krishnamurti"],
+  ["Meditation is one of the greatest arts in life, perhaps the greatest.", "J. Krishnamurti"],
+  ["In oneself lies the whole world, and if you know how to look and learn, the door is there and the key is in your hand.", "J. Krishnamurti"],
+  ["To understand the immeasurable, the mind must be extraordinarily quiet, still.", "J. Krishnamurti"],
+  ["When you listen to somebody completely, attentively, you are listening not only to the words but also to the feeling of what is being conveyed.", "J. Krishnamurti"],
+  ["Freedom is found in the choiceless awareness of our daily existence and activity.", "J. Krishnamurti"],
+  ["Don't throw anyone out of your heart.", "Neem Karoli Baba"],
+  ["Love is the strongest medicine.", "Neem Karoli Baba"],
+  ["Be here now.", "Ram Dass"],
+  ["The quieter you become, the more you can hear.", "Ram Dass"],
+  ["Inhale, and God approaches you. Hold the inhalation, and God remains with you. Exhale, and you approach God. Hold the exhalation, and surrender to God.", "Attributed to T. Krishnamacharya"],
+  ["The breath is the link between the body and the mind.", "Attributed to T. Krishnamacharya"],
+  ["The quality of our breath is extremely important because it expresses our inner feelings.", "T.K.V. Desikachar · The Heart of Yoga"],
+  ["The breath is the intelligence of the body.", "Attributed to T.K.V. Desikachar"],
+  ["The rhythm of the body, the melody of the mind, and the harmony of the soul create the symphony of life.", "B.K.S. Iyengar · Light on Life"],
+  ["It is through your body that you realize you are a spark of divinity.", "B.K.S. Iyengar"],
+  ["Breath is the king of the mind.", "B.K.S. Iyengar · Light on Pranayama"],
+  ["Change is not something that we should fear. Rather, it is something that we should welcome.", "B.K.S. Iyengar · Light on Life"],
+  ["Health is a state of complete harmony of the body, mind and spirit.", "B.K.S. Iyengar · Light on Life"],
+  ["The yogi's life is not measured by the number of his days, but by the number of his breaths.", "Attributed to B.K.S. Iyengar"],
+  ["Do your practice and all is coming.", "K. Pattabhi Jois"],
+  ["Our life is shaped by our mind; we become what we think.", "Dhammapada · tr. Eknath Easwaran"],
+  ["When the five senses and the mind are still, and reason itself rests in silence, then begins the path supreme.", "Katha Upanishad · tr. Eknath Easwaran"],
+  ["Whatever you are experiencing, that is your meditation.", "Attributed to Yongey Mingyur Rinpoche"],
+  ["Your mind is like the sky; thoughts and feelings are like clouds passing through.", "Attributed to Yongey Mingyur Rinpoche"],
+  ["Happiness is not something you find outside; it is already within you.", "Attributed to Yongey Mingyur Rinpoche"]
+];
+// One small, practical thing for tonight (from the 3 a.m. guide and common sleep advice). Plain words, no slogans.
+const TIPS = [
+  'Turn the clock away from the bed. Checking the time keeps your mind counting instead of resting.',
+  'Dim the lights an hour before bed. Low, warm light tells your body the day is over.',
+  'Keep the bedroom cool. Most people sleep best somewhere around 16–19 °C (61–66 °F).',
+  'Get up at the same time every morning, even after a bad night. It steadies the next one.',
+  'Get some daylight in the first hour after you wake. It sets your body clock for tonight.',
+  'Last coffee before midday. Caffeine stays in the body for many hours.',
+  'Go easy on alcohol in the evening. It helps you drop off, then wakes you in the night.',
+  'Lying awake for what feels like 20 minutes? Get up, do something dull in low light, come back when you feel sleepy.',
+  'Write tomorrow\'s to-do list on paper before bed, so your head doesn\'t have to hold it.',
+  'Take a warm shower an hour or two before bed. Your body cools down afterwards, and that helps sleep.',
+  'Keep the bed for sleep. Scrolling in bed teaches your brain that bed means awake.',
+  'Once the breathing is done, put the phone out of reach and let your breath settle on its own.',
+  'Finish heavy meals two to three hours before bed.',
+  'If you nap, keep it short and before mid-afternoon.',
+  'Woke up at 3 a.m.? Don\'t check the time. Start a slow 4-8 breath right there in bed.',
+  'Trying hard to sleep keeps you awake. Aim to rest, not to sleep. Sleep tends to follow.',
+  'Make the room really dark. Even a small light can make sleep lighter.',
+  'Breathe through your nose, low into your belly. Quiet breathing is calm breathing.',
+  '3 minutes of breathing every night beats 30 minutes once a week.',
+  'If thoughts keep coming, don\'t fight them. Bring your attention back to a long, slow breath out, like in 4-8.',
+  'Same routine every night: lights low, phone away, the same breath. Your body learns the pattern.',
+  'Feeling wired at night? Move your body during the day. A walk counts.',
+  'A noisy street? Soft, steady sound like the breath in this app can cover sudden noises.',
+  'Busy evening? One minute of breathing in bed still helps.',
+  'Let the breath out be slow and soft, never forced. Long, not hard.',
+  'Use the bathroom with a dim light at night. Bright light wakes the brain.',
+  'If a worry won\'t leave, give it a time tomorrow: write it down and close the notebook.',
+  'Keep the screen dim at night. Tap dim during the practice.',
+  'Lie in a position you can stay in without moving. Then let the breath take over.'
+];
+// Leo 2026-12-14: random quote each night, and every third night is Rumi
+const RUMI = QUOTES.filter(q => /Rumi/.test(q[1])), OTHER = QUOTES.filter(q => !/Rumi/.test(q[1]));
+const rnd = n => { const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+const quoteOfNight = d => d % 3 === 0 ? RUMI[Math.floor(rnd(d) * RUMI.length)] : OTHER[Math.floor(rnd(d + 0.5) * OTHER.length)];
+const dayIx = () => Math.floor(new Date(nightOf(new Date()) + 'T12:00:00').getTime() / 864e5);
+// The moon grows with every night you breathe (total nights, not a streak: a missed night never takes it away)
+const LEVELS = [[1, 'New moon'], [3, 'Crescent moon'], [7, 'Half moon'], [14, 'Gibbous moon'], [30, 'Full moon']];
+const LIT = [0.07, 0.22, 0.5, 0.76, 1];
+function levelIx(n) { let i = -1; LEVELS.forEach(([m], j) => { if (n >= m) i = j; }); return i; }
+function litOf(n) {
+  if (n <= 0) return 0.03; const i = levelIx(n); if (i >= LEVELS.length - 1) return 1;
+  const [a, b] = [LEVELS[i][0], LEVELS[i + 1][0]]; return LIT[i] + (LIT[i + 1] - LIT[i]) * (n - a) / (b - a);
+}
+function moonSVG(f, s) {
+  const r = 40, c = 50, rx = Math.abs(1 - 2 * f) * r, sw = f < 0.5 ? 0 : 1;
+  const lit = f >= 0.995 ? `<circle cx="${c}" cy="${c}" r="${r}" fill="#F7E3B0"/>` : `<path d="M ${c} ${c - r} A ${r} ${r} 0 0 1 ${c} ${c + r} A ${rx.toFixed(2)} ${r} 0 0 ${sw} ${c} ${c - r} Z" fill="#F7E3B0"/>`;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100"><circle cx="${c}" cy="${c}" r="${r + 9}" fill="#F7E3B0" opacity="${(0.03 + 0.1 * f).toFixed(2)}"/><circle cx="${c}" cy="${c}" r="${r}" fill="#F4F1EC" opacity=".07"/>${lit}</svg>`;
+}
+// after the full moon (night 30) the moon stays full and the milestones carry on for a year (Leo 2026-12-14)
+const MILES = [[40, '40 nights. Long enough for a habit to settle in.'], [50, '50 nights. Fifty evenings you chose rest.'], [60, 'Two months of nights. Your body knows this rhythm now.'],
+  [75, '75 nights. This is part of your evening now.'], [90, 'Three months of nights. A whole season of calmer evenings.'], [100, '100 nights. A hundred evenings you gave to rest.'],
+  [120, 'Four months, one breath at a time.'], [150, '150 nights. Five months of quiet evenings.'], [180, 'Half a year of nights. That is a real practice.'],
+  [200, '200 nights. Your breath has become your way into sleep.'], [250, '250 nights. Steady, like the moon itself.'], [300, '300 nights. Almost a whole year of evenings.'],
+  [365, 'A whole year of breathing into sleep. Thank you for every night.']];
+const nextMile = n => { const m = MILES.find(x => x[0] > n); return m ? m[0] : Math.floor(n / 100) * 100 + 100; };
+const prevMile = n => { let p = 30; MILES.forEach(([m]) => { if (m <= n) p = m; }); if (n >= 400) p = Math.floor(n / 100) * 100; return p; };
+const mileLine = n => { const m = MILES.find(x => x[0] === n); return m ? m[1] : n > 365 && n % 100 === 0 ? 'Every night still counts. Thank you for keeping it up.' : null; };
+function moonText(n) {
+  const i = levelIx(n);
+  if (i < 0) return ['Your moon', 'Breathe tonight and your moon appears. It grows with every night you breathe.'];
+  if (n === 30) return ['Full moon', 'A month of nights. The habit is yours now.'];
+  if (i >= LEVELS.length - 1) { const ml = mileLine(n), nx = nextMile(n), left = nx - n; return ml ? ['Night ' + n, ml] : ['Full moon · night ' + n, left + (left === 1 ? ' more night' : ' more nights') + ' to night ' + nx]; }
+  const left = LEVELS[i + 1][0] - n;
+  return [LEVELS[i][1] + ' · night ' + n, left + (left === 1 ? ' more night' : ' more nights') + ' to the ' + LEVELS[i + 1][1].toLowerCase()];
+}
+// the bar fills as the moon grows: night 1 of 30 is a sliver, night 30 is full (Leo 2026-12-14); after that it fills towards the next milestone
+function moonBar(n) { if (n <= 0) return 0; if (n <= 30) return Math.round(100 * n / 30); if (mileLine(n)) return 100; const lo = prevMile(n), hi = nextMile(n); return Math.round(100 * (n - lo) / (hi - lo)); }
+function renderV3(log) {
+  const n = Object.keys(log).length, hr = new Date().getHours();
+  document.getElementById('hello').textContent = hr >= 17 || hr < 4 ? 'Good evening' : hr < 12 ? 'Good morning' : 'Good afternoon';
+  document.getElementById('helloMoon').innerHTML = moonSVG(litOf(n), 34);
+  const q = quoteOfNight(dayIx());
+  document.getElementById('quote').innerHTML = `<div class="cap"><span class="mark">“</span>today's wisdom</div><q>${q[0]}</q><cite>${q[1]}</cite>`;
+  document.getElementById('moonIcon').innerHTML = moonSVG(litOf(n), 54);
+  const [a, b] = moonText(n); document.getElementById('moonName').textContent = a; document.getElementById('moonNext').textContent = b;
+  requestAnimationFrame(() => document.getElementById('moonBar').style.width = moonBar(n) + '%');
+  document.getElementById('tipCard').innerHTML = `<div class="bulb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></div><div><div class="cap">${hr >= 6 && hr < 17 ? 'tip for tonight' : 'tonight\'s tip'}</div><p>${TIPS[dayIx() % TIPS.length]}</p></div>`;
+}
+function openMoon() {
+  const n = Object.keys(store.get('log', {})).length, [a, b] = moonText(n);
+  document.getElementById('msMoon').innerHTML = moonSVG(litOf(n), 120);
+  document.getElementById('msName').textContent = a; document.getElementById('msText').textContent = b + (n ? '' : '');
+  document.getElementById('msLevels').innerHTML = LEVELS.map(([m, nm], j) => `<div class="${n >= m ? 'got' : 'not'}">${moonSVG(LIT[j], 30)}${nm}<span>${n >= m ? '✓' : m + (m === 1 ? ' night' : ' nights')}</span></div>`).join('');
+  document.getElementById('moonSheet').classList.add('on');
+}
+// after a finished session: the moon appears and grows a little (a bigger moment on a new level)
+function endMoon(before) {
+  const log = store.get('log', {}), n = Object.keys(log).length; if (!n) return;
+  const el = document.getElementById('endMoon'), newNight = before != null && n > before, up = newNight && levelIx(n) > levelIx(before), mile = newNight && n > 30 && !!mileLine(n);
+  const [a, b] = moonText(n), i = levelIx(n);
+  const t1 = up ? (n === 1 ? 'Your moon appeared · New moon' : 'Your moon grew · ' + LEVELS[i][1]) : a;
+  // the last 4 weeks, Sunday to Saturday like the week row on Home
+  const now = new Date(Date.now() - 6 * 3600e3), first = new Date(now); first.setDate(now.getDate() - now.getDay() - 21);
+  const grid = []; let cnt = 0;
+  for (let k = 0; k < 28; k++) { const d = new Date(first); d.setDate(first.getDate() + k); const key = ymd(d), fut = d > now, done = !!log[key] && !fut; if (done) cnt++; grid.push({ fut, done, today: key === ymd(now) }); }
+  const cntLine = (cnt === 1 ? '1 night' : cnt + ' nights') + ' in these 4 weeks';
+  el.innerHTML = moonSVG(litOf(n), up || mile ? 130 : 104) + `<div class="t1">${t1}</div><div class="t2">${b}</div>`
+    + `<div class="bar"><i style="width:${moonBar(n)}%"></i></div>`
+    + `<div class="month">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(x => `<span>${x}</span>`).join('')}${grid.map(g => `<i class="${g.fut ? 'f' : ''}${g.done ? ' d' : ''}${g.today ? ' t' : ''}"></i>`).join('')}</div><div class="t2">${cntLine}</div>`;
+  document.getElementById('practice').classList.add('shown');
+  el.className = 'on';
+  // a line from Leo's own quote list about practice and patience (nothing added that he didn't pick)
+  const q = KEEP[(n - 1) % KEEP.length];
+  SHARE = { n, t1: up || mile ? (mile ? a : LEVELS[i][1] + ' · night ' + n) : a, t2: b, cntLine, grid, streak: streakNow(log), q };
+  setTimeout(() => { if (!run) return; document.getElementById('endQuote').innerHTML = `<div class="eq">“${q[0]}”<cite>${q[1]}</cite></div><button class="sharebtn" onclick="shareProgress()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share your progress</button>`; }, 1200);
+  if ((up || mile) && ac && opt().bowl) setTimeout(() => bowl(220), 300);
+}
+// ---------- share your progress (Leo 2026-12-14): a Stories-size picture, then the phone's own share sheet ----------
+let SHARE = null;
+// after the screen fades to black, a tap brings the end screen back
+document.getElementById('practice').addEventListener('click', () => { const d = document.getElementById('dimmer'); if (d.classList.contains('sleep')) d.classList.remove('sleep'); });
+function wrapText(ctx, text, maxW) { const words = text.split(' '), lines = []; let line = ''; words.forEach(w => { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }); if (line) lines.push(line); return lines; }
+async function makeShareImage() {
+  const S = SHARE, W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+  try { await Promise.all(['300 40px Manrope', '400 40px Manrope', '500 40px Manrope'].map(f => document.fonts.load(f))); } catch (e) {}
+  const F = (w, px) => `${w} ${px}px Manrope, Inter, -apple-system, sans-serif`;
+  let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#111B36'); g.addColorStop(.55, '#0A1020'); g.addColorStop(1, '#060A14'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  g = x.createRadialGradient(W / 2, 560, 40, W / 2, 560, 700); g.addColorStop(0, 'rgba(201,214,242,.16)'); g.addColorStop(1, 'rgba(201,214,242,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 90; k++) { x.fillStyle = `rgba(244,241,236,${(.15 + rnd() * .5).toFixed(2)})`; x.beginPath(); x.arc(rnd() * W, rnd() * H * .75, .8 + rnd() * 1.8, 0, 7); x.fill(); }
+  x.textAlign = 'center';
+  x.fillStyle = '#F7E3B0'; x.font = F(500, 30); if ('letterSpacing' in x) x.letterSpacing = '8px'; x.fillText('SLEEP SWITCH', W / 2, 190); if ('letterSpacing' in x) x.letterSpacing = '0px';
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(moonSVG(litOf(S.n), 560).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+  await new Promise(r => { img.onload = r; img.onerror = r; }); x.drawImage(img, (W - 560) / 2, 250, 560, 560);
+  x.fillStyle = '#F7E3B0'; x.font = F(400, 62); x.fillText(S.t1, W / 2, 900);
+  x.fillStyle = 'rgba(244,241,236,.62)'; x.font = F(300, 36); wrapText(x, S.t2, 860).forEach((l, k) => x.fillText(l, W / 2, 965 + k * 48));
+  if (S.streak >= 2 && !/^Night /.test(S.t1)) { x.fillStyle = '#F4F1EC'; x.font = F(400, 40); x.fillText('Night ' + S.streak + ' in a row', W / 2, 1080); }
+  const gx = 270, gw = 540, gy = 1150, cw = gw / 6;
+  x.font = F(400, 24); x.fillStyle = 'rgba(244,241,236,.5)'; ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach((d, k) => x.fillText(d, gx + k * cw, gy));
+  S.grid.forEach((c, k) => { const cx = gx + (k % 7) * cw, cy = gy + 50 + Math.floor(k / 7) * 52; if (c.fut) return; x.beginPath(); x.arc(cx, cy, c.done ? 14 : 6, 0, 7); x.fillStyle = c.done ? '#F7E3B0' : 'rgba(244,241,236,.16)'; x.fill(); if (c.today) { x.beginPath(); x.arc(cx, cy, 22, 0, 7); x.strokeStyle = 'rgba(247,227,176,.45)'; x.lineWidth = 4; x.stroke(); } });
+  x.fillStyle = 'rgba(244,241,236,.62)'; x.font = F(300, 32); x.fillText(S.cntLine, W / 2, gy + 290);
+  x.font = F(300, 40); const ql = wrapText(x, '“' + S.q[0] + '”', 780), qh = 70 + ql.length * 54 + 60, qy = 1500;
+  x.fillStyle = 'rgba(247,227,176,.09)'; x.strokeStyle = 'rgba(247,227,176,.25)'; x.lineWidth = 2; x.beginPath(); x.roundRect ? x.roundRect(110, qy, W - 220, qh, 40) : x.rect(110, qy, W - 220, qh); x.fill(); x.stroke();
+  x.fillStyle = '#F4F1EC'; ql.forEach((l, k) => x.fillText(l, W / 2, qy + 80 + k * 54));
+  x.fillStyle = 'rgba(244,241,236,.55)'; x.font = F(500, 24); if ('letterSpacing' in x) x.letterSpacing = '4px'; x.fillText(S.q[1].toUpperCase(), W / 2, qy + 80 + ql.length * 54 + 14); if ('letterSpacing' in x) x.letterSpacing = '0px';
+  x.fillStyle = 'rgba(244,241,236,.7)'; x.font = F(300, 32); x.fillText('Free breathing app for sleep', W / 2, 1810);
+  x.fillStyle = '#F7E3B0'; x.font = F(500, 40); x.fillText('byleo.org', W / 2, 1866);
+  return new Promise(r => cv.toBlob(r, 'image/png'));
+}
+async function shareProgress() {
+  if (run) clearTimeout(run.fade); document.getElementById('dimmer').classList.remove('sleep');
+  if (!SHARE) return;
+  const blob = await makeShareImage(), file = new File([blob], 'sleep-switch-progress.png', { type: 'image/png' });
+  const text = 'I\'ve been breathing my way to sleep with Sleep Switch. It\'s free: byleo.org';
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text }); } catch (e) {} return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'sleep-switch-progress.png'; document.body.appendChild(a); a.click(); a.remove();
+}
+const KEEP = [
+  ['Do your practice and all is coming.', 'K. Pattabhi Jois'],
+  ['The restless mind can be steadied by practice and by letting go.', 'Bhagavad Gita 6.35'],
+  ['Adopt the pace of nature: her secret is patience.', 'Ralph Waldo Emerson'],
+  ['Smile, breathe and go slowly.', 'Thich Nhat Hanh'],
+  ['Take rest; a field that has rested gives a bountiful crop.', 'Ovid'],
+  ['Patience is the key to joy.', 'Rumi'],
+  ['Do you have the patience to wait till your mud settles and the water is clear?', 'Tao Te Ching 15 · tr. Stephen Mitchell']
+];
+// ---------- welcome + the 3-question check ----------
+const ans = {};
+// v4 (Leo 2026-12-14): the three practices are steps from gentle to deep. Experience picks the step, a busy mind goes one step deeper
+// v4.1 (Leo 2026-12-14): answers as cards with an icon, in the new design
+const QIC = {"seed": "<path d=\"M12 20v-8\"/><path d=\"M12 12c0-4 3-6 7-6 0 4-3 6-7 6z\"/><path d=\"M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z\"/>", "half": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 1 0 16z\" fill=\"currentColor\" stroke=\"none\"/>", "full": "<circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"currentColor\" stroke=\"none\" opacity=\".9\"/>", "wave": "<path d=\"M3 10c2-3 4-3 6 0s4 3 6 0 4-3 6 0\"/><path d=\"M3 16c2-3 4-3 6 0s4 3 6 0 4-3 6 0\" opacity=\".5\"/>", "mind": "<path d=\"M12 4a7 7 0 1 0 7 7\"/><path d=\"M12 8a3 3 0 1 0 3 3\"/><path d=\"M19 4v4h-4\"/>", "q": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7\"/><circle cx=\"12\" cy=\"17\" r=\".6\" fill=\"currentColor\"/>"};
+const Q1 = [[0, 'No, I\'m new to this', 'that\'s fine, it\'s easy to start', 'seed'], [1, 'A little', 'I\'ve tried a few', 'half'], [2, 'Yes, regularly', 'it\'s part of my routine', 'full']];
+const Q2 = [[0, 'A bit restless', 'I just can\'t drop off', 'wave'], [1, 'My thoughts won\'t stop', 'replaying the day, planning tomorrow', 'mind'], [0, 'I\'m not sure', '', 'q']];
+const Q3 = [[3, 'About 3 minutes', 'a quick reset', '3'], [5, 'About 5 minutes', 'enough to feel the shift', '5'], [10, '10 minutes or more', 'let it carry you into sleep', '10+']];
+function opts(id, list, key, next) { document.getElementById(id).innerHTML = list.map((o, i) => `<button class="ans" onclick="ans.${key}=${i};this.classList.add('sel');setTimeout(()=>${next},220)"><i>${QIC[o[3]] ? `<svg viewBox="0 0 24 24">${QIC[o[3]]}</svg>` : `<b>${o[3]}</b>`}</i><span>${o[1]}${o[2] ? `<small>${o[2]}</small>` : ''}</span><em><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></em></button>`).join(''); }
+function wGo(i) { document.querySelectorAll('.wstep').forEach((s, j) => s.classList.toggle('on', j === i)); document.getElementById('welcome').scrollTop = 0; if (i === 4) wResult(); }
+function openWelcome(i) { opts('q1', Q1, 'a', 'wGo(2)'); opts('q2', Q2, 'b', 'wGo(3)'); opts('q3', Q3, 'c', 'wGo(4)'); document.getElementById('welcome').classList.add('on'); wGo(i || 0); }
+function closeWelcome() { store.set('seen', 1); document.getElementById('welcome').classList.remove('on'); show('home'); }
+function planFrom() {
+  const exp = Q1[ans.a ?? 0][0], step = Math.min(2, exp + Q2[ans.b ?? 0][0]), mins = Q3[ans.c ?? 1][0], k = KEYS[step], p = P[k];
+  let d;
+  if (k === 'b478') d = p.durs.findIndex(x => x.r === (exp === 2 && mins >= 5 ? 8 : 4));
+  else d = p.durs.findIndex(x => x.m === mins);
+  return { k, d, mins, exp };
+}
+function wResult() {
+  const r = planFrom(), p = P[r.k], d = p.durs[r.d];
+  const why = { coherent: 'Even breaths in and out, the foundation of this mini-course. Your heart settles into a slow, steady rhythm. When it feels easy, try step 2.', b48: 'One step deeper: a breath out twice as long as the breath in, and every long breath out slows your heart a little more.', b478: 'The deepest of the three. The hold settles you, and counting 4-7-8 gives a busy mind one simple job, so the thoughts go quiet.' }[r.k];
+  const first = r.exp === 0 ? ' First time? Just follow the light.' : '';
+  // Leo 2026-12-14: 4-7-8 stays short even with more time; suggest carrying on with 4-8
+  const more = r.k === 'b478' && r.mins >= 5 ? ` 4-7-8 is meant to be short, about ${durLabel(d) === '8 rounds' ? '2½' : '1½'} minutes. Have more time? Carry on with 4-8 afterwards.` : '';
+  const wr = document.getElementById('wres');
+  wr.style.background = `radial-gradient(120% 90% at 50% 0%, ${p.hue[0]} 0%, ${p.hue[1]} 45%, ${TH.card} 100%)`;
+  wr.innerHTML = `<svg viewBox="0 0 400 400">${shapeBase(p, 'rgba(255,255,255,.8)', 2)}${carDot(p)}</svg><div class="cap" style="color:rgba(244,241,236,.75)">${p.tag} of 3</div><h3>${p.name}</h3><div class="meta">${p.short} · ${durLabel(d)}</div>`;
+  wr.classList.add('live');
+  const photo = document.querySelector('.leocard img');
+  document.getElementById('wwhy').innerHTML = `${photo ? `<img src="${photo.src}" alt="">` : ''}<p><b>I'd start with ${p.name}.</b> ${why}${first}${more}</p>`;
+}
+// v4: "See all three" keeps the result as tonight's practice, so Home shows it
+function wKeep() { const r = planFrom(); store.set('plan', { k: r.k, d: r.d }); try { localStorage.removeItem('sb.last'); } catch (e) {} sel[r.k] = r.d; closeWelcome(); }
+function wBegin() { const r = planFrom(); store.set('plan', { k: r.k, d: r.d }); store.set('seen', 1); try { localStorage.removeItem('sb.last'); } catch (e) {} document.getElementById('welcome').classList.remove('on'); sel[r.k] = r.d; openSetup(r.k); }
+
+applyPace();
 renderHome(); renderReset(); renderInstall(); requestAnimationFrame(frame);
+document.getElementById('tabLeo').src = document.querySelector('.leocard img').src;
+// v4 (Leo 2026-12-14): the app opens straight on Home. The test is offered there, never forced. ?welcome=1 or ?test=1 opens it (for testing)
+{ const q = new URLSearchParams(location.search); if (q.has('welcome') || q.has('test')) openWelcome(1); }
 // deep links: #setup-b478 opens a practice, #play-coherent starts it (also used for preview images)
 const hs = location.hash.slice(1);
 if (hs.startsWith('setup-') && P[hs.slice(6)]) openSetup(hs.slice(6));
