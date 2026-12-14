@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Sleep Switch">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon2-192.png">
+<link rel="icon" href="icon2-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -130,6 +130,11 @@
   .res { margin-top: 14px; position: relative; z-index: 2; display: grid; gap: 8px; }
   .res div { padding: 12px 16px; border-radius: 16px; background: rgba(255,255,255,.05); font-size: 12.5px; line-height: 1.45; color: rgba(244,241,236,.78); text-align: left; }
   .res b { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-bottom: 3px; }
+  .pace { position: relative; z-index: 2; display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 10px; padding: 10px 12px 10px 16px; border-radius: 16px; background: #0A1020; border: 1px solid var(--faint); font-size: 13.5px; }
+  .pace small { display: block; font-size: 11px; color: var(--mute); margin-top: 2px; line-height: 1.35; }
+  .seg2 { flex: none; display: flex; padding: 3px; border-radius: 30px; background: rgba(255,255,255,.06); }
+  .seg2 button { padding: 7px 12px; border-radius: 30px; font-size: 12.5px; color: var(--mute); }
+  .seg2 button.on { background: #F7E3B0; color: #0A1020; font-weight: 600; }
   .warn { display: none; margin-top: 12px; padding: 11px 14px; border-radius: 14px; background: rgba(247,227,176,.08); border: 1px dashed rgba(247,227,176,.4); font-size: 12.5px; line-height: 1.45; color: rgba(244,241,236,.85); position: relative; z-index: 2; }
   .warn.on { display: block; }
   .warn b { color: #F7E3B0; font-weight: 500; }
@@ -178,6 +183,7 @@
   /* v4 (Leo 2026-12-14): a quiet tip at the bottom of the 4-7-8 practice, for people who skipped How to do it */
   #ptip { position: fixed; left: 24px; right: 24px; bottom: calc(env(safe-area-inset-bottom) + 22px); z-index: 2; text-align: center; font-size: 12.5px; line-height: 1.45; color: rgba(244,241,236,.5); transition: opacity .8s; }
   #practice.ended #ptip { opacity: 0; }
+  #ptip button { display: block; margin: 8px auto 0; padding: 7px 14px; border-radius: 30px; border: 1px solid rgba(247,227,176,.5); color: #F7E3B0; font-size: 12.5px; }
   #msg { font-size: 13px; color: var(--fg); min-height: 20px; margin-top: 22px; letter-spacing: .02em; position: relative; z-index: 2; }
   #dimmer { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 1s; z-index: 20; }
   #dimmer.on { opacity: .6; }
@@ -315,6 +321,7 @@
   .wany p { margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.85); }
   .wany b { color: #F7E3B0; font-weight: 500; }
   /* moon sheet + level up */
+  .msnote { margin: 14px 4px 0; font-size: 12px; line-height: 1.45; color: var(--mute); text-align: center; }
   .levels div { display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--faint); font-size: 15px; }
   .levels div span { margin-left: auto; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
   .levels div.got { color: var(--fg); } .levels div.not { color: rgba(244,241,236,.4); }
@@ -372,7 +379,7 @@
   .leocard .story { margin-top: 14px; }
   .leocard .sign { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--faint); }
   .leocard .sign span { display: block; font-size: 15px; color: rgba(244,241,236,.85); }
-  .leocard .sign b { display: block; margin-top: 2px; font-family: Georgia, serif; font-style: italic; font-weight: 400; font-size: 24px; color: #F7E3B0; }
+  .leocard .sign b { display: block; margin-top: 2px; font-weight: 500; font-size: 15px; color: #F7E3B0; }
   .leocard .story p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; color: rgba(244,241,236,.85); }
   .leocard .story p:last-child { margin: 0; color: var(--fg); }
   .reasons { margin: 8px 0 22px; }
@@ -404,14 +411,14 @@
       <div class="cap">sleep switch</div>
       <h2><span class="n">3</span> breaths to switch into sleep</h2>
       <p class="lead">Simple yet powerful, from gentle to deep. All backed by research.</p>
-      <p><b class="t">Just 5 minutes a night.</b> Each one works on its own. Together they make a short sleep course.</p>
+      <p><b class="t">Just 5 minutes a night.</b> Each one works on its own. Together they make a sleep mini-course.</p>
       <button class="go" onclick="openWelcome(1)">New here? Start with step 1, or <u>take the 20&#8209;second test ›</u></button>
     </div>
     <div class="car" id="car"></div>
     <div class="cdots" id="chips"></div>
     <button class="testlink" id="testlink" onclick="openWelcome(1)">Not sure which one? <u>Take the 20&#8209;second test</u> ›</button>
     <div class="quote" id="quote"></div>
-    <div class="cap" style="margin-bottom:4px">your sleep course</div>
+    <div class="cap" style="margin-bottom:4px">your sleep mini-course</div>
     <div class="list3" id="menu"></div>
     <button class="moonrow" onclick="openMoon()"><span id="moonIcon" style="margin:0;flex:none"></span><div style="flex:1"><b id="moonName"></b><span id="moonNext"></span><div class="bar"><i id="moonBar" style="width:0"></i></div></div></button>
     <div class="tipcard" id="tipCard"></div>
@@ -440,7 +447,7 @@
       <svg class="mark" width="58" height="58" viewBox="0 0 400 400"><circle cx="200" cy="200" r="150" fill="none" stroke="rgba(244,241,236,.45)" stroke-width="3"/><g><circle cx="200" cy="50" r="34" fill="#F7E3B0" opacity=".14"/><circle cx="200" cy="50" r="12" fill="#F7E3B0"/><animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="11s" repeatCount="indefinite"/></g></svg>
       <h2>Sleep Switch</h2>
       <p class="lead">Three simple yet powerful breaths that <b class="t">switch your body into sleep</b>.</p>
-      <p>From gentle to deep, each one backed by research, and <b class="t">5 minutes a night</b> is enough to feel it. Take them step by step like a short course, or pick the one you need tonight. Free, for everyone.</p>
+      <p>From gentle to deep, each one backed by research, and <b class="t">5 minutes a night</b> is enough to feel it. Take them step by step like a mini-course, or pick the one you need tonight. Free, for everyone.</p>
     </div>
     <div class="cap" style="margin:6px 2px 10px">how to use it</div>
     <div class="howto">
@@ -481,6 +488,7 @@
     <button onclick="openPick('time')"><span><svg class="ti" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Duration</span><b id="tTime"></b></button>
     <button onclick="openPick('sound')"><span><svg class="ti" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Sound</span><b id="tSound"></b></button>
   </div>
+  <div class="pace" id="sPace"><span>Count<small>Faster keeps the same 4-7-8 pattern with a shorter hold</small></span><div class="seg2"><button id="pNorm" onclick="setPace(false);tiles()">Normal</button><button id="pFast" onclick="setPace(true);tiles()">Faster</button></div></div>
   <div class="warn" id="sWarn"></div>
   <div class="sdesc night"><div class="pic" id="sPicN"><div class="cap"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="#F7E3B0"/></svg>at night</div></div><p id="sWhen"></p></div>
   <div class="sdesc day"><div class="pic" id="sPicD"><div class="cap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FBE2B4" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#FBE2B4" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>by day</div></div><p id="sDay"></p></div>
@@ -560,6 +568,7 @@
 <div class="sheet" id="moonSheet" onclick="if(event.target===this)this.classList.remove('on')">
   <div class="in"><div style="text-align:center" id="msMoon"></div><h3 style="text-align:center;margin-bottom:4px" id="msName"></h3><p style="text-align:center;font-size:13.5px;color:var(--mute);margin:0 0 16px;line-height:1.5" id="msText"></p>
     <div class="levels" id="msLevels"></div>
+    <p class="msnote">This moon grows with your practice. It doesn't follow the real moon in the sky.</p>
     <button class="startb" onclick="document.getElementById('moonSheet').classList.remove('on')">Close</button></div>
 </div>
 <!-- Leo 2026-12-11: Home = start screen; Breathe = the technique you breathed last -->
@@ -581,11 +590,11 @@ const P = {
     warn: '<b>Longer than most studies.</b> Research usually uses 10–20 minutes. Many people enjoy longer sessions. It\'s your choice and your own responsibility. Stop and breathe normally if you feel dizzy.',
     phases: [ { k: 'in', s: 5.5, hint: 'slowly through your nose' }, { k: 'out', s: 5.5, hint: 'softly through your nose' } ],
     about: 'Also called resonance breathing. At about 5½ breaths a minute your heart and your breath settle into one smooth, even rhythm. It is one of the most studied slow-breathing paces.',
-    how: ['Breathe in through your nose for 5.5 seconds.', 'Breathe out through your nose for 5.5 seconds.', 'Follow the light for a few rounds.', 'Once you have the rhythm, tap dim, put the phone down, close your eyes and follow the sound.'],
+    how: ['If you\'re lying down, lie on your back, arms and legs a little apart, palms facing up.', 'Breathe in through your nose for 5.5 seconds.', 'Breathe out through your nose for 5.5 seconds.', 'Follow the light for a few rounds.', 'Once you have the rhythm, tap dim, put the phone down, close your eyes and follow the sound.'],
     tip: 'Breathe low into your belly, quiet and soft. No holds, nothing forced.'
   },
   b48: {
-    pic: ['img/mountains.jpg', 'img/morning-hills.jpg'], name: '4-8 Breathing', menu: '4-8', short: '4 · 8', tag: 'step 2', shape: 'circle', hue: ['#5FA8B8', '#1E4A66'], tagc: '#8FD0DC',
+    pic: ['img/mountains.jpg', 'img/morning-hills.jpg'], name: '4-8 Breathing', menu: '4-8', short: '4 · 8', tag: 'step 2', shape: 'wave', hue: ['#5FA8B8', '#1E4A66'], tagc: '#8FD0DC',
     hook: 'Your body already knows this one: the long breath out you let go when you finally sink into bed.',
     day: 'When stress builds up, a few long breaths out <mark>take the edge off fast</mark>. Use it before a hard conversation, after a tense meeting, or any time you need to calm down. One to three minutes is often enough.',
     desc: '<b>4-8 breathing</b> builds on the even breath: in through your nose for 4, then a slow breath out through your nose for 8, twice as long. <mark>Your heart slows a little every time you breathe out</mark>, so a longer breath out brings more calm with every breath, and a tense body starts to let go. Start with <b>5 minutes a night</b>. If 8 counts feel too long at first, breathe out for as long as is comfortable and simply rest until the next breath in. It gets easier within a few nights. Want a longer session? Choose a longer duration, put the phone down and drift off.',
@@ -595,7 +604,7 @@ const P = {
     when: 'A short breath in and a breath out twice as long. Deeper: every long breath out slows your heart and helps your body let go.',
     phases: [ { k: 'in', s: 4, hint: 'gently through your nose' }, { k: 'out', s: 8, hint: 'slowly through your nose, let it all go' } ],
     about: 'Your heart slows a little every time you breathe out. Make the breath out twice as long as the breath in, and you get more of that calm with every breath.',
-    how: ['Breathe in through your nose for 4.', 'Breathe out slowly through your nose for 8.', 'Follow the light for a few rounds.', 'Once you have the rhythm, tap dim, put the phone down, close your eyes and follow the sound.'],
+    how: ['If you\'re lying down, lie on your back, arms and legs a little apart, palms facing up.', 'Breathe in through your nose for 4.', 'Breathe out slowly through your nose for 8.', 'Follow the light for a few rounds.', 'Once you have the rhythm, tap dim, put the phone down, close your eyes and follow the sound.'],
     tip: 'If 8 counts feel too long at first, breathe out for as long as is comfortable and rest until the next breath in. It gets easier within a few nights.'
   },
   b478: {
@@ -609,8 +618,8 @@ const P = {
     when: 'Breathe in, hold, then a long breath out. The deepest of the three: the hold and the counting quieten a busy mind.',
     phases: [ { k: 'in', s: 4, hint: 'quietly through your nose' }, { k: 'hold', s: 7, hint: 'lips closed, no strain' }, { k: 'out', s: 8, hint: 'slowly through your mouth' } ],
     about: 'Created by Dr Andrew Weil from yoga breathing. The hold lets the breath settle, the long breath out through the mouth slows you down, and the counting gives a busy mind one simple job.',
-    how: ['Breathe in quietly through your nose for 4.', 'Hold your breath for 7, no strain.', 'Breathe out slowly through your mouth for 8, with a soft whoosh.', 'Once you have the rhythm, tap dim, put the phone down, close your eyes and follow the sound.'],
-    tip: '4 rounds at a time for the first month, then up to 8. If holding for 7 feels too long, simply count faster and keep the same 4-7-8 pattern.'
+    how: ['If you\'re lying down, lie on your back, arms and legs a little apart, palms facing up.', 'Breathe in quietly through your nose for 4.', 'Hold your breath for 7, no strain.', 'Breathe out slowly through your mouth for 8, with a soft whoosh.', 'Once you have the rhythm, tap dim, put the phone down, close your eyes and follow the sound.'],
+    tip: '4 rounds at a time for the first month, then up to 8. If holding for 7 feels too long, switch to the faster count: the same 4-7-8 pattern with a shorter hold.'
   }
 };
 const KEYS = Object.keys(P);
@@ -640,6 +649,10 @@ const sel = {}; // chosen duration index per practice
 const opt = () => ({ breath: true, bowl: soundIx === 0 });
 const durOf = k => P[k].durs[sel[k] ?? P[k].def];
 const durLabel = d => d.r ? `${d.r} rounds` : `${d.m} min`;
+// v4 (Leo 2026-12-14): 4-7-8 can run at a faster count. Same 4-7-8 pattern, each count shorter, so the hold is easier.
+const PACE478 = 0.7;
+function applyPace() { const f = store.get('pace', 1) === 'fast' ? PACE478 : 1; [4, 7, 8].forEach((c, i) => { P.b478.phases[i].c = c; P.b478.phases[i].s = c * f; }); }
+function setPace(fast) { store.set('pace', fast ? 'fast' : 1); applyPace(); }
 const durSecs = (k, d) => d.r ? d.r * P[k].phases.reduce((a, q) => a + q.s, 0) : d.m * 60;
 
 // ---------- tiny per-device memory (streak, last practice) ----------
@@ -695,7 +708,8 @@ function renderCar(log) {
 function carDot(t) {
   const dur = t.phases.reduce((a, q) => a + q.s, 0);
   let path, extra = '';
-  if (t.shape === 'circle') path = `M ${C.x} ${C.y + C.r} A ${C.r} ${C.r} 0 0 1 ${C.x} ${C.y - C.r} A ${C.r} ${C.r} 0 0 1 ${C.x} ${C.y + C.r}`;
+  if (t.shape === 'wave') { path = WAVE_D; extra = ` keyPoints="0;${(WLA.L / (WLA.L + WLB.L)).toFixed(4)};1" keyTimes="0;${(t.phases[0].s / dur).toFixed(4)};1" calcMode="linear"`; }
+  else if (t.shape === 'circle') path = `M ${C.x} ${C.y + C.r} A ${C.r} ${C.r} 0 0 1 ${C.x} ${C.y - C.r} A ${C.r} ${C.r} 0 0 1 ${C.x} ${C.y + C.r}`;
   else {
     const { A, B, V } = TRI, d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), l1 = d(V, A), l2 = d(A, B), l3 = d(B, V), L = l1 + l2 + l3;
     path = `M ${V[0]} ${V[1]} L ${A[0]} ${A[1]} L ${B[0]} ${B[1]} Z`;
@@ -723,7 +737,7 @@ function renderInstall() {
     : isIOS ? '<div class="how">Tap Share <svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> then <b>Add to Home Screen</b></div>'
     : android ? '<div class="how">Tap menu <b>⋮</b> then <b>Install app</b></div>'
     : '<div class="how">iPhone: Share → <b>Add to Home Screen</b> · Android: ⋮ → <b>Install app</b></div>';
-  el.innerHTML = '<img src="icon-192.png" alt=""><div><b>Add Sleep Switch to your home screen</b><span>One tap at night, works offline, your progress stays saved.</span>' + how + '</div>';
+  el.innerHTML = '<img src="icon2-192.png" alt=""><div><b>Add Sleep Switch to your home screen</b><span>One tap at night, works offline, your progress stays saved.</span>' + how + '</div>';
 }
 
 // ---------- screens ----------
@@ -790,6 +804,8 @@ function openInfo() {
 function closeInfo() { document.getElementById('info').classList.remove('on'); }
 function closePick() { document.getElementById('pick').classList.remove('on'); }
 function tiles() {
+  const fast = store.get('pace', 1) === 'fast'; document.getElementById('sPace').style.display = cur === 'b478' ? 'flex' : 'none';
+  document.getElementById('pNorm').classList.toggle('on', !fast); document.getElementById('pFast').classList.toggle('on', fast);
   const p = P[cur], d = durOf(cur);
   document.getElementById('tTech').textContent = p.short;
   document.getElementById('tTime').textContent = durLabel(d);
@@ -802,12 +818,25 @@ function tiles() {
 // ---------- geometry ----------
 const C = { x: 200, y: 200, r: 150 };
 const TRI = { A: [62, 100], B: [338, 100], V: [200, 339] };
+// v4 (Leo 2026-12-14): 4-8 follows a wave: a short rise for the breath in, a long gentle slope for the breath out
+const WAVE = { a: [[14, 320], [60, 320], [82, 70], [138, 70]], b: [[138, 70], [232, 70], [300, 320], [386, 320]] }; // rise = 1/3 of the width, slope = 2/3: you see 4 and 8
+const WAVE_D = 'M 14 320 C 60 320 82 70 138 70 C 232 70 300 320 386 320';
+function bez(P, t) { const u = 1 - t; return [0, 1].map(k => u * u * u * P[0][k] + 3 * u * u * t * P[1][k] + 3 * u * t * t * P[2][k] + t * t * t * P[3][k]); }
+function bezLut(P) { const pts = [], len = [0]; for (let i = 0; i <= 80; i++) { pts.push(bez(P, i / 80)); if (i) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); } return { pts, len, L: len[80] }; }
+function lutAt(T, f) { const d = Math.max(0, Math.min(1, f)) * T.L; let i = 1; while (i < 80 && T.len[i] < d) i++; const k = (d - T.len[i - 1]) / ((T.len[i] - T.len[i - 1]) || 1), a = T.pts[i - 1], b = T.pts[i]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; }
+const WLA = bezLut(WAVE.a), WLB = bezLut(WAVE.b);
 function shapeBase(p, col, w) {
+  if (p.shape === 'wave') return `<path d="${WAVE_D}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
   if (p.shape === 'circle') return `<circle cx="${C.x}" cy="${C.y}" r="${C.r}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
   return `<path d="M ${TRI.A} L ${TRI.B} L ${TRI.V} Z" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
 }
 function pathGeom(p) {
   const total = p.phases.reduce((a, q) => a + q.s, 0);
+  if (p.shape === 'wave') {
+    const sIn = p.phases[0].s;
+    const at = u => { const t = u * total; return t <= sIn ? lutAt(WLA, t / sIn) : lutAt(WLB, (t - sIn) / (total - sIn)); };
+    return { total, at, trail: u => { if (u < 0.002) return ''; const t = u * total, pts = []; if (t <= sIn) { const f = t / sIn; WLA.pts.forEach((q, i) => { if (WLA.len[i] <= f * WLA.L) pts.push(q); }); } else { pts.push(...WLA.pts); const f = (t - sIn) / (total - sIn); WLB.pts.forEach((q, i) => { if (WLB.len[i] <= f * WLB.L) pts.push(q); }); } pts.push(at(u)); return 'M ' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L '); } };
+  }
   if (p.shape === 'circle') {
     const at = u => { const a = u * 6.2832; return [C.x - C.r * Math.sin(a), C.y + C.r * Math.cos(a)]; };
     return { total, at, trail: u => { if (u < 0.002) return ''; const e = at(Math.min(u, 0.9995)), m = at(Math.min(u, 0.5)); let d = `M ${C.x} ${C.y + C.r} A ${C.r} ${C.r} 0 0 1 ${m[0].toFixed(1)} ${m[1].toFixed(1)}`; if (u > 0.5) d += ` A ${C.r} ${C.r} 0 0 1 ${e[0].toFixed(1)} ${e[1].toFixed(1)}`; return d; } };
@@ -858,11 +887,12 @@ async function start() {
   store.set('last', cur);
   document.getElementById('pGlow').style.background = `radial-gradient(100% 60% at 50% 30%, ${p.hue[1]}88 0%, ${TH.bg} 70%)`;
   document.getElementById('shapeP').innerHTML = `<defs><radialGradient id="halo"><stop offset="0" stop-color="${p.hue[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${p.hue[0]}" stop-opacity="0"/></radialGradient></defs>${shapeBase(p, 'rgba(255,255,255,.16)', 1.5)}<path id="trail" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle id="halo1" r="44" fill="url(#halo)"/><circle id="ballc" r="9" fill="${TH.dot}"/>`;
-  document.getElementById('msg').textContent = ''; const em = document.getElementById('endMoon'); em.className = ''; em.innerHTML = ''; document.getElementById('endQuote').innerHTML = ''; document.getElementById('practice').classList.remove('ended', 'shown'); const pt = document.getElementById('ptip'); pt.textContent = PTIP[cur] || ''; pt.style.opacity = 1;
+  document.getElementById('msg').textContent = ''; const em = document.getElementById('endMoon'); em.className = ''; em.innerHTML = ''; document.getElementById('endQuote').innerHTML = ''; document.getElementById('practice').classList.remove('ended', 'shown'); const pt = document.getElementById('ptip'); pt.innerHTML = cur === 'b478' ? (store.get('pace', 1) === 'fast' ? 'Faster count: the same 4-7-8 pattern with a shorter hold.' : 'If holding for 7 feels too long, switch to a faster count. Same 4-7-8 pattern, shorter hold.<button onclick="fasterNow()">Faster count</button>') : (PTIP[cur] || ''); pt.style.opacity = 1; pt.style.pointerEvents = '';
   show('practice');
 }
 // quiet tips at the bottom of the practice, first rounds only (Leo 2026-12-14)
-const PTIP = { coherent: 'Breathe low into your belly, quiet and soft. No holds, nothing forced.', b48: 'If breathing out for 8 feels too long, breathe out as long as is comfortable and rest until the next breath in.', b478: 'If holding for 7 feels too long, simply count faster and keep the same 4-7-8 pattern.' };
+function fasterNow() { setPace(true); tiles(); start(); } // restarts the session at the faster count
+const PTIP = { coherent: 'Breathe low into your belly, quiet and soft. No holds, nothing forced.', b48: 'If breathing out for 8 feels too long, breathe out as long as is comfortable and rest until the next breath in.', b478: 'If holding for 7 feels too long, close your eyes and do the same 4-7-8 pattern on your own, at a faster count.' };
 function logSession(minutes) { const log = store.get('log', {}); const k = nightOf(new Date()); log[k] = { n: (log[k]?.n || 0) + 1, m: (log[k]?.m || 0) + minutes }; store.set('log', log); }
 function stop() {
   if (run && !run.done) { const el = (performance.now() - run.t0) / 1000; if (el > 60) logSession(el / 60); }
@@ -897,14 +927,15 @@ function frame(now) {
       const lvl = ph.k === 'in' ? ease(f) : ph.k === 'hold' ? 1 : 1 - ease(f);
       skyLevel(lvl);
       W.textContent = WORD[ph.k];
-      N.textContent = left > Math.floor(ph.s) ? Math.floor(ph.s) : Math.max(1, Math.ceil(left - 1e-6));
+      const cnt = ph.c || ph.s, per = ph.s / cnt, ul = left / per; // counts, not seconds (the faster 4-7-8 still counts 4, 7, 8)
+      N.textContent = ul > Math.floor(cnt) ? Math.floor(cnt) : Math.max(1, Math.ceil(ul - 1e-6));
       H.textContent = ph.hint;
       L.textContent = rounds > 12 ? fmt(rounds * g.total - el) + ' left' : (round + 1) + ' / ' + rounds + ' · ' + fmt(rounds * g.total - el); // long sessions: just the time, no "1 / 300"
       const u = t / g.total; const [bx, by] = g.at(u); setBall(bx, by);
       document.getElementById('trail').setAttribute('d', g.trail(u));
-      if (round >= 1) document.getElementById('ptip').style.opacity = 0; // the tip is for the first round only (Leo 2026-12-14)
+      if (round >= 1) { const pt = document.getElementById('ptip'); pt.style.opacity = 0; pt.style.pointerEvents = 'none'; } // the tip is for the first round only (Leo 2026-12-14)
       const half = Math.floor(rounds / 2);
-      document.getElementById('msg').textContent = rounds >= 6 && round === half ? 'halfway there' : round === 1 && t < 5 ? 'got the rhythm? put the phone down, close your eyes, follow the sound' : '';
+      document.getElementById('msg').textContent = rounds >= 6 && round === half ? 'halfway there' : round === 3 && t < 8 ? 'got the rhythm? put the phone down, close your eyes, follow the sound' : '';
     } else if (!run.done) {
       run.done = true; skyLevel(null); try { wake?.release(); } catch (e) {}
       logSession(rounds * g.total / 60);
@@ -1100,7 +1131,7 @@ const QUOTES = [
 const TIPS = [
   'Turn the clock away from the bed. Checking the time keeps your mind counting instead of resting.',
   'Dim the lights an hour before bed. Low, warm light tells your body the day is over.',
-  'Keep the bedroom cool. Most people sleep best somewhere around 16–19 °C.',
+  'Keep the bedroom cool. Most people sleep best somewhere around 16–19 °C (61–66 °F).',
   'Get up at the same time every morning, even after a bad night. It steadies the next one.',
   'Get some daylight in the first hour after you wake. It sets your body clock for tonight.',
   'Last coffee before midday. Caffeine stays in the body for many hours.',
@@ -1109,7 +1140,7 @@ const TIPS = [
   'Write tomorrow\'s to-do list on paper before bed, so your head doesn\'t have to hold it.',
   'Take a warm shower an hour or two before bed. Your body cools down afterwards, and that helps sleep.',
   'Keep the bed for sleep. Scrolling in bed teaches your brain that bed means awake.',
-  'Put the phone out of reach once the breathing is done. Let the sound do the rest.',
+  'Once the breathing is done, put the phone out of reach and let your breath settle on its own.',
   'Finish heavy meals two to three hours before bed.',
   'If you nap, keep it short and before mid-afternoon.',
   'Woke up at 3 a.m.? Don\'t check the time. Start a slow 4-8 breath right there in bed.',
@@ -1117,7 +1148,7 @@ const TIPS = [
   'Make the room really dark. Even a small light can make sleep lighter.',
   'Breathe through your nose, low into your belly. Quiet breathing is calm breathing.',
   '3 minutes of breathing every night beats 30 minutes once a week.',
-  'If thoughts keep coming, don\'t fight them. Count the breath and come back to the number.',
+  'If thoughts keep coming, don\'t fight them. Bring your attention back to a long, slow breath out, like in 4-8.',
   'Same routine every night: lights low, phone away, the same breath. Your body learns the pattern.',
   'Feeling wired at night? Move your body during the day. A walk counts.',
   'A noisy street? Soft, steady sound like the breath in this app can cover sudden noises.',
@@ -1126,8 +1157,7 @@ const TIPS = [
   'Use the bathroom with a dim light at night. Bright light wakes the brain.',
   'If a worry won\'t leave, give it a time tomorrow: write it down and close the notebook.',
   'Keep the screen dim at night. Tap dim during the practice.',
-  'Lie in a position you can stay in without moving. Then let the breath take over.',
-  'Can\'t sleep for weeks or months? Talk to your doctor. Long-term insomnia is very treatable.'
+  'Lie in a position you can stay in without moving. Then let the breath take over.'
 ];
 // Leo 2026-12-14: random quote each night, and every third night is Rumi
 const RUMI = QUOTES.filter(q => /Rumi/.test(q[1])), OTHER = QUOTES.filter(q => !/Rumi/.test(q[1]));
@@ -1164,7 +1194,8 @@ function moonText(n) {
   const left = LEVELS[i + 1][0] - n;
   return [LEVELS[i][1] + ' · night ' + n, left + (left === 1 ? ' more night' : ' more nights') + ' to the ' + LEVELS[i + 1][1].toLowerCase()];
 }
-function moonBar(n) { const i = levelIx(n); if (i < 0) return 0; if (LEVELS.some(([m]) => m === n) || (n > 30 && mileLine(n))) return 100; if (i >= LEVELS.length - 1) { const lo = prevMile(n), hi = nextMile(n); return Math.round(100 * (n - lo) / (hi - lo)); } const lo = LEVELS[i][0], hi = LEVELS[i + 1][0]; return Math.round(100 * (n - lo) / (hi - lo)); }
+// the bar fills as the moon grows: night 1 of 30 is a sliver, night 30 is full (Leo 2026-12-14); after that it fills towards the next milestone
+function moonBar(n) { if (n <= 0) return 0; if (n <= 30) return Math.round(100 * n / 30); if (mileLine(n)) return 100; const lo = prevMile(n), hi = nextMile(n); return Math.round(100 * (n - lo) / (hi - lo)); }
 function renderV3(log) {
   const n = Object.keys(log).length, hr = new Date().getHours();
   document.getElementById('hello').textContent = hr >= 17 || hr < 4 ? 'Good evening' : hr < 12 ? 'Good morning' : 'Good afternoon';
@@ -1202,7 +1233,7 @@ function endMoon(before) {
   // a line from Leo's own quote list about practice and patience (nothing added that he didn't pick)
   const q = KEEP[(n - 1) % KEEP.length];
   SHARE = { n, t1: up || mile ? (mile ? a : LEVELS[i][1] + ' · night ' + n) : a, t2: b, cntLine, grid, streak: streakNow(log), q };
-  setTimeout(() => { if (!run) return; document.getElementById('endQuote').innerHTML = `<div class="eq">“${q[0]}”<cite>${q[1]}</cite></div><button class="sharebtn" onclick="shareProgress()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Tell your friends</button>`; }, 1200);
+  setTimeout(() => { if (!run) return; document.getElementById('endQuote').innerHTML = `<div class="eq">“${q[0]}”<cite>${q[1]}</cite></div><button class="sharebtn" onclick="shareProgress()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share your progress</button>`; }, 1200);
   if ((up || mile) && ac && opt().bowl) setTimeout(() => bowl(220), 300);
 }
 // ---------- share your progress (Leo 2026-12-14): a Stories-size picture, then the phone's own share sheet ----------
@@ -1275,7 +1306,7 @@ function planFrom() {
 }
 function wResult() {
   const r = planFrom(), p = P[r.k], d = p.durs[r.d];
-  const why = { coherent: 'Even breaths in and out, the foundation of the course. Your heart settles into a slow, steady rhythm. When it feels easy, try step 2.', b48: 'One step deeper: a breath out twice as long as the breath in, and every long breath out slows your heart a little more.', b478: 'The deepest of the three. The hold settles you, and counting 4-7-8 gives a busy mind one simple job, so the thoughts go quiet.' }[r.k];
+  const why = { coherent: 'Even breaths in and out, the foundation of this mini-course. Your heart settles into a slow, steady rhythm. When it feels easy, try step 2.', b48: 'One step deeper: a breath out twice as long as the breath in, and every long breath out slows your heart a little more.', b478: 'The deepest of the three. The hold settles you, and counting 4-7-8 gives a busy mind one simple job, so the thoughts go quiet.' }[r.k];
   const first = r.exp === 0 ? ' First time? Just follow the light.' : '';
   // Leo 2026-12-14: 4-7-8 stays short even with more time; suggest carrying on with 4-8
   const more = r.k === 'b478' && r.mins >= 5 ? ` 4-7-8 is meant to be short, about ${durLabel(d) === '8 rounds' ? '2½' : '1½'} minutes. Have more time? Carry on with 4-8 afterwards.` : '';
@@ -1290,6 +1321,7 @@ function wResult() {
 function wKeep() { const r = planFrom(); store.set('plan', { k: r.k, d: r.d }); try { localStorage.removeItem('sb.last'); } catch (e) {} sel[r.k] = r.d; closeWelcome(); }
 function wBegin() { const r = planFrom(); store.set('plan', { k: r.k, d: r.d }); store.set('seen', 1); try { localStorage.removeItem('sb.last'); } catch (e) {} document.getElementById('welcome').classList.remove('on'); sel[r.k] = r.d; openSetup(r.k); }
 
+applyPace();
 renderHome(); renderReset(); renderInstall(); requestAnimationFrame(frame);
 document.getElementById('tabLeo').src = document.querySelector('.leocard img').src;
 // v4 (Leo 2026-12-14): the app opens straight on Home. The test is offered there, never forced. ?welcome=1 or ?test=1 opens it (for testing)
