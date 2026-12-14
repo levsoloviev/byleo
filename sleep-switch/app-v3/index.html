@@ -143,9 +143,13 @@
   .hello { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 14px; }
   .hello h1 { font-size: 24px; font-weight: 300; margin: 0; letter-spacing: -.01em; }
   .hello button { display: flex; }
-  .quote { position: relative; margin: 0 0 22px; padding: 4px 0 0; }
-  .quote q { display: block; font-size: 19px; line-height: 1.45; font-weight: 300; quotes: "“" "”"; text-wrap: balance; }
-  .quote cite { display: block; margin-top: 8px; font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  /* today's wisdom (Leo 2026-12-14): a nugget of wisdom for every day, in its own card under the practice */
+  .quote { position: relative; margin: -8px 0 30px; padding: 22px 22px 20px; border-radius: 26px; background: radial-gradient(120% 140% at 0% 0%, rgba(247,227,176,.13) 0%, rgba(247,227,176,.04) 45%, rgba(255,255,255,.03) 100%); border: 1px solid rgba(247,227,176,.16); overflow: hidden; }
+  .quote .cap { color: #F7E3B0; opacity: .85; }
+  .quote .mark { position: absolute; right: 16px; top: -6px; font-size: 96px; line-height: 1; color: rgba(247,227,176,.14); font-family: Georgia, serif; pointer-events: none; }
+  .quote q { display: block; margin-top: 10px; font-size: 19px; line-height: 1.5; font-weight: 300; quotes: "“" "”"; text-wrap: balance; position: relative; }
+  .quote cite { display: block; margin-top: 12px; font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  .quote.in { animation: rise .9s ease both; }
   .moonrow { display: flex; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 22px; background: rgba(255,255,255,.05); margin: 26px 0 0; cursor: pointer; text-align: left; width: 100%; }
   .moonrow b { display: block; font-size: 16px; font-weight: 400; }
   .moonrow span { display: block; font-size: 12.5px; color: var(--mute); margin-top: 3px; line-height: 1.4; }
@@ -218,7 +222,6 @@
   <div class="glow" id="homeGlow"></div>
   <div style="position:relative;z-index:2">
     <div class="hello"><h1 id="hello">Good evening</h1><button onclick="openMoon()" aria-label="Your moon" id="helloMoon"></button></div>
-    <div class="quote" id="quote"></div>
     <div class="days" id="days"></div>
     <div class="hero" id="hero" onclick="openSetup(tonight())">
       <div class="glow" id="heroGlow" style="border-radius:30px"></div>
@@ -230,6 +233,7 @@
       </div>
       <div class="play"></div>
     </div>
+    <div class="quote" id="quote"></div>
     <div class="cap" style="margin-bottom:8px">what keeps you awake?</div>
     <div class="why">One breath for each reason you lie awake.</div>
     <div class="menu" id="menu"></div>
@@ -689,17 +693,149 @@ if (PAID && location.hash === '#paywall') setTimeout(() => document.getElementBy
 
 // ---------- v3 (Leo 2026-12-14) ----------
 // Quotes about the breath: only ones with a known source (checked 2026-12-14). One per night, same for everyone that night.
+// Leo's pick 2026-12-14 (141 of 200). Unconfirmed sources are labelled 'Attributed to…' / 'Popular saying'.
 const QUOTES = [
-  ['Breathing in, I calm my body. Breathing out, I smile.', 'Thich Nhat Hanh · Being Peace'],
-  ['What we call “I” is just a swinging door which moves when we inhale and when we exhale.', 'Shunryu Suzuki · Zen Mind, Beginner\'s Mind'],
-  ['When the breath wanders, the mind is unsteady. When the breath is still, the mind is still.', 'Hatha Yoga Pradipika · 2.2'],
-  ['Sometimes the most important thing in a whole day is the rest we take between two deep breaths.', 'Etty Hillesum · diaries, 1941–43'],
-  ['Feelings come and go like clouds in a windy sky. Conscious breathing is my anchor.', 'Thich Nhat Hanh'],
-  ['If I had to limit my advice on healthier living to just one tip, it would be simply to learn how to breathe correctly.', 'Dr Andrew Weil'],
-  ['Breathing in long, know that you breathe in long. Breathing out long, know that you breathe out long.', 'The Buddha · Anapanasati Sutta'],
-  ['Breath is the bridge which connects life to consciousness, which unites your body to your thoughts.', 'Thich Nhat Hanh · The Miracle of Mindfulness'],
-  ['A natural tranquilizer for the nervous system.', 'Dr Andrew Weil, on 4-7-8 breathing'],
-  ['The mind is the master of the senses, and the breath is the master of the mind.', 'Hatha Yoga Pradipika · 4.29']
+  ["Breathing in, I calm my body. Breathing out, I smile.", "Thich Nhat Hanh · Being Peace"],
+  ["Breathing in, I know I am breathing in. Breathing out, I know I am breathing out.", "Thich Nhat Hanh"],
+  ["Feelings come and go like clouds in a windy sky. Conscious breathing is my anchor.", "Thich Nhat Hanh"],
+  ["Breath is the bridge which connects life to consciousness, which unites your body to your thoughts.", "Thich Nhat Hanh · The Miracle of Mindfulness"],
+  ["What we call “I” is just a swinging door which moves when we inhale and when we exhale.", "Shunryu Suzuki · Zen Mind, Beginner's Mind"],
+  ["When the breath wanders, the mind is unsteady. When the breath is still, the mind is still.", "Hatha Yoga Pradipika 2.2"],
+  ["The mind is the master of the senses, and the breath is the master of the mind.", "Hatha Yoga Pradipika 4.29"],
+  ["The mind grows calm by breathing out slowly and resting in the pause.", "Yoga Sutras of Patanjali 1.34"],
+  ["Breath is the life of all beings.", "Taittiriya Upanishad"],
+  ["As long as breath remains in this body, so long is there life.", "Kaushitaki Upanishad"],
+  ["Sometimes the most important thing in a whole day is the rest we take between two deep breaths.", "Etty Hillesum"],
+  ["If I had to limit my advice on healthier living to just one tip, it would be simply to learn how to breathe correctly.", "Dr Andrew Weil"],
+  ["A natural tranquilizer for the nervous system.", "Dr Andrew Weil, on 4-7-8 breathing"],
+  ["Breathing in long, know that you breathe in long. Breathing out long, know that you breathe out long.", "The Buddha · Anapanasati Sutta"],
+  ["As long as you are breathing, there is more right with you than wrong with you.", "Jon Kabat-Zinn · Full Catastrophe Living"],
+  ["Breathing is a missing pillar of health.", "James Nestor · Breath"],
+  ["The restless mind can be steadied by practice and by letting go.", "Bhagavad Gita 6.35"],
+  ["Being aware of your breath forces you into the present moment.", "Eckhart Tolle"],
+  ["Smile, breathe and go slowly.", "Thich Nhat Hanh"],
+  ["Sleep is that golden chain that ties health and our bodies together.", "Thomas Dekker"],
+  ["O sleep, O gentle sleep, nature's soft nurse.", "Shakespeare · Henry IV, Part 2"],
+  ["Blessings on him who invented sleep, the mantle that covers all human thoughts.", "Cervantes · Don Quixote"],
+  ["Sleep, rest of all things, gentlest of the gods, peace of the soul.", "Ovid · Metamorphoses"],
+  ["Take rest; a field that has rested gives a bountiful crop.", "Ovid"],
+  ["O soft embalmer of the still midnight.", "John Keats · To Sleep"],
+  ["Blessed barrier between day and day, dear mother of fresh thoughts and joyous health.", "William Wordsworth · To Sleep"],
+  ["Oh sleep! it is a gentle thing, beloved from pole to pole.", "Samuel Taylor Coleridge"],
+  ["Come sleep! O sleep, the certain knot of peace, the baiting-place of wit, the balm of woe.", "Philip Sidney"],
+  ["There is a time for many words, and there is also a time for sleep.", "Homer · The Odyssey"],
+  ["A ruffled mind makes a restless pillow.", "Charlotte Brontë"],
+  ["A problem difficult at night is resolved in the morning after the committee of sleep has worked on it.", "John Steinbeck"],
+  ["It is no small art to sleep: it is necessary for that purpose to keep awake all day.", "Friedrich Nietzsche"],
+  ["Sleep and watchfulness, both of them, when immoderate, constitute disease.", "Hippocrates · Aphorisms"],
+  ["Sleep is the single most effective thing we can do to reset our brain and body health each day.", "Matthew Walker · Why We Sleep"],
+  ["Sleep is the Swiss army knife of health.", "Matthew Walker · Why We Sleep"],
+  ["The shorter your sleep, the shorter your life span.", "Matthew Walker · Why We Sleep"],
+  ["That we are not much sicker and much madder than we are is due exclusively to that most blessed and blessing of all natural graces, sleep.", "Aldous Huxley"],
+  ["For one moderate in food, rest, sleep and waking, yoga takes away sorrow.", "Bhagavad Gita 6.17"],
+  ["When hungry, eat. When tired, sleep.", "Zen saying"],
+  ["A good laugh and a long sleep are the best cures in the doctor's book.", "Irish proverb"],
+  ["Early to bed and early to rise, makes a man healthy, wealthy, and wise.", "Benjamin Franklin"],
+  ["At dawn, when you have trouble getting out of bed, tell yourself: I have to go to work, as a human being.", "Marcus Aurelius · Meditations"],
+  ["Rest is not idleness, and to lie sometimes on the grass under trees on a summer's day is by no means a waste of time.", "John Lubbock"],
+  ["The mind must be given rest. It will rise improved and sharper after a good break.", "Seneca"],
+  ["The worst thing in the world is to try to sleep and not to.", "F. Scott Fitzgerald"],
+  ["Almost everything will work again if you unplug it for a few minutes, including you.", "Anne Lamott"],
+  ["Waking up this morning, I smile. Twenty-four brand new hours are before me.", "Thich Nhat Hanh"],
+  ["In quietness and in confidence shall be your strength.", "Isaiah 30:15"],
+  ["You can't stop the waves, but you can learn to surf.", "Jon Kabat-Zinn"],
+  ["Wherever you go, there you are.", "Jon Kabat-Zinn"],
+  ["The present moment is filled with joy and happiness. If you are attentive, you will see it.", "Thich Nhat Hanh"],
+  ["We suffer more often in imagination than in reality.", "Seneca"],
+  ["All of humanity's problems stem from man's inability to sit quietly in a room alone.", "Blaise Pascal"],
+  ["Adopt the pace of nature: her secret is patience.", "Ralph Waldo Emerson"],
+  ["Do you have the patience to wait till your mud settles and the water is clear?", "Tao Te Ching 15 · tr. Stephen Mitchell"],
+  ["Empty your mind of all thoughts. Let your heart be at peace.", "Tao Te Ching 16 · tr. Stephen Mitchell"],
+  ["Sitting quietly, doing nothing, spring comes, and the grass grows by itself.", "Zen verse"],
+  ["Yoga is evenness of mind.", "Bhagavad Gita 2.48"],
+  ["Mind is the forerunner of all things.", "Dhammapada"],
+  ["You do not need to leave your room. Remain sitting at your table and listen. The world will freely offer itself to you.", "Franz Kafka"],
+  ["Be patient toward all that is unsolved in your heart.", "Rainer Maria Rilke"],
+  ["To every thing there is a season, and a time to every purpose under the heaven.", "Ecclesiastes 3:1"],
+  ["Health is the greatest gift, contentment the greatest wealth.", "Dhammapada"],
+  ["An ounce of prevention is worth a pound of cure.", "Benjamin Franklin"],
+  ["The greatest of follies is to sacrifice health for any other kind of happiness.", "Arthur Schopenhauer"],
+  ["Take care of your body. It's the only place you have to live.", "Jim Rohn"],
+  ["Very little is needed to make a happy life.", "Marcus Aurelius"],
+  ["Nothing is ours except time.", "Seneca"],
+  ["Life is long if you know how to use it.", "Seneca"],
+  ["Instructions for living a life: Pay attention. Be astonished. Tell about it.", "Mary Oliver"],
+  ["Tell me, what is it you plan to do with your one wild and precious life?", "Mary Oliver"],
+  ["If you can spend a perfectly useless afternoon in a perfectly useless manner, you have learned how to live.", "Lin Yutang"],
+  ["Sleep is the best meditation.", "Attributed to the Dalai Lama"],
+  ["Tension is who you think you should be. Relaxation is who you are.", "Popular saying"],
+  ["Your body is precious. It is our vehicle for awakening. Treat it with care.", "Attributed to the Buddha"],
+  ["The best bridge between despair and hope is a good night's sleep.", "E. Joseph Cossman"],
+  ["Each night, when I go to sleep, I die. And the next morning, when I wake up, I am reborn.", "Attributed to Gandhi"],
+  ["Out beyond ideas of wrongdoing and rightdoing, there is a field. I'll meet you there.", "Rumi · tr. Coleman Barks"],
+  ["When the soul lies down in that grass, the world is too full to talk about.", "Rumi · tr. Coleman Barks"],
+  ["This being human is a guest house. Every morning a new arrival.", "Rumi · tr. Coleman Barks"],
+  ["Be grateful for whoever comes, because each has been sent as a guide from beyond.", "Rumi · tr. Coleman Barks"],
+  ["Let yourself be silently drawn by the strange pull of what you really love. It will not lead you astray.", "Rumi · tr. Coleman Barks"],
+  ["Let the beauty of what you love be what you do.", "Rumi · tr. Coleman Barks"],
+  ["Don't grieve. Anything you lose comes round in another form.", "Rumi · tr. Coleman Barks"],
+  ["Why do you stay in prison when the door is so wide open?", "Rumi · tr. Coleman Barks"],
+  ["Sell your cleverness and buy bewilderment.", "Rumi · tr. Coleman Barks"],
+  ["Don't be satisfied with stories, how things have gone with others. Unfold your own myth.", "Rumi · tr. Coleman Barks"],
+  ["There is a voice that doesn't use words. Listen.", "Rumi · tr. Coleman Barks"],
+  ["When you do things from your soul, you feel a river moving in you, a joy.", "Rumi · tr. Coleman Barks"],
+  ["Respond to every call that excites your spirit.", "Rumi · tr. Coleman Barks"],
+  ["Inside you there's an artist you don't know about.", "Rumi · tr. Coleman Barks"],
+  ["Lovers don't finally meet somewhere. They're in each other all along.", "Rumi · tr. Coleman Barks"],
+  ["Whoever brought me here will have to take me home.", "Rumi · tr. Coleman Barks"],
+  ["Walk out like someone suddenly born into color.", "Rumi · tr. Coleman Barks"],
+  ["Be melting snow. Wash yourself of yourself.", "Rumi · tr. Coleman Barks"],
+  ["Don't you know yet? It is your light that lights the worlds.", "Rumi"],
+  ["Wherever you are, and whatever you do, be in love.", "Rumi"],
+  ["Patience is the key to joy.", "Rumi"],
+  ["The wound is the place where the Light enters you.", "Attributed to Rumi"],
+  ["What you seek is seeking you.", "Attributed to Rumi"],
+  ["Yesterday I was clever, so I wanted to change the world. Today I am wise, so I am changing myself.", "Attributed to Rumi"],
+  ["You are not a drop in the ocean. You are the entire ocean in a drop.", "Attributed to Rumi"],
+  ["Silence is the language of God, all else is poor translation.", "Attributed to Rumi"],
+  ["Raise your words, not voice. It is rain that grows flowers, not thunder.", "Attributed to Rumi"],
+  ["Stop acting so small. You are the universe in ecstatic motion.", "Attributed to Rumi"],
+  ["Let silence take you to the core of life.", "Attributed to Rumi"],
+  ["Your task is not to seek for love, but merely to seek and find all the barriers within yourself that you have built against it.", "Attributed to Rumi"],
+  ["Set your life on fire. Seek those who fan your flames.", "Attributed to Rumi"],
+  ["I want to sing like the birds sing, not worrying about who hears or what they think.", "Attributed to Rumi"],
+  ["Be like a tree and let the dead leaves drop.", "Attributed to Rumi"],
+  ["Close your eyes, fall in love, stay there.", "Attributed to Rumi"],
+  ["Sit, be still, and listen.", "Attributed to Rumi"],
+  ["Try not to resist the changes that come your way.", "Attributed to Rumi"],
+  ["Try something different. Surrender.", "Attributed to Rumi"],
+  ["Love is the bridge between you and everything.", "Attributed to Rumi"],
+  ["The ability to observe without evaluating is the highest form of intelligence.", "J. Krishnamurti"],
+  ["Meditation is one of the greatest arts in life, perhaps the greatest.", "J. Krishnamurti"],
+  ["In oneself lies the whole world, and if you know how to look and learn, the door is there and the key is in your hand.", "J. Krishnamurti"],
+  ["To understand the immeasurable, the mind must be extraordinarily quiet, still.", "J. Krishnamurti"],
+  ["When you listen to somebody completely, attentively, you are listening not only to the words but also to the feeling of what is being conveyed.", "J. Krishnamurti"],
+  ["Freedom is found in the choiceless awareness of our daily existence and activity.", "J. Krishnamurti"],
+  ["Don't throw anyone out of your heart.", "Neem Karoli Baba"],
+  ["Love is the strongest medicine.", "Neem Karoli Baba"],
+  ["Be here now.", "Ram Dass"],
+  ["The quieter you become, the more you can hear.", "Ram Dass"],
+  ["Inhale, and God approaches you. Hold the inhalation, and God remains with you. Exhale, and you approach God. Hold the exhalation, and surrender to God.", "Attributed to T. Krishnamacharya"],
+  ["The breath is the link between the body and the mind.", "Attributed to T. Krishnamacharya"],
+  ["The quality of our breath expresses our inner feelings.", "T.K.V. Desikachar"],
+  ["The breath is the intelligence of the body.", "T.K.V. Desikachar"],
+  ["The rhythm of the body, the melody of the mind, and the harmony of the soul create the symphony of life.", "B.K.S. Iyengar · Light on Life"],
+  ["It is through your body that you realize you are a spark of divinity.", "B.K.S. Iyengar"],
+  ["Breath is the king of the mind.", "B.K.S. Iyengar · Light on Pranayama"],
+  ["Change is not something that we should fear. Rather, it is something that we should welcome.", "B.K.S. Iyengar · Light on Life"],
+  ["Health is a state of complete harmony of the body, mind and spirit.", "B.K.S. Iyengar"],
+  ["The yogi's life is not measured by the number of his days, but by the number of his breaths.", "B.K.S. Iyengar"],
+  ["Do your practice and all is coming.", "K. Pattabhi Jois"],
+  ["Our life is shaped by our mind; we become what we think.", "Dhammapada · tr. Eknath Easwaran"],
+  ["When the five senses and the mind are still, and reason itself rests in silence, then begins the path supreme.", "Katha Upanishad · tr. Eknath Easwaran"],
+  ["Whatever you are experiencing, that is your meditation.", "Yongey Mingyur Rinpoche"],
+  ["Your mind is like the sky; thoughts and feelings are like clouds passing through.", "Yongey Mingyur Rinpoche"],
+  ["Happiness is not something you find outside; it is already within you.", "Yongey Mingyur Rinpoche"]
 ];
 // One small, practical thing for tonight (from the 3 a.m. guide and common sleep advice). Plain words, no slogans.
 const TIPS = [
@@ -734,6 +870,10 @@ const TIPS = [
   'Lie in a position you can stay in without moving. Then let the breath take over.',
   'Can\'t sleep for weeks or months? Talk to your doctor. Long-term insomnia is very treatable.'
 ];
+// Leo 2026-12-14: random quote each night, and every third night is Rumi
+const RUMI = QUOTES.filter(q => /Rumi/.test(q[1])), OTHER = QUOTES.filter(q => !/Rumi/.test(q[1]));
+const rnd = n => { const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+const quoteOfNight = d => d % 3 === 0 ? RUMI[Math.floor(rnd(d) * RUMI.length)] : OTHER[Math.floor(rnd(d + 0.5) * OTHER.length)];
 const dayIx = () => Math.floor(new Date(nightOf(new Date()) + 'T12:00:00').getTime() / 864e5);
 // The moon grows with every night you breathe (total nights, not a streak: a missed night never takes it away)
 const LEVELS = [[1, 'New moon'], [3, 'Crescent moon'], [7, 'Half moon'], [14, 'Gibbous moon'], [30, 'Full moon']];
@@ -759,8 +899,8 @@ function renderV3(log) {
   const n = Object.keys(log).length, hr = new Date().getHours();
   document.getElementById('hello').textContent = hr >= 17 || hr < 4 ? 'Good evening' : hr < 12 ? 'Good morning' : 'Good afternoon';
   document.getElementById('helloMoon').innerHTML = moonSVG(litOf(n), 34);
-  const q = QUOTES[dayIx() % QUOTES.length];
-  document.getElementById('quote').innerHTML = `<q>${q[0]}</q><cite>${q[1]}</cite>`;
+  const q = quoteOfNight(dayIx());
+  document.getElementById('quote').innerHTML = `<span class="mark">“</span><div class="cap">today's wisdom</div><q>${q[0]}</q><cite>${q[1]}</cite>`;
   document.getElementById('moonIcon').innerHTML = moonSVG(litOf(n), 54);
   const [a, b] = moonText(n); document.getElementById('moonName').textContent = a; document.getElementById('moonNext').textContent = b;
   const i = levelIx(n), lo = i < 0 ? 0 : LEVELS[i][0], hi = i < 0 ? 1 : i >= LEVELS.length - 1 ? lo : LEVELS[i + 1][0];
