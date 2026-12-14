@@ -1343,7 +1343,15 @@ document.getElementById('tabLeo').src = document.querySelector('.leocard img').s
 const hs = location.hash.slice(1);
 if (hs.startsWith('setup-') && P[hs.slice(6)]) openSetup(hs.slice(6));
 if (hs.startsWith('play-') && P[hs.slice(5)]) { openSetup(hs.slice(5)); start(); }
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// updates (Leo 2026-12-14): when the app comes back to the screen it checks for a new version; if one is ready it quietly reloads, but never during a practice
+if ('serviceWorker' in navigator) {
+  const hadSW = !!navigator.serviceWorker.controller; let reloadLater = false;
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+  }).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadSW) return; if (run) reloadLater = true; else location.reload(); });
+  setInterval(() => { if (reloadLater && !run) { reloadLater = false; location.reload(); } }, 2000);
+}
 </script>
 <!-- Cloudflare Web Analytics (no cookies) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ccec33f9702440bc9ad04e8fd7ba3077"}'></script>
 </body>
