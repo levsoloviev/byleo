@@ -160,6 +160,12 @@
   .card .cap { margin-bottom: 6px; }
   .card p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(244,241,236,.9); }
   .card .go { display: block; margin-top: 8px; font-size: 12.5px; color: #F7E3B0; }
+  /* v4 (Leo 2026-12-14): no questions on first open. New users see this card on Home instead */
+  .startcard { position: relative; display: block; width: 100%; text-align: left; margin: -8px 0 30px; padding: 20px 22px; border-radius: 26px; background: linear-gradient(135deg, rgba(247,227,176,.16) 0%, rgba(247,227,176,.05) 100%); border: 1px solid rgba(247,227,176,.28); }
+  .startcard b { display: block; font-size: 19px; font-weight: 400; }
+  .startcard p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: rgba(244,241,236,.82); }
+  .startcard .go { display: inline-block; margin-top: 14px; padding: 9px 16px; border-radius: 999px; background: #F7E3B0; color: #0A1020; font-size: 13.5px; font-weight: 600; }
+  .startcard .go small { font-weight: 400; opacity: .7; }
   .linkrow { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 14px 0; border-bottom: 1px solid var(--faint); font-size: 15px; text-align: left; }
   .linkrow small { color: var(--mute); font-size: 18px; }
   /* welcome */
@@ -233,11 +239,12 @@
       </div>
       <div class="play"></div>
     </div>
+    <button class="startcard" id="startCard" onclick="openWelcome(1)" style="display:none"><b>Not sure where to start?</b><p>Answer 3 quick questions and get your breath for tonight.</p><span class="go">Take the short test <small>· 20 seconds</small></span></button>
     <div class="quote" id="quote"></div>
     <div class="cap" style="margin-bottom:8px">what keeps you awake?</div>
     <div class="why">One breath for each reason you lie awake.</div>
     <div class="menu" id="menu"></div>
-    <button class="linkrow" onclick="openWelcome(1)" style="margin-top:10px">Not sure which one? Take the 3-question check<small>›</small></button>
+    <button class="linkrow" id="checkRow" onclick="openWelcome(1)" style="margin-top:10px">Not sure which one? Take the short test<small>›</small></button>
     <button class="moonrow" onclick="openMoon()"><span id="moonIcon" style="margin:0;flex:none"></span><div style="flex:1"><b id="moonName"></b><span id="moonNext"></span><div class="bar"><i id="moonBar" style="width:0"></i></div></div></button>
     <div class="card" id="tipCard"></div>
     <a class="card" href="../guide/" style="color:inherit;text-decoration:none"><div class="cap">woke up at 3 a.m.?</div><p>My short guide to falling back asleep, without the clock and without trying harder.</p><span class="go">Read the 3 a.m. guide ›</span></a>
@@ -274,7 +281,7 @@
       <li>Tap dim, put the phone down, close your eyes and follow the sound.</li>
     </ol>
     <p>Do it every evening, even for 3 minutes. The moon grows with every night you breathe, and so does the habit.</p>
-    <button class="linkrow" onclick="openWelcome(1)">Take the 3-question check again<small>›</small></button>
+    <button class="linkrow" onclick="openWelcome(1)">Take the short test again<small>›</small></button>
     <a class="linkrow" href="../guide/" style="color:inherit;text-decoration:none">The 3 a.m. guide<small>›</small></a>
     <div class="rule"></div>
     <div class="cap">who made it</div>
@@ -356,7 +363,7 @@
     <div class="three"><div>Racing heart<small>Coherent breathing</small></div><div>Tense body<small>4-8 breathing</small></div><div>Racing thoughts<small>4-7-8 breathing</small></div></div>
     <div class="wfoot"><button class="startb" onclick="wGo(1)">Find my breath</button><div class="saved" style="text-align:center">3 quick questions · 20 seconds</div></div>
   </div>
-  <div class="wstep" id="w1"><div class="wtop"><div class="dots"><i class="on"></i><i></i><i></i></div><button onclick="closeWelcome()">Skip</button></div>
+  <div class="wstep" id="w1"><div class="wtop"><div class="dots"><i class="on"></i><i></i><i></i></div><button onclick="closeWelcome()">Close</button></div>
     <h2 style="margin-top:6vh">What keeps you awake most nights?</h2>
     <div id="q1"></div></div>
   <div class="wstep" id="w2"><div class="wtop"><div class="dots"><i class="on"></i><i class="on"></i><i></i></div><button onclick="wGo(1)">Back</button></div>
@@ -367,7 +374,7 @@
     <div id="q3"></div></div>
   <div class="wstep" id="w4"><div class="wtop"><span class="cap">your breath for tonight</span><span></span></div>
     <div class="rescard" id="wres"></div>
-    <div class="wfoot"><button class="startb" onclick="wBegin()">Begin</button><button class="ghost" onclick="closeWelcome()">See all three</button></div></div>
+    <div class="wfoot"><button class="startb" onclick="wBegin()">Begin</button><button class="ghost" onclick="wKeep()">See all three</button></div></div>
 </div>
 <div class="sheet" id="moonSheet" onclick="if(event.target===this)this.classList.remove('on')">
   <div class="in"><div style="text-align:center" id="msMoon"></div><h3 style="text-align:center;margin-bottom:4px" id="msName"></h3><p style="text-align:center;font-size:13.5px;color:var(--mute);margin:0 0 16px;line-height:1.5" id="msText"></p>
@@ -471,6 +478,10 @@ function renderHome() {
   document.getElementById('heroName').textContent = t.name;
   document.getElementById('heroMeta').textContent = t.short + (t.tag.endsWith('s') ? ' · for ' : ' · for a ') + t.tag;
   document.getElementById('heroGlow').style.background = `radial-gradient(120% 90% at 50% 0%, ${t.hue[0]} 0%, ${t.hue[1]} 45%, ${TH.card} 100%)`;
+  // new here (no nights, no test yet): the short test as a card under the practice, not a screen in the way
+  const fresh = !Object.keys(log).length && !store.get('plan', null);
+  document.getElementById('startCard').style.display = fresh ? 'block' : 'none';
+  document.getElementById('checkRow').style.display = fresh ? 'none' : 'flex';
   document.getElementById('heroShape').innerHTML = shapeBase(t, 'rgba(255,255,255,.75)', 2);
   renderV3(log);
   document.getElementById('menu').innerHTML = KEYS.map(k => `<button onclick="openSetup('${k}')">${P[k].menu}<small>${P[k].tag}</small></button>`).join('');
@@ -947,11 +958,13 @@ function wResult() {
   wr.style.background = `radial-gradient(120% 100% at 50% 0%, ${p.hue[0]} 0%, ${p.hue[1]} 50%, ${TH.card} 100%)`;
   wr.innerHTML = `<svg viewBox="0 0 400 400" style="display:block;width:150px;margin:0 auto 10px">${shapeBase(p, 'rgba(255,255,255,.8)', 2.4)}</svg><div class="cap" style="color:rgba(244,241,236,.75)">for ${p.tag.endsWith('s') ? '' : 'a '}${p.tag}</div><h3>${p.name}</h3><div class="meta">${p.short} · ${durLabel(d)}</div><p>${why}${first}</p>`;
 }
+// v4: "See all three" keeps the result as tonight's practice, so Home shows it
+function wKeep() { const r = planFrom(); store.set('plan', { k: r.k, d: r.d }); try { localStorage.removeItem('sb.last'); } catch (e) {} sel[r.k] = r.d; closeWelcome(); }
 function wBegin() { const r = planFrom(); store.set('plan', { k: r.k, d: r.d }); store.set('seen', 1); try { localStorage.removeItem('sb.last'); } catch (e) {} document.getElementById('welcome').classList.remove('on'); sel[r.k] = r.d; openSetup(r.k); }
 
 renderHome(); renderReset(); renderInstall(); requestAnimationFrame(frame);
-// first visit (no nights yet): welcome + the check. People who already breathed with the app skip it.
-if ((!store.get('seen', 0) && !Object.keys(store.get('log', {})).length && !location.hash) || new URLSearchParams(location.search).has('welcome')) openWelcome(0);
+// v4 (Leo 2026-12-14): the app opens straight on Home. The test is offered there, never forced. ?welcome=1 or ?test=1 opens it (for testing)
+{ const q = new URLSearchParams(location.search); if (q.has('welcome') || q.has('test')) openWelcome(1); }
 // deep links: #setup-b478 opens a practice, #play-coherent starts it (also used for preview images)
 const hs = location.hash.slice(1);
 if (hs.startsWith('setup-') && P[hs.slice(6)]) openSetup(hs.slice(6));
