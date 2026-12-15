@@ -890,13 +890,24 @@ function bowl(f0) {
 
 // ---------- the session ----------
 let run = null, wake = null;
+// anonymous practice counter (Leo 2026-12-15): which practice, started / finished / stopped, minutes, first session ever, installed app. No ID, no IP, nothing personal.
+const STATS = 'https://byleo-stats.leo-daf.workers.dev/e';
+function ping(e, m, first) {
+  try {
+    const a = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone ? 1 : 0;
+    const body = JSON.stringify({ e, p: cur, m: Math.round(m * 10) / 10, f: first ? 1 : 0, a });
+    if (!(navigator.sendBeacon && navigator.sendBeacon(STATS, new Blob([body], { type: 'text/plain' })))) fetch(STATS, { method: 'POST', body, keepalive: true, mode: 'no-cors' }).catch(() => {});
+  } catch (e) {}
+}
 async function start() {
   audioInit(); if (ac.state === 'suspended') ac.resume().catch(() => {});
   try { wake = await navigator.wakeLock?.request('screen'); } catch (e) {}
+  const restart = run && !run.done;
   const p = P[cur], g = pathGeom(p);
   const d = durOf(cur); const rounds = d.r || Math.max(1, Math.round(d.m * 60 / g.total));
   run = { nightsBefore: Object.keys(store.get('log', {})).length, p, g, rounds, t0: performance.now() + (location.hash.startsWith('#play-') ? -2600 : 3000), lastPhase: -1, lastRound: -1, done: false };
   store.set('last', cur);
+  if (!restart) ping('start', rounds * g.total / 60, run.nightsBefore === 0);
   document.getElementById('pGlow').style.background = `radial-gradient(100% 60% at 50% 30%, ${p.hue[1]}88 0%, ${TH.bg} 70%)`;
   document.getElementById('shapeP').innerHTML = p.shape === 'wave' ? `<defs><radialGradient id="halo"><stop offset="0" stop-color="${p.hue[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${p.hue[0]}" stop-opacity="0"/></radialGradient>${waveEdge('pwm')}<linearGradient id="pwpg" gradientUnits="userSpaceOnUse" x1="30" x2="200" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="pwp" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><rect width="200" height="400" fill="url(#pwpg)"/></mask></defs><g mask="url(#pwm)"><g id="wt1">${waveTiles('rgba(255,255,255,.16)', 1.5)}</g><g mask="url(#pwp)"><g id="wt2">${waveTiles('rgba(255,255,255,.9)', 2)}</g></g></g><path id="trail" d=""/><circle id="halo1" r="44" fill="url(#halo)"/><circle id="ballc" r="9" fill="${TH.dot}"/>` : `<defs><radialGradient id="halo"><stop offset="0" stop-color="${p.hue[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${p.hue[0]}" stop-opacity="0"/></radialGradient></defs>${shapeBase(p, 'rgba(255,255,255,.16)', 1.5)}<path id="trail" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle id="halo1" r="44" fill="url(#halo)"/><circle id="ballc" r="9" fill="${TH.dot}"/>`;
   document.getElementById('msg').textContent = ''; const em = document.getElementById('endMoon'); em.className = ''; em.innerHTML = ''; document.getElementById('endQuote').innerHTML = ''; document.getElementById('practice').classList.remove('ended', 'shown'); const pt = document.getElementById('ptip'); pt.innerHTML = cur === 'b478' ? (store.get('pace', 1) === 'fast' ? 'Faster count: the same 4-7-8 pattern with a shorter hold.' : 'If holding for 7 feels too long, switch to a faster count. Same 4-7-8 pattern, shorter hold.<button onclick="fasterNow()">Faster count</button>') : (PTIP[cur] || ''); pt.style.opacity = 1; pt.style.pointerEvents = '';
@@ -907,7 +918,7 @@ function fasterNow() { setPace(true); tiles(); start(); } // restarts the sessio
 const PTIP = { coherent: 'Breathe low into your belly, quiet and soft. No holds, nothing forced.', b48: 'If breathing out for 8 feels too long, breathe out as long as is comfortable and rest until the next breath in.', b478: 'If holding for 7 feels too long, close your eyes and do the same 4-7-8 pattern on your own, at a faster count.' };
 function logSession(minutes) { const log = store.get('log', {}); const k = nightOf(new Date()); log[k] = { n: (log[k]?.n || 0) + 1, m: (log[k]?.m || 0) + minutes }; store.set('log', log); }
 function stop() {
-  if (run && !run.done) { const el = (performance.now() - run.t0) / 1000; if (el > 60) logSession(el / 60); }
+  if (run && !run.done) { const el = (performance.now() - run.t0) / 1000; if (el > 60) logSession(el / 60); ping('stop', Math.max(0, el) / 60); }
   if (run) clearTimeout(run.fade); run = null; skyLevel(null); document.getElementById('dimmer').classList.remove('sleep'); try { wake?.release(); } catch (e) {} wake = null; document.getElementById('dimmer').classList.remove('on'); show('home');
 }
 function toggleDim() { document.getElementById('dimmer').classList.toggle('on'); }
@@ -952,6 +963,7 @@ function frame(now) {
     } else if (!run.done) {
       run.done = true; skyLevel(null); { const pt = document.getElementById('ptip'); pt.style.opacity = 0; pt.style.pointerEvents = 'none'; } try { wake?.release(); } catch (e) {} // never show the first-round tip on the end screen
       logSession(rounds * g.total / 60);
+      ping('finish', rounds * g.total / 60);
       // ending (Leo 2026-12-11): calm goodnight, a quiet streak line, then the screen fades to black on its own
       const hr = new Date().getHours(), day = hr >= 6 && hr < 18;
       const log = store.get('log', {}), n = streakNow(log), total = Object.values(log).reduce((a, v) => a + v.n, 0);
