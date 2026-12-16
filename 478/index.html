@@ -218,7 +218,7 @@
   .itip { margin-top: 14px; padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,.05); font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.8); }
   .itip b { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--lilac); margin-bottom: 3px; }
   .intro p.why { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--faint); font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.72); }
-  .everyday { margin: 2px 0 18px; padding: 13px 15px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid var(--faint); font-size: 13px; line-height: 1.55; color: rgba(244,241,236,.75); }
+  .everyday { margin: 18px -4px 18px; padding: 15px 18px; border-radius: 22px; background: rgba(255,255,255,.05); border: 1px solid var(--faint); font-size: 13px; line-height: 1.55; color: rgba(244,241,236,.75); }
   .everyday b { color: var(--dot); font-weight: 500; }
   .sdesc .sintro { margin: 0 20px 16px; font-size: 14.5px; line-height: 1.55; color: rgba(244,241,236,.82); }
   .sdesc .sintro b { color: var(--dot); font-weight: 500; }
@@ -266,7 +266,7 @@
   <div class="prog">
     <svg class="sky7" id="track" viewBox="0 0 300 120" aria-label="Your 7-day constellation"></svg>
     <p class="note" id="trackNote"></p>
-    <div class="everyday"><b>Why every day?</b> In breathwork, regularity matters more than length: repetition is what builds new pathways in the brain. You brush your teeth for two minutes every day, not for half an hour on Saturday. Breathe the same way. The stars help you get to the end. Do 7 days and notice what changes.</div>
+    <div class="everyday"><b>Why every day?</b> A little every day often does more than a lot once in a while. That's how the brain builds a habit, like brushing your teeth: two minutes every day, not thirty at the weekend. I suggest trying 7 days and seeing what changes. You won't be disappointed.</div>
   </div>
 
   <div class="quote" id="homeQuote"></div>
@@ -366,6 +366,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catc
 const dayKey = d => { const z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
 const addDays = (k, n) => { const d = new Date(k + 'T12:00:00'); d.setDate(d.getDate() + n); return dayKey(d); };
 const today = () => dayKey(new Date());
+st.firstOpen = st.firstOpen || Object.keys(st.days).sort()[0] || today(); save(); // Leo 2026-12-16: day 1 = the day the app is first opened
 
 // the current run of days in a row (ends today or yesterday); a missed day breaks it
 function streak() {
@@ -517,7 +518,8 @@ function render() {
   else if (doneToday) note = `<b>Star ${n} is lit.</b> ${n < 7 ? `Come back tomorrow for star ${n + 1}.` : ''}`;
   else note = `Today lights <b>star ${n + 1} of 7</b>. Don't break the chain.`;
   document.getElementById('trackNote').innerHTML = note;
-  document.getElementById('homeQuote').innerHTML = qHTML(Object.keys(st.days).length ? QUOTES[dayNo() % QUOTES.length] : QUOTES[2]); // first visit: not Weil again, his line is already in the title card
+  const firstDay = st.firstOpen === today(); // Leo 2026-12-16: the day the app is first opened always shows the Weil quote from the pin
+  document.getElementById('homeQuote').innerHTML = qHTML(firstDay ? QUOTES[0] : QUOTES[dayNo() % QUOTES.length]);
   document.getElementById('tTime').textContent = dur().l;
   document.getElementById('cardMeta').textContent = `in 4 · hold 7 · out 8 · ${dur().s || dur().l}`;
   const hr = new Date().getHours(); document.getElementById('hello').textContent = hr >= 17 || hr < 4 ? 'Good evening' : hr < 12 ? 'Good morning' : 'Good afternoon';
