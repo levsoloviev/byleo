@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4-7-8 Breath App · free · Leo Soloviev</title>
+<meta name="description" content="One powerful breath, about a minute a day. A free 4-7-8 breathing app, fully guided by light and sound, with a 7-day tracker. By breathwork coach Leo Soloviev.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="byleo.org">
+<meta property="og:title" content="4-7-8 Breath App">
+<meta property="og:description" content="One powerful breath, about a minute a day. A free, fully guided 7-day breathing app.">
+<meta property="og:image" content="img/land-home.jpg">
+<meta name="theme-color" content="#15233F">
+<link rel="icon" href="img/icon478.png">
+<link rel="apple-touch-icon" href="img/icon478.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* 4-7-8 · 7 days landing (Leo 2026-12-16): built like the Sleep Switch landing, in the app's D3 "Twilight blue" */
+  :root { --fg: #F4F1EC; --mute: rgba(244,241,236,.6); --faint: rgba(244,241,236,.14); --gold: #F7E3B0; --card: #1C2D52; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #15233F; }
+  body { color: var(--fg); font-family: Manrope, -apple-system, system-ui, sans-serif; font-weight: 300; background: radial-gradient(100% 55% at 50% 0%, #3A5A9A 0%, #15233F 70%) fixed, #15233F; }
+  main { position: relative; max-width: 460px; margin: 0 auto; padding: 0 22px 44px; overflow: hidden; }
+  .hero { padding: 46px 0 0; text-align: center; }
+  .hero .icon { display: block; width: 84px; height: 84px; margin: 0 auto; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  .hero .cap { margin-top: 18px; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  h1 { font-size: 36px; font-weight: 300; line-height: 1.12; letter-spacing: -.02em; margin: 18px 0 10px; text-wrap: balance; }
+  h1 .n { color: var(--gold); font-weight: 500; }
+  .hero .sub { margin: 0 auto; max-width: 340px; font-size: 18px; line-height: 1.45; text-wrap: balance; }
+  .hero .sub b { font-weight: 600; color: #fff; }
+  .hero .why { margin: 12px auto 0; max-width: 320px; font-size: 14.5px; line-height: 1.55; color: rgba(244,241,236,.72); text-wrap: balance; }
+  /* Weil quote: set apart by a short gold line, same font (Leo 2026-12-16: designed, not three loose texts) */
+  .hero .wq { margin: 16px auto 0; max-width: 320px; padding-top: 14px; position: relative; font-size: 16px; line-height: 1.45; color: var(--fg); text-wrap: balance; }
+  .hero .wq::before { content: ''; position: absolute; top: 0; left: 50%; width: 36px; height: 1px; margin-left: -18px; background: rgba(247,227,176,.6); }
+  .hero .wq cite { display: block; margin-top: 6px; font-style: normal; font-size: 10.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(247,227,176,.85); }
+  .screens { position: relative; margin: 28px -22px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .strip { display: flex; gap: 14px; width: max-content; padding: 6px 0 18px; animation: strip 34s linear infinite; }
+  @keyframes strip { to { transform: translateX(-820px); } } /* 5 phones x (150 + 14) */
+  .fr { flex: none; width: 150px; padding: 5px; border-radius: 26px; background: #0E1528; box-shadow: 0 12px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); }
+  .fr div { height: 300px; border-radius: 21px; overflow: hidden; background: #15233F; }
+  .fr img { display: block; width: 100%; height: auto; }
+  @media (prefers-reduced-motion: reduce) { .strip { animation: none; } .screens { overflow-x: auto; } }
+  .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 0; }
+  .perk { display: flex; flex-direction: column; gap: 9px; padding: 13px 13px 14px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid var(--faint); }
+  .perk .ic { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: rgba(247,227,176,.10); }
+  .perk .ic svg { width: 18px; height: 18px; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .perk b { font-size: 14.5px; font-weight: 500; line-height: 1.25; }
+  .perk span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: rgba(244,241,236,.68); }
+  .get { margin: 24px 0 0; }
+  .gift { text-align: center; font-size: 13.5px; line-height: 1.5; color: var(--mute); margin: 0 0 12px; }
+  .gift .lead { display: block; margin-bottom: 4px; font-size: 16px; color: var(--fg); font-weight: 400; text-wrap: balance; }
+  form { display: flex; flex-direction: column; gap: 10px; }
+  input { font: inherit; font-size: 16px; font-weight: 400; padding: 16px 20px; border-radius: 40px; border: 1.5px solid rgba(247,227,176,.55); box-shadow: 0 0 0 4px rgba(247,227,176,.06); background: rgba(255,255,255,.07); color: var(--fg); text-align: center; outline: none; }
+  input:focus { border-color: #F7E3B0; box-shadow: 0 0 0 4px rgba(247,227,176,.14); }
+  input::placeholder { color: rgba(244,241,236,.45); }
+  button { font: inherit; font-size: 16px; font-weight: 600; color: #0A1020; background: var(--fg); border: 0; border-radius: 40px; padding: 16px 0; cursor: pointer; }
+  button:disabled { opacity: .7; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .consent { color: rgba(244,241,236,.6); font-size: 12px; text-align: center; margin: 6px auto 0; line-height: 1.5; max-width: 330px; }
+  .nodl { margin: 10px 0 0; text-align: center; font-size: 13.5px; font-weight: 500; color: var(--gold); }
+  .by { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 16px 0 0; font-size: 12.5px; color: rgba(244,241,236,.72); }
+  .by img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+  .consent a { color: inherit; }
+  .err { color: var(--gold); font-size: 13px; text-align: center; margin-top: 8px; }
+  .scap { margin: 36px 0 12px; text-align: center; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+  .card { padding: 18px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid var(--faint); }
+  .quote { font-size: 19px; line-height: 1.45; }
+  .quote .mark { font-family: Georgia, serif; color: var(--gold); font-size: 30px; line-height: 0; vertical-align: -11px; margin-right: 4px; }
+  .quote cite { display: block; margin-top: 10px; font-style: normal; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  .pts > div { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--faint); }
+  .pts > div:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .pts i { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.07); }
+  .pts i svg { width: 17px; height: 17px; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .pts b { display: block; font-size: 15.5px; font-weight: 500; margin: 6px 0 3px; }
+  .pts p { margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.72); }
+  .pts > .res { display: block; border-bottom: 1px solid rgba(247,227,176,.22); padding: 13px 16px 14px; }
+  .res { margin-top: 12px; padding: 13px 16px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(247,227,176,.09), rgba(255,255,255,.03) 70%); border: 1px solid rgba(247,227,176,.22); font-size: 12.5px; line-height: 1.5; color: rgba(244,241,236,.85); }
+  .res b { display: block; margin-bottom: 5px; font-size: 9.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: rgba(247,227,176,.9); }
+  .every { font-size: 14px; line-height: 1.6; color: rgba(244,241,236,.82); }
+  .every b { color: var(--gold); font-weight: 500; }
+  .stars { display: block; width: 100%; height: auto; margin: 0 0 6px; }
+  .leo { display: flex; gap: 14px; align-items: flex-start; }
+  .leo img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; flex: none; }
+  .leo b { display: block; font-size: 15px; font-weight: 500; }
+  .leo span { display: block; font-size: 12px; color: var(--mute); margin-bottom: 8px; }
+  .leo p { margin: 0; font-size: 13.5px; line-height: 1.55; color: rgba(244,241,236,.8); }
+  .foot { margin-top: 30px; text-align: center; font-size: 11px; line-height: 1.6; color: rgba(244,241,236,.42); }
+  .foot a { color: inherit; }
+</style>
+</head>
+<body>
+<script>
+  // the app moved to /478/app/ (2026-12-16): anyone opening this page from an old home-screen icon, or who already has stars, goes straight to the app (stars in the address come along)
+  (() => { try {
+    const st = JSON.parse(localStorage.getItem("s478") || "{}");
+    if (matchMedia("(display-mode: standalone)").matches || navigator.standalone || new URLSearchParams(location.search).has("s") || Object.keys(st.days || {}).length) location.replace("app/" + location.search);
+  } catch (e) {} })();
+</script>
+<main>
+  <section class="hero">
+    <img class="icon" src="img/icon478.png" alt="4-7-8 app icon" width="84" height="84">
+    <h1>4-7-8 Breath App</h1>
+    <p class="sub">One powerful breath, <b>about a minute a day</b>.</p>
+    <p class="why">One of the most recommended breath patterns for stress, anxiety and sleep.</p>
+    <div class="wq"><span>“A natural tranquilizer for the nervous system.”</span><cite>Dr Andrew Weil</cite></div>
+  </section>
+
+  <section class="get" id="get-f1">
+    <div class="gift"><span class="lead">Leave your email and the app opens right away</span>I’ll send you the link too, so you don’t lose it.</div>
+    <form id="f1" novalidate>
+      <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      <input type="email" name="email" required placeholder="Your email" autocomplete="email">
+      <button type="submit">Start breathing, free</button>
+    </form>
+    <p class="nodl">No download. Opens right here.</p>
+    <div class="consent">Free. I’ll email you the link and an occasional note on breathing. Unsubscribe any time. <a href="/sleep-switch/privacy/">Privacy</a></div>
+    <div class="by"><img src="img/leo.jpg" alt="" width="32" height="32"><span>By Leo · breathwork since 2013, teaching since 2017</span></div>
+  </section>
+
+  <div class="screens" aria-label="App screens"><div class="strip">
+    <div class="fr"><div><img src="img/land-home.jpg" alt="Home: 7 days to a calmer mind" width="360" height="780"></div></div>
+    <div class="fr"><div><img src="img/land-practice.jpg" alt="The practice: follow the light, in 4, hold 7, out 8" width="360" height="780"></div></div>
+    <div class="fr"><div><img src="img/land-done.jpg" alt="After the practice: a new star and how calm you feel, before and after" width="360" height="780"></div></div>
+    <div class="fr"><div><img src="img/land-stars.jpg" alt="One star a day, 7 days in a row" width="360" height="780"></div></div>
+    <div class="fr"><div><img src="img/land-fin.jpg" alt="Day 7: your constellation is complete" width="360" height="780"></div></div>
+    <div class="fr" aria-hidden="true"><div><img src="img/land-home.jpg" alt="" width="360" height="780"></div></div>
+    <div class="fr" aria-hidden="true"><div><img src="img/land-practice.jpg" alt="" width="360" height="780"></div></div>
+    <div class="fr" aria-hidden="true"><div><img src="img/land-done.jpg" alt="" width="360" height="780"></div></div>
+    <div class="fr" aria-hidden="true"><div><img src="img/land-stars.jpg" alt="" width="360" height="780"></div></div>
+    <div class="fr" aria-hidden="true"><div><img src="img/land-fin.jpg" alt="" width="360" height="780"></div></div>
+  </div></div>
+
+  <p class="scap">What you get in the app</p>
+  <div class="perks">
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/></svg></div><div><b>A timer, any length</b><span>From 1 minute to an hour. Choose yours</span></div></div>
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/></svg></div><div><b>Fully guided</b><span>Every count timed in the right proportion. Follow the light and sound</span></div></div>
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/></svg></div><div><b>A tracker</b><span>One star a day helps you keep going</span></div></div>
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>See how you feel</b><span>Rate your calm before and after</span></div></div>
+  </div>
+
+
+  <section class="get" id="get-f2">
+    <div class="gift"><span class="lead">Start your first minute now</span>Leave your email and the app opens right away.</div>
+    <form id="f2" novalidate>
+      <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      <input type="email" name="email" required placeholder="Your email" autocomplete="email">
+      <button type="submit">Start breathing, free</button>
+    </form>
+    <p class="nodl">No download. Opens right here.</p>
+    <div class="consent">Free. I’ll email you the link and an occasional note on breathing. Unsubscribe any time. <a href="/sleep-switch/privacy/">Privacy</a></div>
+  </section>
+
+</main>
+<script>
+  // same signup as Sleep Switch: email → byleo-signup worker (Cloudflare) → systeme.io contact + tag; then the app opens.
+  // tag "478" needs the worker to accept it (prepared, not deployed yet) and a systeme.io rule that sends the 4-7-8 email.
+  const SIGNUP_URL = "https://byleo-signup.leo-daf.workers.dev", APP_URL = "app/" + location.search;
+  document.querySelectorAll("form").forEach((form) => {
+    const input = form.querySelector('input[name="email"]'), button = form.querySelector("button"), label = button.textContent;
+    const err = document.createElement("div"); err.className = "err"; err.hidden = true; form.after(err);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault(); err.hidden = true;
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Please enter a valid email address."; err.hidden = false; return; }
+      button.disabled = true; button.textContent = "Opening…";
+      try {
+        const res = await fetch(SIGNUP_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, tag: "478", website: form.website.value }) });
+        if (!res.ok) throw new Error(String(res.status));
+        location.href = APP_URL;
+      } catch {
+        location.href = APP_URL; // never leave them stuck: the app opens even if the email step failed
+      }
+    });
+  });
+</script>
+<!-- Cloudflare Web Analytics (no cookies) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ccec33f9702440bc9ad04e8fd7ba3077"}'></script>
+</body>
+</html>
