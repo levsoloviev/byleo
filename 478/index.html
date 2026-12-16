@@ -146,6 +146,29 @@
   .seg2 { flex: none; display: flex; padding: 3px; border-radius: 30px; background: rgba(255,255,255,.06); }
   .seg2 button { padding: 7px 12px; border-radius: 30px; font-size: 12.5px; color: var(--mute); }
   .seg2 button.on { background: #F7E3B0; color: #0A1020; font-weight: 600; }
+  /* install card (as Sleep Switch) */
+  .install { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 22px; padding: 14px 16px; border-radius: 20px; background: rgba(255,255,255,.05); border: 1px solid var(--faint); font-size: 12.5px; color: var(--mute); line-height: 1.45; }
+  .install img { width: 44px; height: 44px; border-radius: 11px; flex: none; }
+  .install > div > b { display: block; color: var(--fg); font-weight: 500; font-size: 14px; margin-bottom: 2px; }
+  .install .how { margin-top: 8px; padding: 7px 10px; border-radius: 10px; background: rgba(247,227,176,.08); color: rgba(244,241,236,.85); font-size: 12.5px; }
+  .install .how b { color: #F7E3B0; font-weight: 500; }
+  .install .how svg { width: 14px; height: 14px; vertical-align: -2px; fill: none; stroke: #F7E3B0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .install .ib { margin-top: 10px; border-radius: 30px; padding: 8px 16px; font-size: 13px; font-weight: 600; background: #F7E3B0; color: #0A1020; }
+  /* before-practice calm screen */
+  #pre .precard { margin-top: 18vh; }
+  #pre h2 { font-size: 24px; font-weight: 500; margin: 8px 0 18px; }
+  #pre .ghost { margin-top: 26px; }
+  .delta { margin: 4px 0 2px; font-size: 13.5px; color: rgba(244,241,236,.85); }
+  .delta b { color: #F7E3B0; font-weight: 600; }
+  /* reminder card */
+  .remind p { margin: 6px 0 10px; font-size: 14px; line-height: 1.5; }
+  .remind .when { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .remind .when button { padding: 7px 12px; border-radius: 30px; border: 1px solid rgba(244,241,236,.25); font-size: 12.5px; color: rgba(244,241,236,.9); }
+  .remind .when button.on { background: #F7E3B0; color: #0A1020; border-color: transparent; font-weight: 600; }
+  .remind .rrow { display: flex; gap: 8px; align-items: center; }
+  .remind input[type=time] { flex: none; padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(244,241,236,.25); background: rgba(255,255,255,.06); color: var(--fg); font: inherit; font-size: 15px; color-scheme: dark; }
+  .remind .rbtn { flex: 1; padding: 11px 12px; border-radius: 30px; background: var(--fg); color: #0A1020; font-weight: 600; font-size: 14px; }
+  .remind small { display: block; margin-top: 8px; font-size: 11.5px; color: var(--mute); }
   /* in-practice offer of the Faster count, first 2 rounds only (Leo 2026-12-16) */
   .fastpill { display: block; margin: 18px auto 0; padding: 9px 16px; border-radius: 30px; border: 1px solid rgba(244,241,236,.28); background: rgba(255,255,255,.09); color: rgba(244,241,236,.92); font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity .6s; }
   .fastpill b { color: #F7E3B0; font-weight: 600; }
@@ -247,8 +270,79 @@
   .opt small.long { color: var(--dot); }
   /* research line, as in Sleep Switch */
   .sdesc .res { margin: 16px 20px 0; }
-  .res div { padding: 12px 16px; border-radius: 16px; background: rgba(255,255,255,.05); font-size: 12.5px; line-height: 1.45; color: rgba(244,241,236,.78); }
-  .res b { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-bottom: 3px; }
+  /* research card: softly set apart from the points above (Leo 2026-12-16) */
+  .res div { padding: 13px 16px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(247,227,176,.09), rgba(255,255,255,.03) 70%); border: 1px solid rgba(247,227,176,.22); font-size: 12.5px; line-height: 1.5; color: rgba(244,241,236,.85); }
+  .res b { display: flex; align-items: center; gap: 6px; font-size: 9.5px; font-weight: 600; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; color: rgba(247,227,176,.9); margin-bottom: 5px; }
+  .res b svg { width: 13px; height: 13px; flex: none; fill: none; stroke: #F7E3B0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sdesc .res { margin-top: 20px; }
+
+  /* ===== Design review proposal (2026-12-16) ===== */
+  /* DR-1 home: Start stays in reach — sticks to the bottom of the screen until you scroll past its place */
+  #home .start { position: sticky; bottom: calc(env(safe-area-inset-bottom) + 14px); z-index: 5; min-height: 56px; box-shadow: 0 12px 34px rgba(6,10,24,.65), 0 0 0 1px rgba(247,227,176,.25); }
+  /* DR-2 home: tighter intro + shorter practice card, so card, choices and Start fit the first screen */
+  .intro { padding: 16px 16px 12px; margin-bottom: 12px; }
+  .intro h2 { font-size: 25px; margin: 6px 0 8px; }
+  /* Leo 2026-12-16: the photo floats; only the lines beside it step aside, with a small gap, the rest sits close under the title */
+  .intro .phm { position: relative; float: right; right: auto; top: auto; margin: -6px -6px 4px 12px; shape-outside: circle(50%); }
+  .intro .cap { margin-right: 0; }
+  .intro p.hiline { overflow: clip; } /* clip (not hidden) so the text wraps round the photo instead of the whole block narrowing */
+  .intro p.lead { font-size: 15px; margin-bottom: 2px; }
+  .intro p.why { font-size: 13px; }
+  .hello { margin: 0 0 6px; }
+  .days { margin-bottom: 12px; }
+  .slide { height: 214px; padding: 16px 18px; }
+  .slide svg#heroSvg { top: -6px; }
+  .slide .play { width: 46px; height: 46px; bottom: 16px; }
+  /* DR-3 home: progress framed as a card right under Start (markup moved), so day 4 sees its stars without scrolling */
+  .prog { background: var(--card); border: 1px solid var(--faint); border-radius: 24px; padding: 14px 16px 16px; margin: 4px 0 14px; }
+  .prog .everyday { margin: 14px 0 0; background: rgba(255,255,255,.04); }
+  .prog .note .resetnote { font-size: 12px; color: var(--mute); }
+  .install { margin-bottom: 18px; }
+  /* DR-4 home: choice tiles read as buttons — 64px tall, brighter labels, a small chevron */
+  .tiles button { position: relative; min-height: 64px; padding: 11px 6px 10px; }
+  .tiles span { color: rgba(244,241,236,.72); font-size: 11px; padding: 0 6px; } /* room for the chevron */
+  .tiles b { font-size: 14px; }
+  .tiles button::after { content: ""; position: absolute; right: 7px; top: 7px; width: 4px; height: 4px; border-right: 1.5px solid rgba(244,241,236,.35); border-bottom: 1.5px solid rgba(244,241,236,.35); transform: rotate(-45deg); }
+  .tiles button:active { background: #24396A; }
+  /* DR-5 pre + done: calm scale as 2 rows of 5, circles ~52px — thumb-sized at night */
+  .rate { grid-template-columns: repeat(5, 1fr); gap: 10px 8px; margin: 16px 0 10px; }
+  .rate button { width: 100%; max-width: 54px; justify-self: center; font-size: 17px; border-color: rgba(244,241,236,.32); }
+  .ratelbl { font-size: 12px; }
+  /* DR-6 pre: question centred in the screen, Skip as a quiet secondary action */
+  #pre { display: none; }
+  #pre.on { display: flex; flex-direction: column; justify-content: center; }
+  #pre .precard { margin-top: 0; padding-bottom: 8vh; }
+  #pre h2 { font-size: 26px; font-weight: 400; line-height: 1.25; }
+  #pre .ghost { border-color: transparent; color: var(--mute); margin-top: 18px; }
+  /* DR-7 practice: night mode — darker sky, count group closer to the dot, warmer number, clearer round dots, quieter top bar */
+  #practice::before { content: ""; position: fixed; inset: 0; background: rgba(6,10,24,.5); z-index: -1; pointer-events: none; }
+  #practice .ptop button { min-height: 40px; color: rgba(244,241,236,.5); }
+  #practice .ptop .cap { color: rgba(244,241,236,.45); }
+  #practice .ptop .ptime { font-size: 15px; font-weight: 300; letter-spacing: 0; color: rgba(244,241,236,.8); font-variant-numeric: tabular-nums; } /* light, as in Sleep Switch */
+  #pathBox { margin-top: 8vh; }
+  .word { margin-top: 0; }
+  .word .w { color: rgba(244,241,236,.88); }
+  .word .n { color: var(--dot); }
+  .word .h { color: rgba(244,241,236,.5); }
+  .rounds i { width: 9px; height: 9px; }
+  /* DR-8 done: the new star is the hero — less empty top, a bigger borderless sky, title close to it */
+  #done h1 { margin-top: 2vh; }
+  #done .lead { margin-bottom: 8px; }
+  #done .lead + .card { background: radial-gradient(90% 80% at 50% 50%, rgba(247,227,176,.07), rgba(255,255,255,0) 70%); border-color: transparent; padding: 6px 0; margin: 0 -10px 10px; }
+  #done .card { padding: 18px; }
+  #done > .ghost { margin-top: 18px; }
+  /* DR-9 day7: one clear next step — "Start another 7 days" is the filled primary, Back stays quiet */
+  #finished .ghost:first-of-type { background: var(--fg); color: #0A1020; font-weight: 600; border-color: transparent; }
+  #finished .ghost:last-of-type { border-color: transparent; color: var(--mute); }
+  /* DR-10 how + dur + about: sheets get a grab handle, 52px rows with a check on the choice, readable fine print */
+  .sheet .in { position: relative; padding-top: 30px; }
+  .sheet .in::before { content: ""; position: absolute; top: 10px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: rgba(244,241,236,.25); }
+  .opt { min-height: 54px; padding: 13px 4px; }
+  .opt > span small { margin-left: 6px; }
+  .opt.sel::after { content: ""; flex: none; width: 6px; height: 11px; margin: 0 6px 4px 12px; border-right: 2px solid #F7E3B0; border-bottom: 2px solid #F7E3B0; transform: rotate(45deg); }
+  .opt.sel { background: rgba(247,227,176,.06); border-radius: 12px; padding-left: 10px; padding-right: 8px; }
+  .disc { font-size: 11.5px; color: rgba(244,241,236,.55); }
+  .isafe { font-size: 12px; color: rgba(244,241,236,.58); }
 </style>
 </head>
 <body>
@@ -264,12 +358,12 @@
     <button class="phm" id="introPh" onclick="hiShow(true)" aria-label="Hi, I'm Leo"><img src="leo.jpg" alt=""><svg width="68" height="68" viewBox="0 0 68 68"><circle class="rg" cx="34" cy="34" r="32" fill="none" stroke="rgba(247,227,176,.55)" stroke-width="1.5"/><g class="orb"><circle cx="34" cy="2" r="6" fill="#F7E3B0" opacity=".18"/><circle cx="34" cy="2" r="3" fill="#F7E3B0"/></g></svg></button>
     <div class="cap">4-7-8 · 7 days</div>
     <h2><span class="n">7</span> days to a calmer mind</h2>
-    <p class="hiline" id="hiline"><b>Hi, I'm Leo.</b> Breathwork since 2013, teaching since 2017. When anxiety hits or sleep won't come, this is one of the breaths that really helps.</p>
+    <p class="hiline" id="hiline"><b>Hi, I'm Leo.</b> Breathwork since 2013, teaching since 2017. When anxiety hits or sleep won't come, this is one of the breaths that really help.</p>
     <p class="lead">One powerful breath, <b>about a minute a&nbsp;day</b>.</p>
     <p class="why" id="why">One of the most recommended breaths for stress, anxiety and sleep. Dr Andrew Weil calls it “a natural tranquilizer for the nervous system”.</p>
   </div>
 
-  <div class="slide" onclick="go()">
+  <div class="slide" onclick="preCalm()">
     <svg id="heroSvg" viewBox="0 0 400 230" aria-hidden="true"></svg>
     <div class="cap" style="color:rgba(244,241,236,.75)">7-day practice</div>
     <h3>4-7-8 Breathing</h3>
@@ -282,27 +376,28 @@
     <button onclick="openPick('time')"><span><svg class="ti" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Duration</span><b id="tTime"></b></button>
     <button onclick="openPick('sound')"><span><svg class="ti" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Sound</span><b id="tSound"></b></button>
   </div>
-  <div class="pace"><span>Count<small>Faster: the same 4-7-8 pattern, just faster</small></span><div class="seg2"><button id="pNorm" onclick="setPace(false)">Normal</button><button id="pFast" onclick="setPace(true)">Faster</button></div></div>
 
-  <button class="start" onclick="go()">Start</button>
-
+  <button class="start" onclick="preCalm()">Start</button><!-- DR-1: sticky Start -->
+  <!-- DR-3: the constellation moved up, right under Start; the install card now follows it -->
   <div class="prog">
     <svg class="sky7" id="track" viewBox="0 0 300 120" aria-label="Your 7-day constellation"></svg>
     <p class="note" id="trackNote"></p>
-    <div class="everyday"><b>Why every day?</b> A little every day often does more than a lot once in a while. That's how the brain builds a habit, like brushing your teeth: two minutes every day, not thirty at the weekend. I suggest trying 7 days and seeing what changes. You won't be disappointed.</div>
+    <div class="everyday"><b>Why every day?</b> A little every day does more than a lot now and then. That's how the brain builds a habit, like brushing your teeth: two minutes every day, not thirty at the weekend. I suggest trying 7 days and seeing what changes.</div>
   </div>
+
+  <div class="install" id="install"></div>
 
   <div class="quote" id="homeQuote"></div>
 
   <div class="sdesc">
     <div class="pic" style="background-image:url(morning-lake.jpg)"><div class="cap">what it does</div></div>
     <div class="pts">
-      <div><i><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/></svg></i><div><b>4 in, hold 7, 8 out</b><p>In through your nose, out slowly through your mouth. The hold settles the breath.</p></div></div>
+      <div><i><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/></svg></i><div><b>In 4, hold 7, out 8</b><p>In through your nose, out slowly through your mouth. The hold gives a busy mind one simple thing to do: count.</p></div></div>
       <div><i><svg viewBox="0 0 24 24"><path d="M4 5h16v10.5H9.5L5 19v-3.5H4z"/></svg></i><div><b>When stress or anxiety hits</b><p>Before an exam, a hard call or a big meeting. Start with 4 rounds, about a minute.</p></div></div>
       <div><i><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg></i><div><b>When you can’t fall asleep</b><p>The hold and the long breath out slow your heartbeat, so the body can settle into sleep.</p></div></div>
       <div><i><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg></i><div><b>From an old yoga breath</b><p>Shaped into 4‑7‑8 by Dr Andrew Weil from pranayama, the ancient yogic science of breath.</p></div></div>
     </div>
-    <div class="res"><div><b>Physiological Reports, 2022</b>In healthy young adults, a few rounds of 4‑7‑8 brought the heart into a calmer rhythm and improved blood pressure: signs the body is relaxing.</div></div>
+    <div class="res"><div><b><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9"/></svg>Research · Physiological Reports, 2022</b>In healthy young adults, a few rounds of 4‑7‑8 brought the heart into a calmer rhythm and improved blood pressure: signs the body is relaxing.</div></div>
   </div>
 
   <div class="foot"><button onclick="openAbout()">About</button> · byleo.org</div>
@@ -310,24 +405,42 @@
 
 <!-- PRACTICE -->
 <section class="screen" id="practice">
-  <div class="ptop"><button onclick="stopNow()">End</button><span class="cap" id="pDay">Day 1 of 7</span><button id="sndBtn" onclick="toggleSound()">Sound on</button></div>
+  <div class="ptop"><button onclick="stopNow()">End</button><span class="ptime" id="pDay"></span><!-- time left, counting down (Leo 2026-12-16: the mind needs the total time); no "Day N of 7" --><button id="sndBtn" onclick="toggleSound()">Sound on</button></div>
   <div id="pathBox"><svg id="pathSvg" viewBox="0 0 400 260" aria-hidden="true"></svg></div>
   <div class="word"><div class="w" id="pw"></div><div class="n" id="pn"></div><div class="h" id="ph"></div></div>
   <div class="rounds" id="rounds"></div>
-  <button class="fastpill" id="fastPill" onclick="goFaster()">7 feels too long? Tap for the <b>Faster</b> count</button>
+</section>
+
+<!-- BEFORE: one tap, so the change shows afterwards (Leo 2026-12-16) -->
+<section class="screen" id="pre">
+  <div class="precard">
+    <div class="cap">before you start</div>
+    <h2>How calm do you feel right now?</h2>
+    <div class="rate" id="preRate"></div>
+    <div class="ratelbl"><span>tense</span><span>very calm</span></div>
+    <button class="ghost" onclick="go()">Skip</button>
+  </div>
 </section>
 
 <!-- DONE -->
 <section class="screen" id="done">
   <div class="cap" id="dCap">Day 1 of 7 · done</div>
   <h1 id="dTitle">Beautiful work.</h1>
-  <p class="lead" id="dLead">Come back tomorrow for day 2. Seven days in a row, no skipping.</p>
+  <p class="lead" id="dLead">See you tomorrow for day 2.</p>
   <div class="card"><svg class="sky7" id="dSky" viewBox="0 0 300 120"></svg></div>
   <div class="card">
     <div class="cap">How calm do you feel now?</div>
+    <div class="delta" id="delta"></div>
     <div class="rate" id="rate"></div>
-    <div class="ratelbl"><span>still tense</span><span>very calm</span></div>
+    <div class="ratelbl"><span>tense</span><span>very calm</span></div>
     <div class="calmnow" id="calmNow"><div class="cap">Your calm, day by day</div><div id="calm1"></div></div>
+  </div>
+  <div class="card remind" id="remind">
+    <div class="cap">a reminder for tomorrow</div>
+    <p>When suits you tomorrow? It's easier if you link it to something you already do.</p>
+    <div class="when" id="when"></div>
+    <div class="rrow"><input type="time" id="rTime" value="22:30"><button class="rbtn" onclick="addReminder()">Add to my calendar</button></div>
+    <small>A daily reminder for the rest of your 7 days, in your phone's calendar.</small>
   </div>
   <div class="quote" id="doneQuote"></div>
   <button class="ghost" onclick="home()">Back</button>
@@ -337,8 +450,8 @@
 <section class="screen" id="finished">
   <div class="finish" style="margin-top:8vh">
     <div class="cap">Challenge complete</div>
-    <h1>7 stars. The Calm One.</h1>
-    <p class="lead">You kept a promise to yourself for a whole week. Keep the breath: it is yours now.</p>
+    <h1>7 stars. Your constellation is complete.</h1>
+    <p class="lead">You kept a promise to yourself for a whole week. The breath is yours now. Use it whenever you need it.</p>
   </div>
   <div class="card"><svg class="sky7" id="fSky" viewBox="0 0 300 120"></svg></div>
   <div class="card">
@@ -368,11 +481,11 @@
     <ol class="how">
       <li>Sit or lie comfortably.</li>
       <li>Breathe in quietly through your nose for <b>4</b>.</li>
-      <li>Hold your breath for <b>7</b>, no strain.</li>
+      <li>Hold for <b>7</b>, without strain.</li>
       <li>Breathe out slowly through your mouth for <b>8</b>, with a soft whoosh.</li>
-      <li>Follow the light for the first rounds to learn the rhythm. Then close your eyes and follow the sound of the breath.</li>
+      <li>Follow the light for the first rounds. Once you know the rhythm, close your eyes and follow the sound.</li>
     </ol>
-    <div class="itip"><b>tip</b>If holding for 7 feels too long, switch the count to <strong style="font-weight:600;color:var(--fg)">Faster</strong>: the same 4&#8209;7&#8209;8 pattern, just faster.</div>
+    
     <p class="isafe">Feel dizzy or light-headed? Stop and breathe normally. This app doesn't replace your doctor.</p>
     <button class="start" onclick="closeSheets()">Got it</button></div>
 </div>
@@ -388,14 +501,21 @@ st.days = st.days || {}; if (st.scale !== 10) { Object.values(st.days).forEach(d
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 const dayKey = d => { const z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
 const addDays = (k, n) => { const d = new Date(k + 'T12:00:00'); d.setDate(d.getDate() + n); return dayKey(d); };
-const today = () => dayKey(new Date());
+const today = () => dayKey(new Date(Date.now() - 4 * 3600e3)); // a day ends at 4 a.m., so a breath at 00:20 still counts for the night before
 st.firstOpen = st.firstOpen || Object.keys(st.days).sort()[0] || today(); save(); // Leo 2026-12-16: day 1 = the day the app is first opened
 
 // the current run of days in a row (ends today or yesterday); a missed day breaks it
 function streak() {
   if (st.since && st.since > today()) st.since = null;
-  let k = st.days[today()] ? today() : addDays(today(), -1), list = [];
-  while (st.days[k] && (!st.since || k >= st.since)) { list.unshift(k); k = addDays(k, -1); }
+  // Leo 2026-12-16: one missed day ("a cloudy night") per run is forgiven; a second one starts a new sky
+  const first = Object.keys(st.days).sort()[0];
+  let k = st.days[today()] ? today() : addDays(today(), -1), list = [], cloud = null;
+  while (first && k >= first && (!st.since || k >= st.since)) {
+    if (st.days[k]) list.unshift(k); else if (cloud) break; else cloud = k;
+    k = addDays(k, -1);
+  }
+  if (cloud && (!list.length || cloud < list[0])) cloud = null; // only a gap between practised days counts
+  streak.cloud = cloud;
   return list.slice(-7);
 }
 const lastDone = () => Object.keys(st.days).sort().pop();
@@ -532,23 +652,24 @@ function show(id) { document.querySelectorAll('.screen').forEach(s => s.classLis
 function home() { render(); show('home'); }
 function render() {
   const run = streak(), doneToday = !!st.days[today()], n = run.length;
-  const last = lastDone(), broken = last && last < addDays(today(), -1) && !st.complete;
+  const last = lastDone(), broken = last && !n && !st.complete;
   document.getElementById('track').innerHTML = skySVG(Math.min(n, 7), { id: 'h', next: !doneToday && n < 7 });
   let note;
-  if (st.complete && n >= 7) note = '<b>7 days in a row. Done!</b> Keep going as long as you like.';
-  else if (broken) note = 'You missed a day, so a new sky begins: <b>star 1 today</b>.';
+  if (st.complete && n >= 7) note = '<b>7 days. Your sky is complete.</b> Keep going as long as you like.';
+  else if (broken) note = 'A new sky begins today, with <b>star 1</b>.';
   else if (!n) note = 'One star a day. <b>7 days in a row</b> make your constellation.';
+  else if (streak.cloud && streak.cloud >= addDays(today(), -1) && !doneToday) note = `Yesterday was a cloudy night. Your sky is still here, and today lights <b>star ${n + 1}</b>.`;
   else if (doneToday) note = `<b>Star ${n} is lit.</b> ${n < 7 ? `Come back tomorrow for star ${n + 1}.` : ''}`;
-  else note = `Today lights <b>star ${n + 1} of 7</b>. Don't break the chain.`;
-  if (!(st.complete && n >= 7)) note += '<span class="resetnote">Miss a day and your stars go out: the sky starts again from star 1.</span>'; // Leo 2026-12-16: say it up front
+  else note = `Today lights <b>star ${n + 1} of 7</b>.`;
+  if (!(st.complete && n >= 7)) note += `<span class="resetnote">${streak.cloud ? 'You\'ve used your cloudy night. If you miss another day, the sky starts again.' : 'Miss a day? One cloudy night is fine. After a second one, the sky starts again.'}</span>`; // Leo 2026-12-16: say it up front
   document.getElementById('trackNote').innerHTML = note;
   const firstDay = st.firstOpen === today(); // Leo 2026-12-16: the day the app is first opened always shows the Weil quote from the pin
   document.getElementById('homeQuote').innerHTML = qHTML(firstDay ? QUOTES[0] : QUOTES[dayNo() % QUOTES.length]);
   document.getElementById('tTime').textContent = dur().l;
-  document.getElementById('pNorm').classList.toggle('on', paceF() === 1); document.getElementById('pFast').classList.toggle('on', paceF() !== 1);
-  document.getElementById('cardMeta').textContent = `in 4 · hold 7 · out 8 · ${dur().s || dur().l}`;
+  renderInstall();
+  document.getElementById('cardMeta').textContent = 'in 4 · hold 7 · out 8'; // no duration on the card: it lives in the Duration tile (Leo 2026-12-16)
   const hr = new Date().getHours(); document.getElementById('hello').textContent = hr >= 17 || hr < 4 ? 'Good evening' : hr < 12 ? 'Good morning' : 'Good afternoon';
-  const now = new Date(), dow = now.getDay();
+  const now = new Date(Date.now() - 4 * 3600e3), dow = now.getDay();
   document.getElementById('days').innerHTML = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((x, i) => { const d = new Date(now); d.setDate(now.getDate() - dow + i); return `<span class="${i === dow ? 'on' : ''} ${st.days[dayKey(d)] ? 'done' : ''}">${x}</span>`; }).join('');
   document.getElementById('tSound').textContent = { '1': 'Breath + bowls', '0': 'Breath only', off: 'Silent' }[pref('bowls', '1')] || 'Breath + bowls';
 }
@@ -561,8 +682,7 @@ const DURS = [{ r: 3, l: '1 minute', s: 'quick reset' }, { r: 4, l: '4 rounds', 
 const pref = (k, d) => { try { const v = localStorage.getItem('s478.' + k); return v == null ? d : v; } catch (e) { return d; } };
 const setPref = (k, v) => { try { localStorage.setItem('s478.' + k, v); } catch (e) {} };
 const PACE = 0.7; // Faster count = the same 4-7-8 pattern at 0.7 of the time, as in Sleep Switch
-const paceF = () => pref('pace', '1') === 'fast' ? PACE : 1;
-function setPace(fast) { setPref('pace', fast ? 'fast' : '1'); render(); }
+const paceF = () => 1; // Leo 2026-12-16: no Normal/Faster switch on Home; every practice starts at the normal count, Faster is offered inside the practice for that one session
 const BYMIN = [0, 3, 4, 5, 6, 7, 8]; // durations given in minutes: more rounds at the faster count
 const dur = () => { const i = +pref('dur', 1), d = DURS[i] || DURS[1], f = paceF(); if (f === 1) return d; const r = BYMIN.includes(i) ? Math.round(d.r / f) : d.r; return Object.assign({}, d, { r, s: i === 1 ? '1 min' : i === 2 ? '1¾ min' : d.s }); };
 const withBowls = () => pref('bowls', '1') === '1';
@@ -574,7 +694,7 @@ function openPick(kind) {
   if (kind === 'time') {
     document.getElementById('pickCap').textContent = 'Duration';
     const row = (d, i) => `<button class="opt${(DURS[+pref('dur', 1)] ? +pref('dur', 1) : 1) === i ? ' sel' : ''}" onclick="setPref('dur',${i});closeSheets();render()"><span>${d.l} <small>${paceF() !== 1 && i === 1 ? '1 min' : paceF() !== 1 && i === 2 ? '1¾ min' : d.s}</small></span>${d.rec ? '<small class="rec">' + d.rec + '</small>' : ''}</button>`;
-    L.innerHTML = DURS.map((d, i) => d.own ? '' : row(d, i)).join('') + '<div class="cap own">your choice</div>' + DURS.map((d, i) => d.own ? row(d, i).replace('</button>', '<small class="long">longer</small></button>') : '').join('') + '<p class="isafe">More than 8 rounds is beyond what beginners are advised. Your choice, at your own risk; stop if you feel dizzy.</p>';
+    L.innerHTML = DURS.map((d, i) => d.own ? '' : row(d, i)).join('') + '<div class="cap own">your choice</div>' + DURS.map((d, i) => d.own ? row(d, i).replace('</button>', '<small class="long">longer</small></button>') : '').join('') + '<p class="isafe">Beginners are usually advised to do no more than 8 rounds. Longer is your choice, at your own risk. Stop if you feel dizzy.</p>';
   } else {
     document.getElementById('pickCap').textContent = 'Sound';
     L.innerHTML = [['1', 'Breath + bowls', 'a soft singing bowl every two rounds'], ['0', 'Breath only', 'just the sound of the breath'], ['off', 'Silent', 'no sound, follow the light']].map(([v, l, d]) => `<button class="opt${pref('bowls', '1') === v ? ' sel' : ''}" onclick="setPref('bowls','${v}');closeSheets();render()"><span>${l}<br><small style="text-transform:none;letter-spacing:0;font-size:12.5px">${d}</small></span></button>`).join('');
@@ -609,7 +729,7 @@ function go() {
   audioInit(true);
   const n = streak().length, doneToday = !!st.days[today()];
   run = { t0: performance.now() + READY * 1000, last: -1, day: doneToday ? n : n + 1, done: false, rounds: dur().r, f: paceF() };
-  document.getElementById('pDay').textContent = `Day ${Math.min(7, run.day)} of 7`;
+  document.getElementById('pDay').textContent = fmt(run.rounds * R * run.f);
   document.getElementById('sndBtn').textContent = soundOn ? 'Sound on' : 'Sound off';
   document.getElementById('rounds').innerHTML = run.rounds <= 8 ? '<i></i>'.repeat(run.rounds) : '';
   try { navigator.wakeLock?.request('screen').then(w => run && (run.wake = w)).catch(() => {}); } catch (e) {}
@@ -618,43 +738,76 @@ function go() {
 }
 function tick(now) {
   if (!run || run.done) return;
-  const Tr = (now - run.t0) / 1000, T = Tr / run.f; // T counts in 4-7-8 'seconds'; at the faster count they pass quicker
+  const Tr = (now - run.t0) / 1000, T = Tr / run.f;
+  document.getElementById('pDay').textContent = fmt(run.rounds * R * run.f - Math.max(0, Tr)); // T counts in 4-7-8 'seconds'; at the faster count they pass quicker
   drawPath(document.getElementById('pathSvg'), T, { speed: 20, hi: 70, lo: 190, rounds: run.rounds, from: 0 });
   const pw = document.getElementById('pw'), pn = document.getElementById('pn'), ph = document.getElementById('ph');
-  if (T < 0) { pw.textContent = 'Get ready'; pn.textContent = Math.ceil(-Tr); ph.textContent = 'get comfortable, we start with a breath in'; }
+  if (T < 0) { pw.textContent = 'Get ready'; pn.textContent = Math.ceil(-Tr); ph.textContent = 'Get comfortable. We start with a breath in.'; }
   else if (T >= run.rounds * R) { bowl(146.83); finish(); return; }
   else {
     const r = Math.floor(T / R), p = phaseAt(T % R), idx = r * 3 + p.i;
     if (idx !== run.last) { run.last = idx; breathSound(p.i, p.ph.s * run.f); if (p.i === 0 && r % 2 === 0) bowl(r % 4 === 0 ? 146.83 : 220); document.querySelectorAll('#rounds i').forEach((el, k) => el.classList.toggle('on', k <= r)); }
     pw.textContent = p.ph.w; pn.textContent = p.n; ph.textContent = p.ph.h;
   }
-  document.getElementById('fastPill').classList.toggle('on', run.f === 1 && T < 2 * R);
   requestAnimationFrame(tick);
 }
+const WHEN = [['In bed', '22:30'], ['After brushing teeth', '22:00'], ['With morning coffee', '08:00'], ['After lunch', '13:30']];
+function whenUI() { document.getElementById('when').innerHTML = WHEN.map(([l, t]) => `<button class="${document.getElementById('rTime').value === t ? 'on' : ''}" onclick="document.getElementById('rTime').value='${t}';whenUI();st.rLabel='${l}'">${l}</button>`).join(''); }
+function addReminder() {
+  const t = (document.getElementById('rTime').value || '22:30').replace(':', ''), left = Math.max(1, 7 - streak().length), d0 = addDays(today(), 1).replace(/-/g, '');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//byleo.org//478//EN', 'BEGIN:VEVENT', 'UID:478-' + d0 + '-' + t + '@byleo.org', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART:' + d0 + 'T' + t + '00', 'DURATION:PT5M', 'RRULE:FREQ=DAILY;COUNT=' + left,
+    'SUMMARY:4-7-8 · light today\'s star', 'DESCRIPTION:About a minute. ' + (st.rLabel ? st.rLabel + '. ' : '') + 'https://byleo.org/478/', 'URL:https://byleo.org/478/', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:4-7-8 · about a minute', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'breathe-478.ics'; document.body.appendChild(a); a.click(); a.remove();
+  st.reminder = today(); save(); document.getElementById('remind').innerHTML = '<div class="cap">a reminder for tomorrow</div><p>Your calendar will remind you. See you tomorrow.</p>';
+}
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const UA = navigator.userAgent, isIOS = /iphone|ipad|ipod/i.test(UA), inApp = /Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(UA);
+let deferred = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; renderInstall(); });
+function renderInstall() {
+  const el = document.getElementById('install');
+  if (standalone) { el.style.display = 'none'; return; }
+  const share = '<svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+  const how = inApp ? (isIOS ? '<div class="how">1. Tap <b>⋯</b> at the top, then <b>Open in external browser</b><br>2. In Safari tap Share ' + share + ' then <b>Add to Home Screen</b></div>'
+                             : '<div class="how">1. Tap <b>⋮</b> at the top, then <b>Open in Chrome</b><br>2. In Chrome tap <b>⋮</b> then <b>Install app</b></div>')
+    : deferred ? '<button class="ib" onclick="deferred.prompt()">Install the app</button>'
+    : isIOS ? '<div class="how">Tap Share ' + share + ' then <b>Add to Home Screen</b></div>'
+    : /android/i.test(UA) ? '<div class="how">Tap menu <b>⋮</b> then <b>Install app</b></div>'
+    : '<div class="how">iPhone: Share → <b>Add to Home Screen</b> · Android: ⋮ → <b>Install app</b></div>';
+  el.innerHTML = '<img src="icon478-192.png" alt=""><div><b>Keep it on your home screen</b><span>' + (Object.keys(st.days).length ? 'One tap tomorrow, no searching for the link.' : 'Add it before you start, so your stars stay in the app. Then it\'s one tap away tomorrow.') + '</span>' + how + '</div>';
+}
+function preCalm() {
+  document.getElementById('preRate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button onclick="preRun=${v};go()">${v}</button>`).join('');
+  preRun = 0; show('pre');
+}
+let preRun = 0;
 function goFaster() { // switch to the Faster count mid-practice, without a jump
   if (!run || run.done || run.f !== 1) return;
-  setPref('pace', 'fast'); const now = performance.now(), T = (now - run.t0) / 1000;
+  const now = performance.now(), T = (now - run.t0) / 1000;
   if (T > 0) run.t0 = now - T * PACE * 1000;
   run.f = PACE; const i = +pref('dur', 1);
-  if (BYMIN.includes(i)) { run.rounds = dur().r; document.getElementById('rounds').innerHTML = run.rounds <= 8 ? '<i></i>'.repeat(run.rounds) : ''; }
+  if (BYMIN.includes(i)) { run.rounds = Math.round((DURS[i] || DURS[1]).r / PACE); document.getElementById('rounds').innerHTML = run.rounds <= 8 ? '<i></i>'.repeat(run.rounds) : ''; }
 }
+const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function endRun() { try { run?.wake?.release(); } catch (e) {} }
 function stopNow() { if (run && !run.done) { ping('stop', Math.max(0, (performance.now() - run.t0) / 60000)); run.done = true; endRun(); } run = null; home(); }
 function finish() {
   run.done = true; endRun();
   const k = today(), first = !Object.keys(st.days).length, again = !!st.days[k]; // again: today's star is already lit
   if (streak().length === 0 && !st.days[k]) st.since = k; // a fresh run starts today
-  st.days[k] = { n: (st.days[k]?.n || 0) + 1, calm: st.days[k]?.calm || 0 };
+  st.days[k] = { n: (st.days[k]?.n || 0) + 1, calm: st.days[k]?.calm || 0, before: preRun || st.days[k]?.before || 0 };
+  document.getElementById('delta').innerHTML = '';
   const n = streak().length; let justDone = false;
   if (n >= 7 && !st.complete) { st.complete = k; justDone = true; }
   save();
   ping('finish', run.rounds * R * run.f / 60, { d: n, f: first ? 1 : 0 });
   if (justDone) ping('day7', 0, { d: 7 });
-  const m = Math.min(n, 7), MSG = [, ['The first star.', 'The hardest step is done. Come back tomorrow for star 2.'], ['Two stars, one line.', 'A pattern is starting. See you tomorrow for star 3.'], ['Three in a row.', 'Your body is learning the rhythm. Star 4 tomorrow.'], ['Past halfway.', 'More than half your sky is lit. Star 5 tomorrow.'], ['Five stars.', 'Notice anything? Calmer starts, easier evenings. Two to go.'], ['One star to go.', 'Tomorrow your constellation is complete.'], ['Seven days. The Calm One.', 'Your constellation is complete. Tap how calm you feel.']];
+  const m = Math.min(n, 7), MSG = [, ['The first star.', 'The hardest step is done. Come back tomorrow for star 2.'], ['Two stars, one line.', 'A pattern is starting. See you tomorrow for star 3.'], ['Three in a row.', 'Your body is learning the rhythm. Star 4 tomorrow.'], ['Past halfway.', 'Star 5 tomorrow.'], ['Five stars.', 'Noticed any change? Two stars to go.'], ['One star to go.', 'Tomorrow your constellation will be complete.'], ['Seven days. The Calm One.', 'Your constellation is complete. How calm do you feel?']];
   document.getElementById('dCap').textContent = again ? `Star ${m} of 7 · already lit today` : `Star ${m} of 7 · lit`;
   document.getElementById('dTitle').textContent = again ? 'Beautiful work.' : MSG[m][0];
-  document.getElementById('dLead').textContent = again ? (m >= 7 ? 'Your constellation is already complete. Breathe whenever you like.' : `Today's star is already lit: one star a day. Come back tomorrow for star ${m + 1}.`) : MSG[m][1];
+  document.getElementById('dLead').textContent = again ? (m >= 7 ? 'Your constellation is already complete. Breathe whenever you like.' : `Today's star is already lit. Come back tomorrow for star ${m + 1}.`) : MSG[m][1];
   document.getElementById('doneQuote').innerHTML = qHTML(QUOTES[(dayNo() + 1) % QUOTES.length]);
+  const rem = document.getElementById('remind'); rem.style.display = st.reminder || n >= 7 ? 'none' : ''; if (!st.reminder) whenUI();
   document.getElementById('dSky').innerHTML = skySVG(Math.min(n, 7), { id: 'd', newStar: !again });
   setTimeout(() => calmNow(false), 0);
   document.getElementById('rate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button onclick="rate(${v})" class="${st.days[k].calm === v ? 'sel' : ''}">${v}</button>`).join('');
@@ -665,6 +818,7 @@ function rate(v) {
   const k = today(); if (!st.days[k]) return; st.days[k].calm = v; save();
   [...document.querySelectorAll('#rate button')].forEach((b, i) => b.classList.toggle('sel', i + 1 === v));
   calmNow(true);
+  const b = st.days[k].before; document.getElementById('delta').innerHTML = b ? `Before: <b>${b}</b> → now: <b>${v}</b>${v > b ? ' &nbsp;·&nbsp; ' + (v - b) + (v - b === 1 ? ' point' : ' points') + ' calmer' : ''}` : '';
   if (run && run.justDone) setTimeout(showFinished, 600);
 }
 function calmNow(grow) { // 7 bars: the days of this run so far, today's bar in place
