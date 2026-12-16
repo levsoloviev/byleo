@@ -3,844 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>4-7-8 · 7 days</title>
-<meta name="description" content="Dr Andrew Weil's 4-7-8 breath, guided, with a simple 7-day tracker. Free, by Leo Soloviev.">
-<meta name="theme-color" content="#2A447A">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon478-180.png">
-<link rel="icon" href="icon478-192.png">
+<title>4-7-8 Breath App · free · Leo Soloviev</title>
+<meta name="description" content="One powerful breath, about a minute a day. A free 4-7-8 breathing app, fully guided by light and sound, with a 7-day tracker. By breathwork coach Leo Soloviev.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="byleo.org">
+<meta property="og:title" content="4-7-8 Breath App">
+<meta property="og:description" content="One powerful breath, about a minute a day. A free, fully guided 7-day breathing app.">
+<meta property="og:image" content="img/land-home.jpg">
+<meta name="theme-color" content="#15233F">
+<link rel="icon" href="img/icon478.png">
+<link rel="apple-touch-icon" href="img/icon478.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* 4-7-8 · 7 days (Leo 2026-12-16): the Sleep Switch "moon" look — navy night, stars, cream-gold dot, lilac 4-7-8 glow.
-     The practice shows the breath as the scrolling path from the 044 sunset reel (FB 1.1M): rise 4 · flat 7 · fall 8. */
-  :root { --bg: #15233F; --card: #1C2D52; --fg: #F4F1EC; --mute: rgba(244,241,236,.58); --faint: rgba(244,241,236,.14); --dot: #F7E3B0; --lilac: #8FB4E8; --lilac2: #CFE0FA; --glow: #1F3F7A; }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; min-height: 100%; background: var(--bg); }
-  body { background: radial-gradient(100% 55% at 50% 0%, #3A5A9A 0%, #15233F 70%) fixed, #15233F; }
-  body { color: var(--fg); font-family: Manrope, -apple-system, system-ui, sans-serif; font-weight: 300; overflow-x: hidden; }
-  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
-  #sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; transition: opacity 1.2s; }
-  .screen { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; min-height: 100vh; display: none; padding: calc(env(safe-area-inset-top) + 22px) 22px calc(env(safe-area-inset-bottom) + 40px); }
-  .screen.on { display: block; }
-  .glow { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: none; }
-  .cap { font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
-  h1 { font-size: 30px; font-weight: 400; margin: 6px 0 6px; letter-spacing: -.01em; }
-  .lead { font-size: 15px; line-height: 1.55; color: var(--mute); margin: 0 0 22px; }
-  .pill { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 5px 11px; border-radius: 20px; color: #0E1D3C; background: var(--lilac2); }
-
-  /* hero: the live breath path */
-  .hero { position: relative; border-radius: 28px; overflow: hidden; background: linear-gradient(180deg, #0C1330 0%, #0A1020 100%); border: 1px solid rgba(255,255,255,.06); margin-bottom: 26px; }
-  .hero svg { display: block; width: 100%; height: auto; }
-  .hero .lbl { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-size: 13px; color: var(--mute); }
-  .hero .lbl b { color: var(--fg); font-weight: 400; }
-
-  /* 7-day tracker */
-  .card { background: var(--card); border: 1px solid rgba(255,255,255,.06); border-radius: 24px; padding: 20px; margin-bottom: 18px; }
-  .track { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 16px 0 8px; }
-  .day { text-align: center; }
-  .day i { display: block; width: 34px; height: 34px; margin: 0 auto 6px; border-radius: 50%; border: 1px solid var(--faint); position: relative; }
-  .day.done i { border-color: transparent; background: radial-gradient(circle at 50% 50%, var(--dot) 0 9px, rgba(247,227,176,.25) 10px, rgba(247,227,176,0) 17px); }
-  .day.today i { border-color: var(--fg); }
-  .day.today.done i { border-color: transparent; }
-  .day span { font-size: 10px; letter-spacing: .1em; color: var(--mute); }
-  .day.done span { color: var(--dot); }
-  .note { font-size: 13px; line-height: 1.5; color: var(--mute); margin: 8px 0 0; }
-  .note b { color: var(--fg); font-weight: 500; }
-  .calm { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; height: 54px; align-items: end; margin-top: 14px; }
-  .calm div { border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, var(--lilac) 0%, rgba(143,180,232,.25) 100%); min-height: 3px; }
-  .calm div.empty { background: var(--faint); height: 3px; }
-  /* after the calm rating: the 7-day bars appear right away, today's bar grows in (Leo 2026-12-16) */
-  .resetnote { display: block; margin-top: 4px; font-size: 12.5px; color: rgba(244,241,236,.7); }
-  .calmnow { display: none; margin-top: 16px; padding-top: 4px; border-top: 1px solid var(--faint); }
-  .calmnow.on { display: block; }
-  .calm div { transition: height .7s cubic-bezier(.2,.8,.2,1); }
-  /* calm chart: a top line = very calm, a base line = tense, so the bars read at a glance (Leo 2026-12-16) */
-  .chart { display: grid; grid-template-columns: auto 1fr; gap: 8px; margin-top: 12px; }
-  .chart .ax { display: flex; flex-direction: column; justify-content: space-between; height: 64px; font-size: 10.5px; color: var(--mute); text-align: right; line-height: 1; }
-  .chart .ax span:first-child { transform: translateY(-50%); } .chart .ax span:last-child { transform: translateY(50%); } /* labels sit on their lines */
-  .chart .plot { height: 64px; border-top: 1px dashed rgba(244,241,236,.25); border-bottom: 1px solid rgba(244,241,236,.4); }
-  .chart .calm { height: 100%; margin-top: 0; gap: 5px; }
-  .calmlbl { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin-top: 6px; }
-
-  .start { display: block; width: 100%; padding: 17px; border-radius: 40px; background: var(--fg); color: #0A1020; font-weight: 600; font-size: 16px; margin: 6px 0 26px; }
-  .start small { display: block; font-weight: 400; font-size: 12px; opacity: .65; margin-top: 2px; }
-
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
-  .steps div { background: var(--card); border: 1px solid rgba(255,255,255,.06); border-radius: 18px; padding: 14px 10px; text-align: center; }
-  .steps b { display: block; font-size: 28px; font-weight: 300; color: var(--dot); }
-  .steps span { font-size: 12px; line-height: 1.35; color: var(--mute); }
-  .why { list-style: none; padding: 0; margin: 0; }
-  .why li { position: relative; padding: 0 0 12px 22px; font-size: 14px; line-height: 1.5; }
-  .why li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--lilac); }
-  .why li small { display: block; color: var(--mute); font-size: 12.5px; }
-  .quote { font-size: 17px; line-height: 1.5; font-weight: 300; margin: 0; }
-  .quote .mark { font-family: Georgia, serif; color: var(--dot); font-size: 28px; line-height: 0; vertical-align: -10px; margin-right: 4px; }
-  .quote cite { display: block; font-style: normal; font-size: 12px; letter-spacing: .06em; color: var(--mute); margin-top: 10px; }
-  .safe { font-size: 12px; line-height: 1.55; color: var(--mute); margin: 18px 4px 0; }
-  .foot { text-align: center; font-size: 12px; letter-spacing: .12em; color: rgba(244,241,236,.4); margin-top: 26px; }
+  /* 4-7-8 · 7 days landing (Leo 2026-12-16): built like the Sleep Switch landing, in the app's D3 "Twilight blue" */
+  :root { --fg: #F4F1EC; --mute: rgba(244,241,236,.6); --faint: rgba(244,241,236,.14); --gold: #F7E3B0; --card: #1C2D52; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #15233F; }
+  body { color: var(--fg); font-family: Manrope, -apple-system, system-ui, sans-serif; font-weight: 300; background: radial-gradient(100% 55% at 50% 0%, #3A5A9A 0%, #15233F 70%) fixed, #15233F; }
+  main { position: relative; max-width: 460px; margin: 0 auto; padding: 0 22px 44px; overflow: hidden; }
+  .hero { padding: 46px 0 0; text-align: center; }
+  .hero .icon { display: block; width: 84px; height: 84px; margin: 0 auto; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  .hero .cap { margin-top: 18px; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  h1 { font-size: 36px; font-weight: 300; line-height: 1.12; letter-spacing: -.02em; margin: 18px 0 10px; text-wrap: balance; }
+  h1 .n { color: var(--gold); font-weight: 500; }
+  .hero .sub { margin: 0 auto; max-width: 340px; font-size: 18px; line-height: 1.45; text-wrap: balance; }
+  .hero .sub b { font-weight: 600; color: #fff; }
+  .hero .why { margin: 12px auto 0; max-width: 320px; font-size: 14.5px; line-height: 1.55; color: rgba(244,241,236,.72); text-wrap: balance; }
+  /* Weil quote: set apart by a short gold line, same font (Leo 2026-12-16: designed, not three loose texts) */
+  .hero .wq { margin: 16px auto 0; max-width: 320px; padding-top: 14px; position: relative; font-size: 16px; line-height: 1.45; color: var(--fg); text-wrap: balance; }
+  .hero .wq::before { content: ''; position: absolute; top: 0; left: 50%; width: 36px; height: 1px; margin-left: -18px; background: rgba(247,227,176,.6); }
+  .hero .wq cite { display: block; margin-top: 6px; font-style: normal; font-size: 10.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(247,227,176,.85); }
+  .screens { position: relative; margin: 28px -22px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .strip { display: flex; gap: 14px; width: max-content; padding: 6px 0 18px; animation: strip 34s linear infinite; }
+  @keyframes strip { to { transform: translateX(-820px); } } /* 5 phones x (150 + 14) */
+  .fr { flex: none; width: 150px; padding: 5px; border-radius: 26px; background: #0E1528; box-shadow: 0 12px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); }
+  .fr div { height: 300px; border-radius: 21px; overflow: hidden; background: #15233F; }
+  .fr img { display: block; width: 100%; height: auto; }
+  @media (prefers-reduced-motion: reduce) { .strip { animation: none; } .screens { overflow-x: auto; } }
+  .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 0; }
+  .perk { display: flex; flex-direction: column; gap: 9px; padding: 13px 13px 14px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid var(--faint); }
+  .perk .ic { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: rgba(247,227,176,.10); }
+  .perk .ic svg { width: 18px; height: 18px; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .perk b { font-size: 14.5px; font-weight: 500; line-height: 1.25; }
+  .perk span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: rgba(244,241,236,.68); }
+  .get { margin: 24px 0 0; }
+  .gift { text-align: center; font-size: 13.5px; line-height: 1.5; color: var(--mute); margin: 0 0 12px; }
+  .gift .lead { display: block; margin-bottom: 4px; font-size: 16px; color: var(--fg); font-weight: 400; text-wrap: balance; }
+  form { display: flex; flex-direction: column; gap: 10px; }
+  input { font: inherit; font-size: 16px; font-weight: 400; padding: 16px 20px; border-radius: 40px; border: 1.5px solid rgba(247,227,176,.55); box-shadow: 0 0 0 4px rgba(247,227,176,.06); background: rgba(255,255,255,.07); color: var(--fg); text-align: center; outline: none; }
+  input:focus { border-color: #F7E3B0; box-shadow: 0 0 0 4px rgba(247,227,176,.14); }
+  input::placeholder { color: rgba(244,241,236,.45); }
+  button { font: inherit; font-size: 16px; font-weight: 600; color: #0A1020; background: var(--fg); border: 0; border-radius: 40px; padding: 16px 0; cursor: pointer; }
+  button:disabled { opacity: .7; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .consent { color: rgba(244,241,236,.6); font-size: 12px; text-align: center; margin: 6px auto 0; line-height: 1.5; max-width: 330px; }
+  .nodl { margin: 10px 0 0; text-align: center; font-size: 13.5px; font-weight: 500; color: var(--gold); }
+  .by { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 16px 0 0; font-size: 12.5px; color: rgba(244,241,236,.72); }
+  .by img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+  .consent a { color: inherit; }
+  .err { color: var(--gold); font-size: 13px; text-align: center; margin-top: 8px; }
+  .scap { margin: 36px 0 12px; text-align: center; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+  .card { padding: 18px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid var(--faint); }
+  .quote { font-size: 19px; line-height: 1.45; }
+  .quote .mark { font-family: Georgia, serif; color: var(--gold); font-size: 30px; line-height: 0; vertical-align: -11px; margin-right: 4px; }
+  .quote cite { display: block; margin-top: 10px; font-style: normal; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  .pts > div { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--faint); }
+  .pts > div:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .pts i { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.07); }
+  .pts i svg { width: 17px; height: 17px; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .pts b { display: block; font-size: 15.5px; font-weight: 500; margin: 6px 0 3px; }
+  .pts p { margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.72); }
+  .pts > .res { display: block; border-bottom: 1px solid rgba(247,227,176,.22); padding: 13px 16px 14px; }
+  .res { margin-top: 12px; padding: 13px 16px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(247,227,176,.09), rgba(255,255,255,.03) 70%); border: 1px solid rgba(247,227,176,.22); font-size: 12.5px; line-height: 1.5; color: rgba(244,241,236,.85); }
+  .res b { display: block; margin-bottom: 5px; font-size: 9.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: rgba(247,227,176,.9); }
+  .every { font-size: 14px; line-height: 1.6; color: rgba(244,241,236,.82); }
+  .every b { color: var(--gold); font-weight: 500; }
+  .stars { display: block; width: 100%; height: auto; margin: 0 0 6px; }
+  .leo { display: flex; gap: 14px; align-items: flex-start; }
+  .leo img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; flex: none; }
+  .leo b { display: block; font-size: 15px; font-weight: 500; }
+  .leo span { display: block; font-size: 12px; color: var(--mute); margin-bottom: 8px; }
+  .leo p { margin: 0; font-size: 13.5px; line-height: 1.55; color: rgba(244,241,236,.8); }
+  .foot { margin-top: 30px; text-align: center; font-size: 11px; line-height: 1.6; color: rgba(244,241,236,.42); }
   .foot a { color: inherit; }
-
-  /* practice */
-  #practice { padding-top: calc(env(safe-area-inset-top) + 14px); }
-  .ptop { display: flex; justify-content: space-between; align-items: center; }
-  .ptop button { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); padding: 8px 12px; border: 1px solid var(--faint); border-radius: 20px; }
-  #pathBox { margin: 12vh -22px 0; }
-  #pathBox svg { display: block; width: 100%; height: auto; }
-  .word { text-align: center; margin-top: 2vh; }
-  .word .w { font-size: 30px; font-weight: 300; letter-spacing: .02em; min-height: 40px; }
-  .word .n { font-size: 72px; font-weight: 200; line-height: 1.05; letter-spacing: -.03em; min-height: 76px; }
-  .word .h { font-size: 14px; color: var(--mute); min-height: 22px; }
-  .rounds { display: flex; justify-content: center; gap: 8px; margin-top: 4vh; }
-  .rounds i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); transition: background .4s; }
-  .rounds i.on { background: var(--dot); }
-
-  /* done */
-  #done h1 { margin-top: 5vh; }
-  .rate { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 14px 0 6px; } /* 1-10 (Leo 2026-12-16) */
-  .rate button { aspect-ratio: 1; padding: 0; border-radius: 50%; border: 1px solid rgba(244,241,236,.3); font-size: 13.5px; display: flex; align-items: center; justify-content: center; } /* circles (Leo 2026-12-16) */
-  .rate button.sel { background: var(--lilac2); color: #0E1D3C; border-color: transparent; }
-  .ratelbl { display: flex; justify-content: space-between; font-size: 11px; color: var(--mute); }
-  .ghost { display: block; width: 100%; padding: 15px; border-radius: 40px; border: 1px solid var(--faint); font-size: 15px; margin-top: 12px; }
-  .finish { text-align: center; }
-  .finish .big { font-size: 64px; font-weight: 200; color: var(--dot); line-height: 1; }
-  .cta { display: block; text-align: center; text-decoration: none; padding: 16px; border-radius: 40px; background: var(--fg); color: #0A1020; font-weight: 600; margin-top: 14px; }
-
-  /* v2 (Leo 2026-12-16): Sleep Switch pieces — intro with Leo, tiles, sheets, About */
-  .intro { position: relative; overflow: hidden; margin: 0 0 14px; padding: 18px 18px 14px; border-radius: 26px; background: rgba(255,255,255,.07); border: 1px solid rgba(201,214,242,.16); }
-  .intro .cap { color: #F7E3B0; opacity: .85; margin-right: 70px; }
-  .intro h2 { font-size: 28px; font-weight: 300; line-height: 1.15; margin: 8px 70px 10px 0; letter-spacing: -.01em; }
-  .intro p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.7); }
-  .intro p.lead { font-size: 15.5px; color: rgba(244,241,236,.92); }
-  .intro p.lead b { font-weight: 700; color: #fff; }
-  .intro p.tag { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--faint); font-size: 12px; color: #F7E3B0; opacity: .85; }
-  .intro .phm { all: unset; cursor: pointer; position: absolute; right: 12px; top: 12px; width: 68px; height: 68px; }
-  .intro .phm img { position: absolute; inset: 6px; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
-  .intro .phm svg { position: absolute; inset: 0; overflow: visible; }
-  .intro .phm .orb { transform-origin: 34px 34px; }
-  .intro p.hiline { font-size: 14px; line-height: 1.45; color: rgba(244,241,236,.9); overflow: hidden; max-height: 0; opacity: 0; margin: 0; transition: max-height .8s ease, opacity .6s ease, margin .8s ease; }
-  .intro p.hiline.on { max-height: 140px; opacity: 1; margin-bottom: 10px; }
-  .intro p.hiline b { color: #F7E3B0; font-weight: 500; }
-  .intro .phm.in img { animation: phIn 1s cubic-bezier(.2,.8,.2,1) both; }
-  .intro .phm.in .rg { stroke-dasharray: 202; animation: rgDraw 1.3s ease-out both; }
-  .intro .phm.in .orb { animation: orb 2.2s cubic-bezier(.45,0,.2,1) .2s both; }
-  @keyframes phIn { from { opacity: 0; transform: scale(.6) rotate(-25deg); } to { opacity: 1; transform: none; } }
-  @keyframes rgDraw { from { stroke-dashoffset: 202; } to { stroke-dashoffset: 0; } }
-  @keyframes orb { from { transform: rotate(-360deg); } to { transform: rotate(0); } }
-  .pattern { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px 0 10px; }
-  .pattern div { text-align: center; }
-  .pattern b { display: block; font-size: 40px; font-weight: 200; line-height: 1; color: var(--dot); }
-  .pattern span { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
-  .pattern i { width: 26px; height: 1px; background: var(--faint); }
-  .hero { margin-bottom: 12px; }
-  .hero .lbl { bottom: 12px; }
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .tiles button { background: var(--card); border: 1px solid var(--faint); border-radius: 16px; padding: 9px 6px; text-align: center; }
-  .tiles .ti { width: 14px; height: 14px; flex: none; fill: none; stroke: #F7E3B0; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .tiles span { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 11px; color: var(--mute); margin-bottom: 3px; white-space: nowrap; }
-  .tiles b { display: block; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
-  /* Count: Normal / Faster, as in Sleep Switch (Leo 2026-12-16) */
-  .pace { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 8px; padding: 10px 12px 10px 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--faint); font-size: 13.5px; }
-  .pace small { display: block; font-size: 11px; color: var(--mute); margin-top: 2px; line-height: 1.35; }
-  .seg2 { flex: none; display: flex; padding: 3px; border-radius: 30px; background: rgba(255,255,255,.06); }
-  .seg2 button { padding: 7px 12px; border-radius: 30px; font-size: 12.5px; color: var(--mute); }
-  .seg2 button.on { background: #F7E3B0; color: #0A1020; font-weight: 600; }
-  /* install card (as Sleep Switch) */
-  .install { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 22px; padding: 14px 16px; border-radius: 20px; background: rgba(255,255,255,.05); border: 1px solid var(--faint); font-size: 12.5px; color: var(--mute); line-height: 1.45; }
-  .install img { width: 44px; height: 44px; border-radius: 11px; flex: none; }
-  .install > div > b { display: block; color: var(--fg); font-weight: 500; font-size: 14px; margin-bottom: 2px; }
-  .install .how { margin-top: 8px; padding: 7px 10px; border-radius: 10px; background: rgba(247,227,176,.08); color: rgba(244,241,236,.85); font-size: 12.5px; }
-  .install .how b { color: #F7E3B0; font-weight: 500; }
-  .install .how svg { width: 14px; height: 14px; vertical-align: -2px; fill: none; stroke: #F7E3B0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .install .ib { margin-top: 10px; border-radius: 30px; padding: 8px 16px; font-size: 13px; font-weight: 600; background: #F7E3B0; color: #0A1020; }
-  /* before-practice calm screen */
-  #pre .precard { margin-top: 18vh; }
-  #pre h2 { font-size: 24px; font-weight: 500; margin: 8px 0 18px; }
-  #pre .ghost { margin-top: 26px; }
-  .delta { margin: 4px 0 2px; font-size: 13.5px; color: rgba(244,241,236,.85); }
-  .delta b { color: #F7E3B0; font-weight: 600; }
-  /* reminder card */
-  .remind p { margin: 6px 0 10px; font-size: 14px; line-height: 1.5; }
-  .remind .when { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  .remind .when button { padding: 7px 12px; border-radius: 30px; border: 1px solid rgba(244,241,236,.25); font-size: 12.5px; color: rgba(244,241,236,.9); }
-  .remind .when button.on { background: #F7E3B0; color: #0A1020; border-color: transparent; font-weight: 600; }
-  .remind .rrow { display: flex; gap: 8px; align-items: center; }
-  .remind input[type=time] { flex: none; padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(244,241,236,.25); background: rgba(255,255,255,.06); color: var(--fg); font: inherit; font-size: 15px; color-scheme: dark; }
-  .remind .rbtn { flex: 1; padding: 11px 12px; border-radius: 30px; background: var(--fg); color: #0A1020; font-weight: 600; font-size: 14px; }
-  .remind small { display: block; margin-top: 8px; font-size: 11.5px; color: var(--mute); }
-  /* in-practice offer of the Faster count, first 2 rounds only (Leo 2026-12-16) */
-  .fastpill { display: block; margin: 18px auto 0; padding: 9px 16px; border-radius: 30px; border: 1px solid rgba(244,241,236,.28); background: rgba(255,255,255,.09); color: rgba(244,241,236,.92); font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity .6s; }
-  .fastpill b { color: #F7E3B0; font-weight: 600; }
-  .fastpill.on { opacity: 1; pointer-events: auto; }
-  #home .start { margin: 14px 0 12px; padding: 16px; font-size: 16px; font-weight: 600; }
-  .prog { padding: 4px 4px 0; margin-bottom: 18px; cursor: pointer; }
-  .prog .track { margin: 0 0 6px; gap: 4px; }
-  .prog .day i { width: 26px; height: 26px; margin-bottom: 4px; }
-  .prog .day.done i { background: radial-gradient(circle at 50% 50%, var(--dot) 0 7px, rgba(247,227,176,.25) 8px, rgba(247,227,176,0) 13px); }
-  .prog .day span { font-size: 9px; }
-  .prog .note { text-align: center; margin: 4px 0 0; font-size: 12.5px; }
-  .quote { margin: 0 0 18px; padding: 16px 18px 15px; border-radius: 22px; background: radial-gradient(120% 140% at 0% 0%, rgba(247,227,176,.13) 0%, rgba(247,227,176,.04) 45%, rgba(255,255,255,.03) 100%); border: 1px solid rgba(247,227,176,.16); font-size: 15.5px; line-height: 1.5; }
-  .quote cite { display: block; margin-top: 9px; font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
-  .foot button { font-size: 12px; letter-spacing: .12em; color: rgba(244,241,236,.6); text-decoration: underline; text-underline-offset: 3px; }
-  .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-  .nav .arrow { font-size: 22px; width: 36px; text-align: left; }
-  .nav .ttl { font-size: 13px; font-weight: 400; border-bottom: 1px solid var(--fg); padding-bottom: 4px; }
-  .leocard { padding: 18px; border-radius: 22px; background: var(--card); border: 1px solid var(--faint); }
-  .leocard .who { display: flex; gap: 14px; align-items: center; }
-  .leocard .who img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid rgba(247,227,176,.5); }
-  .leocard .who b { display: block; font-weight: 500; font-size: 17px; }
-  .leocard .who span { display: block; margin-top: 3px; font-size: 12px; color: var(--mute); line-height: 1.3; }
-  .leocard .story { margin-top: 14px; }
-  .leocard .story p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; color: rgba(244,241,236,.85); }
-  .leocard .classes { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; }
-  .leocard .classes .st { display: flex; flex: none; }
-  .leocard .classes img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid var(--card); margin-left: -10px; }
-  .leocard .classes img:first-child { margin-left: 0; }
-  .leocard .classes .t { font-size: 12.5px; color: rgba(244,241,236,.6); }
-  .leocard .sign { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--faint); }
-  .leocard .sign span { display: block; font-size: 15px; color: rgba(244,241,236,.85); }
-  .leocard .sign b { display: block; margin-top: 2px; font-weight: 500; color: #F7E3B0; }
-  .disc { margin: 22px 2px 0; font-size: 10.5px; line-height: 1.55; color: rgba(244,241,236,.38); }
-  .sheet { position: fixed; inset: 0; z-index: 30; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.6); }
-  .sheet.on { display: flex; }
-  .sheet .in { width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; border-radius: 30px 30px 0 0; padding: 26px 24px calc(env(safe-area-inset-bottom) + 22px); background: var(--card); border-top: 1px solid var(--faint); }
-  .sheet h3 { font-size: 26px; font-weight: 300; margin: 6px 0 10px; }
-  .how { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: s; }
-  .how li { counter-increment: s; position: relative; padding: 9px 0 9px 34px; border-bottom: 1px solid var(--faint); font-size: 15px; line-height: 1.45; }
-  .how li::before { content: counter(s); position: absolute; left: 0; top: 10px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--lilac); color: var(--lilac); font-size: 11px; display: grid; place-items: center; }
-  .how b { color: var(--dot); font-weight: 500; }
-  .isafe { margin: 12px 0 0; font-size: 11.5px; line-height: 1.5; color: rgba(244,241,236,.45); }
-  .sheet .start { margin: 16px 0 0; }
-  .opt { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 15px 4px; border-bottom: 1px solid var(--faint); font-size: 17px; text-align: left; }
-  .opt.sel { color: #F7E3B0; }
-  .opt small { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
-  .opt small.rec { color: var(--lilac2); }
-
-  /* the 7-day constellation (Leo 2026-12-16 picked idea 2: "don't break the chain") */
-  .sky7 { display: block; width: 100%; height: auto; }
-  .sky7 .new { animation: starIn 1.6s cubic-bezier(.2,.8,.2,1) .4s both; transform-box: fill-box; transform-origin: center; }
-  .sky7 .next { animation: nextPulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  .sky7 .line-new { stroke-dasharray: 120; animation: lineIn 1.2s ease-out .2s both; }
-  @keyframes starIn { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
-  @keyframes nextPulse { 0%, 100% { opacity: .35; } 50% { opacity: .9; } }
-  @keyframes lineIn { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
-
-  /* v3 (Leo 2026-12-16): Sleep Switch top (greeting + week), the practice card in the Coherent colours, nature cards, About sheet */
-  .hello { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 10px; }
-  .hello h1 { font-size: 24px; font-weight: 300; margin: 0; letter-spacing: -.01em; }
-  .days { display: flex; gap: 14px; margin: 0 0 18px; }
-  .days span { font-size: 10px; letter-spacing: .1em; color: var(--mute); width: 22px; text-align: center; padding-bottom: 6px; }
-  .days span.on { color: var(--fg); border-bottom: 1px solid var(--fg); }
-  .days span.done { color: #F7E3B0; }
-  .days span.done::after { content: ""; display: block; width: 4px; height: 4px; margin: 4px auto 0; border-radius: 50%; background: #F7E3B0; }
-  .intro h2 .n { font-weight: 500; color: #F7E3B0; }
-  .intro h2 { margin-right: 74px; }
-  .slide { position: relative; height: 290px; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; margin: 4px 0 12px; cursor: pointer; background: radial-gradient(120% 90% at 50% 0%, #DCE8FB 0%, #5C8AD6 45%, #1E3A6E 100%); }
-  .slide svg#heroSvg { position: absolute; left: 0; top: 10px; width: 100%; height: auto; }
-  .slide h3 { position: relative; font-size: 22px; font-weight: 400; margin: 6px 0 2px; padding-right: 60px; }
-  .slide .cap, .slide .meta { position: relative; }
-  .slide .meta { font-size: 13px; color: rgba(244,241,236,.75); }
-  .slide .play { position: absolute; right: 18px; bottom: 20px; width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(244,241,236,.7); display: grid; place-items: center; }
-  .sdesc { position: relative; margin: 0 0 14px; padding: 0 0 18px; border-radius: 22px; background: var(--card); border: 1px solid var(--faint); overflow: hidden; }
-  .sdesc .pic { position: relative; height: 140px; margin-bottom: 14px; background: #0A1020 center/cover no-repeat; }
-  .sdesc .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,35,63,0) 35%, rgba(28,45,82,.97) 100%); }
-  .sdesc .pic .cap { position: absolute; left: 20px; bottom: 6px; z-index: 1; margin: 0; color: var(--fg); }
-  .sdesc .pts { display: grid; gap: 14px; padding: 2px 20px 0; }
-  .sdesc .pts > div { display: flex; gap: 13px; align-items: flex-start; }
-  .sdesc .pts i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(247,227,176,.09); color: #F7E3B0; }
-  .sdesc .pts svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .sdesc .pts p { margin: 0; font-size: 13.5px; line-height: 1.45; color: rgba(244,241,236,.68); }
-  .sdesc .pts b { display: block; font-size: 15px; line-height: 1.35; font-weight: 500; margin: 6px 0 2px; }
-  .howsec .how li:last-child { border-bottom: 0; }
-  .cap.own { margin: 16px 0 8px; }
-  .owngrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .owngrid button { padding: 12px 0 10px; border-radius: 14px; border: 1px solid var(--faint); font-size: 18px; }
-  .owngrid button small { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
-  .owngrid button.sel { color: #F7E3B0; border-color: rgba(247,227,176,.5); }
-  .aboutin { max-height: 70vh; border-radius: 30px 30px 0 0 !important; }
-  .aboutin .who img { width: 64px; height: 64px; }
-  .itip { margin-top: 14px; padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,.05); font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.8); }
-  .itip b { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--lilac); margin-bottom: 3px; }
-  .intro p.why { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--faint); font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.72); }
-  .everyday { margin: 18px -4px 18px; padding: 15px 18px; border-radius: 22px; background: rgba(255,255,255,.05); border: 1px solid var(--faint); font-size: 13px; line-height: 1.55; color: rgba(244,241,236,.75); }
-  .everyday b { color: var(--dot); font-weight: 500; }
-  .sdesc .sintro { margin: 0 20px 16px; font-size: 14.5px; line-height: 1.55; color: rgba(244,241,236,.82); }
-  .sdesc .sintro b { color: var(--dot); font-weight: 500; }
-  .opt small.long { color: var(--dot); }
-  /* research line, as in Sleep Switch */
-  .sdesc .res { margin: 16px 20px 0; }
-  /* research card: softly set apart from the points above (Leo 2026-12-16) */
-  .res div { padding: 13px 16px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(247,227,176,.09), rgba(255,255,255,.03) 70%); border: 1px solid rgba(247,227,176,.22); font-size: 12.5px; line-height: 1.5; color: rgba(244,241,236,.85); }
-  .res b { display: flex; align-items: center; gap: 6px; font-size: 9.5px; font-weight: 600; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; color: rgba(247,227,176,.9); margin-bottom: 5px; }
-  .res b svg { width: 13px; height: 13px; flex: none; fill: none; stroke: #F7E3B0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .sdesc .res { margin-top: 20px; }
-
-  /* ===== Design review proposal (2026-12-16) ===== */
-  /* DR-1 home: Start stays in reach — sticks to the bottom of the screen until you scroll past its place */
-  #home .start { position: sticky; bottom: calc(env(safe-area-inset-bottom) + 14px); z-index: 5; min-height: 56px; box-shadow: 0 12px 34px rgba(6,10,24,.65), 0 0 0 1px rgba(247,227,176,.25); }
-  /* DR-2 home: tighter intro + shorter practice card, so card, choices and Start fit the first screen */
-  .intro { padding: 16px 16px 12px; margin-bottom: 12px; }
-  .intro h2 { font-size: 25px; margin: 6px 0 8px; }
-  /* Leo 2026-12-16: the photo floats; only the lines beside it step aside, with a small gap, the rest sits close under the title */
-  .intro .phm { position: relative; float: right; right: auto; top: auto; margin: -6px -6px 4px 12px; shape-outside: circle(50%); }
-  .intro .cap { margin-right: 0; }
-  .intro p.hiline { overflow: clip; } /* clip (not hidden) so the text wraps round the photo instead of the whole block narrowing */
-  .intro p.lead { font-size: 15px; margin-bottom: 2px; }
-  .intro p.why { font-size: 13px; }
-  .hello { margin: 0 0 6px; }
-  .days { margin-bottom: 12px; }
-  .slide { height: 214px; padding: 16px 18px; }
-  .slide svg#heroSvg { top: -6px; }
-  .slide .play { width: 46px; height: 46px; bottom: 16px; }
-  /* DR-3 home: progress framed as a card right under Start (markup moved), so day 4 sees its stars without scrolling */
-  .prog { background: var(--card); border: 1px solid var(--faint); border-radius: 24px; padding: 14px 16px 16px; margin: 4px 0 14px; }
-  .prog .everyday { margin: 14px 0 0; background: rgba(255,255,255,.04); }
-  .prog .note .resetnote { font-size: 12px; color: var(--mute); }
-  .install { margin-bottom: 18px; }
-  /* DR-4 home: choice tiles read as buttons — 64px tall, brighter labels, a small chevron */
-  .tiles button { position: relative; min-height: 64px; padding: 11px 6px 10px; }
-  .tiles span { color: rgba(244,241,236,.72); font-size: 11px; padding: 0 6px; } /* room for the chevron */
-  .tiles b { font-size: 14px; }
-  .tiles button::after { content: ""; position: absolute; right: 7px; top: 7px; width: 4px; height: 4px; border-right: 1.5px solid rgba(244,241,236,.35); border-bottom: 1.5px solid rgba(244,241,236,.35); transform: rotate(-45deg); }
-  .tiles button:active { background: #24396A; }
-  /* DR-5 pre + done: calm scale as 2 rows of 5, circles ~52px — thumb-sized at night */
-  .rate { grid-template-columns: repeat(5, 1fr); gap: 10px 8px; margin: 16px 0 10px; }
-  .rate button { width: 100%; max-width: 54px; justify-self: center; font-size: 17px; border-color: rgba(244,241,236,.32); }
-  .ratelbl { font-size: 12px; }
-  /* DR-6 pre: question centred in the screen, Skip as a quiet secondary action */
-  #pre { display: none; }
-  #pre.on { display: flex; flex-direction: column; justify-content: center; }
-  #pre .precard { margin-top: 0; padding-bottom: 8vh; }
-  #pre h2 { font-size: 26px; font-weight: 400; line-height: 1.25; }
-  #pre .ghost { border-color: transparent; color: var(--mute); margin-top: 18px; }
-  /* DR-7 practice: night mode — darker sky, count group closer to the dot, warmer number, clearer round dots, quieter top bar */
-  #practice::before { content: ""; position: fixed; inset: 0; background: rgba(6,10,24,.5); z-index: -1; pointer-events: none; }
-  #practice .ptop button { min-height: 40px; color: rgba(244,241,236,.5); }
-  #practice .ptop .cap { color: rgba(244,241,236,.45); }
-  #practice .ptop .ptime { font-size: 15px; font-weight: 300; letter-spacing: 0; color: rgba(244,241,236,.8); font-variant-numeric: tabular-nums; } /* light, as in Sleep Switch */
-  #pathBox { margin-top: 8vh; }
-  .word { margin-top: 0; }
-  .word .w { color: rgba(244,241,236,.88); }
-  .word .n { color: var(--dot); }
-  .word .h { color: rgba(244,241,236,.5); }
-  .rounds i { width: 9px; height: 9px; }
-  /* DR-8 done: the new star is the hero — less empty top, a bigger borderless sky, title close to it */
-  #done h1 { margin-top: 2vh; }
-  #done .lead { margin-bottom: 8px; }
-  #done .lead + .card { background: radial-gradient(90% 80% at 50% 50%, rgba(247,227,176,.07), rgba(255,255,255,0) 70%); border-color: transparent; padding: 6px 0; margin: 0 -10px 10px; }
-  #done .card { padding: 18px; }
-  #done > .ghost { margin-top: 18px; }
-  /* DR-9 day7: one clear next step — "Start another 7 days" is the filled primary, Back stays quiet */
-  #finished .ghost:first-of-type { background: var(--fg); color: #0A1020; font-weight: 600; border-color: transparent; }
-  #finished .ghost:last-of-type { border-color: transparent; color: var(--mute); }
-  /* DR-10 how + dur + about: sheets get a grab handle, 52px rows with a check on the choice, readable fine print */
-  .sheet .in { position: relative; padding-top: 30px; }
-  .sheet .in::before { content: ""; position: absolute; top: 10px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: rgba(244,241,236,.25); }
-  .opt { min-height: 54px; padding: 13px 4px; }
-  .opt > span small { margin-left: 6px; }
-  .opt.sel::after { content: ""; flex: none; width: 6px; height: 11px; margin: 0 6px 4px 12px; border-right: 2px solid #F7E3B0; border-bottom: 2px solid #F7E3B0; transform: rotate(45deg); }
-  .opt.sel { background: rgba(247,227,176,.06); border-radius: 12px; padding-left: 10px; padding-right: 8px; }
-  .disc { font-size: 11.5px; color: rgba(244,241,236,.55); }
-  .isafe { font-size: 12px; color: rgba(244,241,236,.58); }
 </style>
 </head>
 <body>
-<svg id="sky" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:none"></svg>
-<div class="glow"></div>
-
-<!-- HOME (Leo 2026-12-16 v2: compact — hello + why, pattern, picture, how / duration / sound, Start, progress, quote, About) -->
-<section class="screen on" id="home">
-  <!-- v3 (Leo 2026-12-16): like Sleep Switch — greeting + week, title card (Leo's hello fades), the practice card in the Coherent colours with our wave, choices, Start, stars, quote, what it does, how to do it, About -->
-  <div class="hello"><h1 id="hello">Good evening</h1></div>
-  <div class="days" id="days"></div>
-  <div class="intro" id="intro">
-    <button class="phm" id="introPh" onclick="hiShow(true)" aria-label="Hi, I'm Leo"><img src="leo.jpg" alt=""><svg width="68" height="68" viewBox="0 0 68 68"><circle class="rg" cx="34" cy="34" r="32" fill="none" stroke="rgba(247,227,176,.55)" stroke-width="1.5"/><g class="orb"><circle cx="34" cy="2" r="6" fill="#F7E3B0" opacity=".18"/><circle cx="34" cy="2" r="3" fill="#F7E3B0"/></g></svg></button>
-    <div class="cap">4-7-8 · 7 days</div>
-    <h2><span class="n">7</span> days to a calmer mind</h2>
-    <p class="hiline" id="hiline"><b>Hi, I'm Leo.</b> Breathwork since 2013, teaching since 2017. When anxiety hits or sleep won't come, this is one of the breaths that really help.</p>
-    <p class="lead">One powerful breath, <b>about a minute a&nbsp;day</b>.</p>
-    <p class="why" id="why">One of the most recommended breaths for stress, anxiety and sleep. Dr Andrew Weil calls it “a natural tranquilizer for the nervous system”.</p>
-  </div>
-
-  <div class="slide" onclick="preCalm()">
-    <svg id="heroSvg" viewBox="0 0 400 230" aria-hidden="true"></svg>
-    <div class="cap" style="color:rgba(244,241,236,.75)">7-day practice</div>
-    <h3>4-7-8 Breathing</h3>
-    <div class="meta" id="cardMeta">in 4 · hold 7 · out 8</div>
-    <div class="play"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="#F4F1EC"/></svg></div>
-  </div>
-
-  <div class="tiles">
-    <button onclick="openInfo()"><span><svg class="ti" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="18" r="1.3"/></svg>How to do it</span><b>4 · 7 · 8</b></button>
-    <button onclick="openPick('time')"><span><svg class="ti" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Duration</span><b id="tTime"></b></button>
-    <button onclick="openPick('sound')"><span><svg class="ti" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Sound</span><b id="tSound"></b></button>
-  </div>
-
-  <button class="start" onclick="preCalm()">Start</button><!-- DR-1: sticky Start -->
-  <div class="install" id="install"></div><!-- Leo 2026-12-16: above the stars -->
-  <!-- DR-3: the constellation moved up, right under Start; the install card now follows it -->
-  <div class="prog">
-    <svg class="sky7" id="track" viewBox="0 0 300 120" aria-label="Your 7-day constellation"></svg>
-    <p class="note" id="trackNote"></p>
-    <div class="everyday"><b>Why every day?</b> A little every day does more than a lot now and then. That's how the brain builds a habit, like brushing your teeth: two minutes every day, not thirty at the weekend. I suggest trying 7 days and seeing what changes.</div>
-  </div>
-
-
-  <div class="quote" id="homeQuote"></div>
-
-  <div class="sdesc">
-    <div class="pic" style="background-image:url(morning-lake.jpg)"><div class="cap">what it does</div></div>
-    <div class="pts">
-      <div><i><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/></svg></i><div><b>In 4, hold 7, out 8</b><p>In through your nose, out slowly through your mouth. The hold gives a busy mind one simple thing to do: count.</p></div></div>
-      <div><i><svg viewBox="0 0 24 24"><path d="M4 5h16v10.5H9.5L5 19v-3.5H4z"/></svg></i><div><b>When stress or anxiety hits</b><p>Before an exam, a hard call or a big meeting. Start with 4 rounds, about a minute.</p></div></div>
-      <div><i><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg></i><div><b>When you can’t fall asleep</b><p>The hold and the long breath out slow your heartbeat, so the body can settle into sleep.</p></div></div>
-      <div><i><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg></i><div><b>From an old yoga breath</b><p>Shaped into 4‑7‑8 by Dr Andrew Weil from pranayama, the ancient yogic science of breath.</p></div></div>
-    </div>
-    <div class="res"><div><b><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9"/></svg>Research · Physiological Reports, 2022</b>In healthy young adults, a few rounds of 4‑7‑8 brought the heart into a calmer rhythm and improved blood pressure: signs the body is relaxing.</div></div>
-  </div>
-
-  <div class="foot"><button onclick="openAbout()">About</button> · byleo.org</div>
-</section>
-
-<!-- PRACTICE -->
-<section class="screen" id="practice">
-  <div class="ptop"><button onclick="stopNow()">End</button><span class="ptime" id="pDay"></span><!-- time left, counting down (Leo 2026-12-16: the mind needs the total time); no "Day N of 7" --><button id="sndBtn" onclick="toggleSound()">Sound on</button></div>
-  <div id="pathBox"><svg id="pathSvg" viewBox="0 0 400 260" aria-hidden="true"></svg></div>
-  <div class="word"><div class="w" id="pw"></div><div class="n" id="pn"></div><div class="h" id="ph"></div></div>
-  <div class="rounds" id="rounds"></div>
-</section>
-
-<!-- BEFORE: one tap, so the change shows afterwards (Leo 2026-12-16) -->
-<section class="screen" id="pre">
-  <div class="precard">
-    <div class="cap">before you start</div>
-    <h2>How calm do you feel right now?</h2>
-    <div class="rate" id="preRate"></div>
-    <div class="ratelbl"><span>tense</span><span>very calm</span></div>
-    <button class="ghost" onclick="go()">Skip</button>
-  </div>
-</section>
-
-<!-- DONE -->
-<section class="screen" id="done">
-  <div class="cap" id="dCap">Day 1 of 7 · done</div>
-  <h1 id="dTitle">Beautiful work.</h1>
-  <p class="lead" id="dLead">See you tomorrow for day 2.</p>
-  <div class="card"><svg class="sky7" id="dSky" viewBox="0 0 300 120"></svg></div>
-  <div class="card">
-    <div class="cap">How calm do you feel now?</div>
-    <div class="delta" id="delta"></div>
-    <div class="rate" id="rate"></div>
-    <div class="ratelbl"><span>tense</span><span>very calm</span></div>
-    <div class="calmnow" id="calmNow"><div class="cap">Your calm, day by day</div><div id="calm1"></div></div>
-  </div>
-  <div class="card remind" id="remind">
-    <div class="cap">a reminder for tomorrow</div>
-    <p>When suits you tomorrow? It's easier if you link it to something you already do.</p>
-    <div class="when" id="when"></div>
-    <div class="rrow"><input type="time" id="rTime" value="22:30"><button class="rbtn" onclick="addReminder()">Add to my calendar</button></div>
-    <small>A daily reminder for the rest of your 7 days, in your phone's calendar.</small>
-  </div>
-  <div class="quote" id="doneQuote"></div>
-  <button class="ghost" onclick="home()">Back</button>
-</section>
-
-<!-- FINISHED 7 DAYS -->
-<section class="screen" id="finished">
-  <div class="finish" style="margin-top:8vh">
-    <div class="cap">Challenge complete</div>
-    <h1>7 stars. Your constellation is complete.</h1>
-    <p class="lead">You kept a promise to yourself for a whole week. The breath is yours now. Use it whenever you need it.</p>
-  </div>
-  <div class="card"><svg class="sky7" id="fSky" viewBox="0 0 300 120"></svg></div>
-  <div class="card">
-    <div class="cap">How calm you felt, day by day</div>
-    <div id="calm2"></div>
-  </div>
-  <button class="ghost" onclick="restartChallenge()">Start another 7 days</button>
-  <button class="ghost" onclick="home()">Back</button>
-</section>
-
-<!-- ABOUT: a sheet from the bottom with Leo's photo and short story -->
-<div class="sheet" id="about" onclick="if(event.target===this)closeSheets()">
-  <div class="in leocard aboutin">
-    <div class="who"><img src="leo.jpg" alt="Leo Soloviev" width="64" height="64"><div><b>Leo Soloviev</b><span>Breathwork coach · ex-corporate lawyer in New York, London and Moscow</span></div></div>
-    <div class="story">
-      <p>For years I worked as a corporate lawyer. Constant stress, long days, and almost no real recovery: I didn't know how to switch off. In 2013 I found breathwork and meditation, and with them a way to reset in a few minutes.</p>
-      <p>I trained with teachers from the UK, US and India and have been coaching since 2017. 4‑7‑8 is one of the breaths I come back to when stress builds up and the body needs a reset. I made this small app so you can practise it every day. Free, for everyone.</p>
-      <div class="classes"><div class="st"><img src="class-1.jpg" alt=""><img src="class-2.jpg" alt=""><img src="class-3.jpg" alt=""></div><div class="t">From my classes</div></div>
-    </div>
-    <div class="sign"><span>Breathe well.</span><b>Leo</b></div>
-    <p class="disc">For relaxation and general wellbeing; not medical advice. Stop and breathe normally if you feel dizzy. Pregnant, or a heart, lung or blood pressure condition? Ask your doctor before breath holds. Your progress stays on this phone.</p>
-  </div>
-</div>
-
-<div class="sheet" id="info" onclick="if(event.target===this)closeSheets()">
-  <div class="in"><div class="cap" style="color:#F7E3B0">how to do it, step by step</div><h3>4-7-8 Breathing</h3>
-    <ol class="how">
-      <li>Sit or lie comfortably.</li>
-      <li>Breathe in quietly through your nose for <b>4</b>.</li>
-      <li>Hold for <b>7</b>, without strain.</li>
-      <li>Breathe out slowly through your mouth for <b>8</b>, with a soft whoosh.</li>
-      <li>Follow the light for the first rounds. Once you know the rhythm, close your eyes and follow the sound.</li>
-    </ol>
-    
-    <p class="isafe">Feel dizzy or light-headed? Stop and breathe normally. This app doesn't replace your doctor.</p>
-    <button class="start" onclick="closeSheets()">Got it</button></div>
-</div>
-<div class="sheet" id="pick" onclick="if(event.target===this)closeSheets()">
-  <div class="in"><div class="cap" id="pickCap"></div><div id="pickList"></div></div>
-</div>
-
 <script>
-// ---------- storage (this phone only) ----------
-const KEY = 's478';
-const st = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
-st.days = st.days || {}; if (st.scale !== 10) { Object.values(st.days).forEach(d => { if (d.calm) d.calm *= 2; }); st.scale = 10; } // calm was 1-5 until 2026-12-16, now 1-10 { 'YYYY-MM-DD': { n: sessions, calm: 1..5 } }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} keepUrl(); };
-// Leo 2026-12-16: carry the stars into the home-screen app. On iPhone, Safari and the icon keep separate memory,
-// so the page address holds a tiny copy of the stars (?s=…); "Add to Home Screen" saves that address and the icon reads it once.
-function packStars() { const d = Object.entries(st.days || {}).sort().map(([k, v]) => k.replace(/-/g, '') + '.' + (v.calm || 0) + '.' + (v.before || 0)).join('_'); return d ? 's=' + d + (st.since ? '&f=' + st.since.replace(/-/g, '') : '') : ''; }
-function keepUrl() { try { const p = packStars(), u = location.pathname + (p ? '?' + p : ''); if (u !== location.pathname + location.search) history.replaceState(null, '', u); } catch (e) {} }
-(() => { try {
-  const q = new URLSearchParams(location.search), d = q.get('s'), k8 = x => x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6, 8);
-  if (d) d.split('_').forEach(x => { const [k, c, b] = x.split('.'); if (/^\d{8}$/.test(k) && !st.days[k8(k)]) st.days[k8(k)] = { n: 1, calm: +c || 0, before: +b || 0 }; });
-  const f = q.get('f'); if (f && /^\d{8}$/.test(f) && !st.since) st.since = k8(f);
-} catch (e) {} })();
-const dayKey = d => { const z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
-const addDays = (k, n) => { const d = new Date(k + 'T12:00:00'); d.setDate(d.getDate() + n); return dayKey(d); };
-const today = () => dayKey(new Date(Date.now() - 4 * 3600e3)); // a day ends at 4 a.m., so a breath at 00:20 still counts for the night before
-st.firstOpen = st.firstOpen || Object.keys(st.days).sort()[0] || today(); save(); // Leo 2026-12-16: day 1 = the day the app is first opened
+  // the app moved to /478/app/ (2026-12-16): anyone opening this page from an old home-screen icon, or who already has stars, goes straight to the app (stars in the address come along)
+  (() => { try {
+    const st = JSON.parse(localStorage.getItem("s478") || "{}");
+    if (matchMedia("(display-mode: standalone)").matches || navigator.standalone || new URLSearchParams(location.search).has("s") || Object.keys(st.days || {}).length) location.replace("app/" + location.search);
+  } catch (e) {} })();
+</script>
+<main>
+  <section class="hero">
+    <img class="icon" src="img/icon478.png" alt="4-7-8 app icon" width="84" height="84">
+    <h1>4-7-8 Breath App</h1>
+    <p class="sub">One powerful breath, <b>about a minute a day</b>.</p>
+    <p class="why">One of the most recommended breath protocols for stress, anxiety and sleep.</p>
+    <div class="wq"><span>“A natural tranquilizer for the nervous system.”</span><cite>Dr Andrew Weil</cite></div>
+  </section>
 
-// the current run of days in a row (ends today or yesterday); a missed day breaks it
-function streak() {
-  if (st.since && st.since > today()) st.since = null;
-  // Leo 2026-12-16: one missed day ("a cloudy night") per run is forgiven; a second one starts a new sky
-  const first = Object.keys(st.days).sort()[0];
-  let k = st.days[today()] ? today() : addDays(today(), -1), list = [], cloud = null;
-  while (first && k >= first && (!st.since || k >= st.since)) {
-    if (st.days[k]) list.unshift(k); else if (cloud) break; else cloud = k;
-    k = addDays(k, -1);
-  }
-  if (cloud && (!list.length || cloud < list[0])) cloud = null; // only a gap between practised days counts
-  streak.cloud = cloud;
-  return list.slice(-7);
-}
-const lastDone = () => Object.keys(st.days).sort().pop();
+  <section class="get" id="get-f1">
+    <div class="gift"><span class="lead">Leave your email and the app opens right away</span>I’ll send you the link too, so you don’t lose it.</div>
+    <form id="f1" novalidate>
+      <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      <input type="email" name="email" required placeholder="Your email" autocomplete="email">
+      <button type="submit">Start breathing, free</button>
+    </form>
+    <p class="nodl">No download. Opens right here.</p>
+    <div class="consent">Free. I’ll email you the link and an occasional note on breathing. Unsubscribe any time. <a href="/sleep-switch/privacy/">Privacy</a></div>
+    <div class="by"><img src="img/leo.jpg" alt="" width="32" height="32"><span>By Leo · breathwork since 2013, teaching since 2017</span></div>
+  </section>
 
-// ---------- quotes: breath only, the ones Leo ticked in the doc "4-7-8 · 7 days: цитаты на одобрение" (2026-12-16) ----------
-const QUOTES = [
-  ["The 4-7-8 breath technique is the most effective anti-anxiety, anti-stress measure I've ever found.", 'Dr Andrew Weil'],
-  ['A natural tranquilizer for the nervous system.', 'Dr Andrew Weil'],
-  ['Feelings come and go like clouds in a windy sky. Conscious breathing is my anchor.', 'Thich Nhat Hanh'],
-  ['Breath is the link between the mind and the body.', 'Dan Brulé'],
-  ['When the breath wanders, the mind is unsteady. When the breath is still, the mind is still.', 'Hatha Yoga Pradipika'],
-  ["If you want to conquer the anxiety of life, live in the moment, live in the breath.", 'Amit Ray'],
-  ['Breathing in, I calm my body. Breathing out, I smile.', 'Thich Nhat Hanh'],
-  ['You cannot breathe deeply and worry at the same time.', ''],
-  ['The mind is the master of the senses, and the breath is the master of the mind.', 'Hatha Yoga Pradipika'],
-  ["No matter what we eat or how much we exercise, none of it will matter unless we're breathing correctly.", 'James Nestor'],
-  ['As long as you are breathing, there is more right with you than wrong with you.', 'Jon Kabat-Zinn'],
-  ['Whenever you feel a rush of anger or anxiety, that is the perfect moment to breathe from your abdomen.', 'Shunmyo Masuno'],
-  ['Being aware of your breath forces you into the present moment.', 'Eckhart Tolle'],
-  ['A healthy mind has an easy breath.', ''],
-  ['Breathing is the missing pillar of health.', 'James Nestor'],
-  ['From time to time, take a breath and notice the silence between sounds.', 'Haemin Sunim'],
-  ['Breathing in, I know I am breathing in. Breathing out, I know I am breathing out.', 'Thich Nhat Hanh'],
-  ["Train the breath to work for you, rather than let it run amok with a 'mind' of its own.", 'Anu Lull'],
-  ['Smile, breathe and go slowly.', 'Thich Nhat Hanh'],
-  ['The most incredible thing about breathwork is that it truly allows you to become your own healer.', 'Eryn Johnson'],
-  ['The mind grows calm by breathing out slowly and resting in the pause.', 'Yoga Sutras of Patanjali'],
-  ['Through repetition we create a pathway back to deep rest.', 'Christabel, Breath Bliss Academy'],
-  ['Breath is the life of all beings.', 'Taittiriya Upanishad'],
-  ['Can you make your breath soft and supple, like a newborn child?', 'Lao Tzu'],
-  ['As long as breath remains in this body, so long is there life.', 'Kaushitaki Upanishad'],
-  ['Breathing in long, know that you breathe in long. Breathing out long, know that you breathe out long.', 'The Buddha'],
-  ['If I had to limit my advice on healthier living to just one tip, it would be simply to learn how to breathe correctly.', 'Dr Andrew Weil'],
-  ['Everything begins and ends with the breath.', 'Gabatte Basdeo'],
-  ['Sometimes the most important thing in a whole day is the rest we take between two deep breaths.', 'Etty Hillesum'],
-];
-const qHTML = q => `<span class="mark">“</span>${q[0]}${q[1] ? `<cite>${q[1]}</cite>` : ''}`;
-const dayNo = () => Math.floor(new Date(today() + 'T12:00:00').getTime() / 864e5); // a new quote every day
+  <div class="screens" aria-label="App screens"><div class="strip">
+    <div class="fr"><div><img src="img/land-home.jpg" alt="Home: 7 days to a calmer mind" width="360" height="780"></div></div>
+    <div class="fr"><div><img src="img/land-practice.jpg" alt="The practice: follow the light, in 4, hold 7, out 8" width="360" height="780"></div></div>
+    <div class="fr"><div><img src="img/land-done.jpg" alt="After the practice: a new star and how calm you feel, before and after" width="360" height="780"></div></div>
+    <div class="fr"><div><img src="img/land-stars.jpg" alt="One star a day, 7 days in a row" width="360" height="780"></div></div>
+    <div class="fr"><div><img src="img/land-fin.jpg" alt="Day 7: your constellation is complete" width="360" height="780"></div></div>
+    <div class="fr" aria-hidden="true"><div><img src="img/land-home.jpg" alt="" width="360" height="780"></div></div>
+    <div class="fr" aria-hidden="true"><div><img src="img/land-practice.jpg" alt="" width="360" height="780"></div></div>
+    <div class="fr" aria-hidden="true"><div><img src="img/land-done.jpg" alt="" width="360" height="780"></div></div>
+    <div class="fr" aria-hidden="true"><div><img src="img/land-stars.jpg" alt="" width="360" height="780"></div></div>
+    <div class="fr" aria-hidden="true"><div><img src="img/land-fin.jpg" alt="" width="360" height="780"></div></div>
+  </div></div>
 
-// ---------- anonymous counter (same byleo-stats worker as Sleep Switch, practice key "s478") ----------
-const STATS = 'https://byleo-stats.leo-daf.workers.dev/e';
-function ping(e, m, extra) {
-  try {
-    const a = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone ? 1 : 0;
-    const body = JSON.stringify(Object.assign({ e, p: 's478', m: Math.round((m || 0) * 10) / 10, f: Object.keys(st.days).length ? 0 : 1, a }, extra || {}));
-    if (!(navigator.sendBeacon && navigator.sendBeacon(STATS, new Blob([body], { type: 'text/plain' })))) fetch(STATS, { method: 'POST', body, keepalive: true, mode: 'no-cors' }).catch(() => {});
-  } catch (e) {}
-}
-
-// ---------- stars ----------
-(() => { const sk = document.getElementById('sky'); const r = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-  sk.innerHTML = Array.from({ length: 70 }, (_, i) => `<circle cx="${(r(i) * 400).toFixed(1)}" cy="${(r(i + 99) * 860).toFixed(1)}" r="${(0.4 + r(i + 7) * 1.1).toFixed(2)}" fill="#fff" opacity="${(0.15 + r(i + 3) * 0.45).toFixed(2)}"/>`).join(''); })();
-
-// ---------- the 4-7-8 path (as in the 044 reel): rise 4 s, flat 7 s, fall 8 s; the dot stays in the middle, the path scrolls ----------
-const R = 19, PH = [{ at: 0, s: 4, w: 'Breathe in', h: 'quietly through your nose' }, { at: 4, s: 7, w: 'Hold', h: 'lips closed, no strain' }, { at: 11, s: 8, w: 'Breathe out', h: 'slowly through your mouth' }];
-function pathY(tau, hi, lo, rounds) {
-  if (tau < 0 || (rounds && tau >= rounds * R)) return lo;
-  const p = tau % R;
-  const e = x => 0.5 - 0.5 * Math.cos(Math.PI * x); // eased, so the line flows like a wave (Leo 2026-12-16, as in the Fibonacci reel)
-  return p < 4 ? lo + (hi - lo) * e(p / 4) : p < 11 ? hi : hi + (lo - hi) * e((p - 11) / 8);
-}
-function pathD(T, cx, speed, hi, lo, a, b, rounds) {
-  const pts = [], step = 0.25; // sample the curve every quarter second
-  for (let tau = a; tau < b; tau += step) pts.push([cx + (tau - T) * speed, pathY(tau, hi, lo, rounds)]);
-  pts.push([cx + (b - T) * speed, pathY(b, hi, lo, rounds)]);
-  return 'M ' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L ');
-}
-function drawPath(svg, T, o) {
-  const span = 200 / o.speed + 1, hid = 'halo-' + svg.id; // one gradient id per svg: a hidden svg's gradient doesn't paint
-  svg.innerHTML = `<defs><radialGradient id="${hid}"><stop offset="0" stop-color="#C9D6F2" stop-opacity=".55"/><stop offset="1" stop-color="#C9D6F2" stop-opacity="0"/></radialGradient></defs>` +
-    `<path d="${pathD(T, 200, o.speed, o.hi, o.lo, T - span, T + span, o.rounds)}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.6" stroke-linejoin="round"/>` +
-    `<path d="${pathD(T, 200, o.speed, o.hi, o.lo, Math.max(T - span, o.from ?? -1e9), T, o.rounds)}" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>` +
-    `<circle cx="200" cy="${pathY(T, o.hi, o.lo, o.rounds).toFixed(1)}" r="44" fill="url(#${hid})"/><circle cx="200" cy="${pathY(T, o.hi, o.lo, o.rounds).toFixed(1)}" r="9" fill="#F7E3B0"/>`;
-}
-function phaseAt(t) { const i = t < 4 ? 0 : t < 11 ? 1 : 2, ph = PH[i], left = ph.at + ph.s - t; return { i, ph, n: left > Math.floor(ph.s) ? Math.floor(ph.s) : Math.max(1, Math.ceil(left - 1e-6)) }; }
-
-// hero preview loops forever on the home screen
-const hero = document.getElementById('heroSvg'), heroLbl = document.getElementById('heroLbl');
-let heroT0 = performance.now(), lastHeroLbl = '';
-function heroTick(now) {
-  if (document.getElementById('home').classList.contains('on')) {
-    const T = (now - heroT0) / 1000 / paceF() % (R * 100);
-    drawPath(hero, T, { speed: 16, hi: 40, lo: 140 });
-    const { ph, n } = phaseAt(T % R), l = `<b>${ph.w}</b> · ${n}`;
-    if (heroLbl && l !== lastHeroLbl) { heroLbl.innerHTML = l; lastHeroLbl = l; }
-  }
-  requestAnimationFrame(heroTick);
-}
-requestAnimationFrame(heroTick);
-
-// ---------- sound: made in code (the Sleep Switch breath), never goes silent (v23 rules) ----------
-let ac = null, noiseBuf = null, master = null, acDirty = false, soundOn = (() => { try { return localStorage.getItem('s478.snd') !== '0'; } catch (e) { return true; } })();
-addEventListener('pageshow', e => { if (e.persisted) acDirty = true; });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') acDirty = true; });
-function audioInit(fresh) {
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
-  if (ac && (fresh || acDirty || ac.state === 'closed')) { const old = ac; ac = null; try { old.close().catch(() => {}); } catch (e) {} }
-  if (ac) return; acDirty = false; const c = ac = new (window.AudioContext || window.webkitAudioContext)();
-  c.resume().catch(() => {});
-  try { const b = c.createBuffer(1, 1, 22050), s0 = c.createBufferSource(); s0.buffer = b; s0.connect(c.destination); s0.start(0); } catch (e) {}
-  master = c.createGain(); master.gain.value = 0.9; master.connect(c.destination);
-  noiseBuf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = noiseBuf.getChannelData(0); let s = 12345;
-  for (let i = 0; i < d.length; i++) { s = (s * 16807) % 2147483647; d[i] = (s / 2147483647) * 2 - 1; }
-}
-document.addEventListener('pointerdown', () => { if (ac && (acDirty || ac.state !== 'running')) audioInit(true); }, true);
-function breathSound(k, dur) {
-  if (ac && ac.state !== 'running') ac.resume().catch(() => {});
-  if (!ac || !soundOn || pref('bowls', '1') === 'off' || k === 1) return;
-  const mouth = k === 2, t0 = ac.currentTime, src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
-  const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = mouth ? 0.7 : 1.1;
-  const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t0); const peak = mouth ? 0.32 : 0.22;
-  if (k === 0) { bp.frequency.setValueAtTime(700, t0); bp.frequency.linearRampToValueAtTime(1500, t0 + dur); g.gain.linearRampToValueAtTime(peak, t0 + dur * 0.45); g.gain.linearRampToValueAtTime(peak * 0.7, t0 + dur * 0.85); g.gain.linearRampToValueAtTime(0.0001, t0 + dur); }
-  else { bp.frequency.setValueAtTime(750, t0); bp.frequency.linearRampToValueAtTime(420, t0 + dur); g.gain.linearRampToValueAtTime(peak, t0 + 0.6); g.gain.linearRampToValueAtTime(peak * 0.55, t0 + dur * 0.7); g.gain.linearRampToValueAtTime(0.0001, t0 + dur); }
-  src.connect(bp); bp.connect(g); g.connect(master); src.start(t0); src.stop(t0 + dur + 0.1);
-}
-function toggleSound() { soundOn = !soundOn; try { localStorage.setItem('s478.snd', soundOn ? '1' : '0'); } catch (e) {} document.getElementById('sndBtn').textContent = soundOn ? 'Sound on' : 'Sound off'; }
+  <p class="scap">What you get in the app</p>
+  <div class="perks">
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/></svg></div><div><b>A timer, any length</b><span>From 1 minute to an hour. Choose yours</span></div></div>
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/></svg></div><div><b>Fully guided</b><span>Every count timed in the right proportion. Follow the light and sound</span></div></div>
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/></svg></div><div><b>A tracker</b><span>One star a day helps you keep going</span></div></div>
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>See how you feel</b><span>Rate your calm before and after</span></div></div>
+  </div>
 
 
-// ---------- the 7-day constellation: one star per day in a row; a missed day starts a new sky ----------
-const STARS = [[40, 84], [82, 56], [124, 70], [160, 34], [204, 48], [236, 88], [270, 60]];
-function skySVG(k, opt = {}) {
-  const g = '<defs><radialGradient id="sg' + (opt.id || '') + '"><stop offset="0" stop-color="#F7E3B0" stop-opacity=".55"/><stop offset="1" stop-color="#F7E3B0" stop-opacity="0"/></radialGradient></defs>';
-  const lines = STARS.slice(1, k).map((p, j) => { const a = STARS[j]; return `<line class="${opt.newStar && j + 1 === k - 1 ? 'line-new' : ''}" x1="${a[0]}" y1="${a[1]}" x2="${p[0]}" y2="${p[1]}" stroke="#C8DCFA" stroke-opacity=".5" stroke-width="1.2"/>`; }).join('');
-  const stars = STARS.map((p, i) => {
-    if (i < k) return `<g class="${opt.newStar && i === k - 1 ? 'new' : ''}"><circle cx="${p[0]}" cy="${p[1]}" r="15" fill="url(#sg${opt.id || ''})"/><circle cx="${p[0]}" cy="${p[1]}" r="${i === k - 1 ? 4.6 : 3.6}" fill="#F7E3B0"/></g>`;
-    if (i === k && opt.next) return `<circle class="next" cx="${p[0]}" cy="${p[1]}" r="6" fill="none" stroke="#F7E3B0" stroke-width="1"/><circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="rgba(244,241,236,.35)"/>`;
-    return `<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="rgba(244,241,236,.18)"/>`;
-  }).join('');
-  const label = k >= 7 ? '<text x="150" y="116" text-anchor="middle" font-size="10.5" letter-spacing="2.5" fill="#CFE0FA">THE CALM ONE</text>' : '';
-  return g + lines + stars + label;
-}
-// ---------- screens ----------
-function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); scrollTo(0, 0); }
-function home() { render(); show('home'); }
-function render() {
-  const run = streak(), doneToday = !!st.days[today()], n = run.length;
-  const last = lastDone(), broken = last && !n && !st.complete;
-  document.getElementById('track').innerHTML = skySVG(Math.min(n, 7), { id: 'h', next: !doneToday && n < 7 });
-  let note;
-  if (st.complete && n >= 7) note = '<b>7 days. Your sky is complete.</b> Keep going as long as you like.';
-  else if (broken) note = 'A new sky begins today, with <b>star 1</b>.';
-  else if (!n) note = 'One star a day. <b>7 days in a row</b> make your constellation.';
-  else if (streak.cloud && streak.cloud >= addDays(today(), -1) && !doneToday) note = `Yesterday was a cloudy night. Your sky is still here, and today lights <b>star ${n + 1}</b>.`;
-  else if (doneToday) note = `<b>Star ${n} is lit.</b> ${n < 7 ? `Come back tomorrow for star ${n + 1}.` : ''}`;
-  else note = `Today lights <b>star ${n + 1} of 7</b>.`;
-  if (!(st.complete && n >= 7)) note += `<span class="resetnote">${streak.cloud ? 'You\'ve used your cloudy night. If you miss another day, the sky starts again.' : 'Miss a day? One cloudy night is fine. After a second one, the sky starts again.'}</span>`; // Leo 2026-12-16: say it up front
-  document.getElementById('trackNote').innerHTML = note;
-  const firstDay = st.firstOpen === today(); // Leo 2026-12-16: the day the app is first opened always shows the Weil quote from the pin
-  document.getElementById('homeQuote').innerHTML = qHTML(firstDay ? QUOTES[0] : QUOTES[dayNo() % QUOTES.length]);
-  document.getElementById('tTime').textContent = dur().l;
-  renderInstall();
-  document.getElementById('cardMeta').textContent = 'in 4 · hold 7 · out 8'; // no duration on the card: it lives in the Duration tile (Leo 2026-12-16)
-  const hr = new Date().getHours(); document.getElementById('hello').textContent = hr >= 17 || hr < 4 ? 'Good evening' : hr < 12 ? 'Good morning' : 'Good afternoon';
-  const now = new Date(Date.now() - 4 * 3600e3), dow = now.getDay();
-  document.getElementById('days').innerHTML = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((x, i) => { const d = new Date(now); d.setDate(now.getDate() - dow + i); return `<span class="${i === dow ? 'on' : ''} ${st.days[dayKey(d)] ? 'done' : ''}">${x}</span>`; }).join('');
-  document.getElementById('tSound').textContent = { '1': 'Breath + bowls', '0': 'Breath only', off: 'Silent' }[pref('bowls', '1')] || 'Breath + bowls';
-}
-const calmChart = cal => `<div class="chart"><div class="ax"><span>very calm</span><span>tense</span></div><div><div class="plot"><div class="calm">${bars(cal)}</div></div><div class="calmlbl"><span>day 1</span><span>day 7</span></div></div></div>`;
-const bars = calm => Array.from({ length: 7 }, (_, i) => calm[i] ? `<div style="height:${calm[i] * 10}%"></div>` : '<div class="empty"></div>').join('');
+  <section class="get" id="get-f2">
+    <div class="gift"><span class="lead">Start your first minute now</span>Leave your email and the app opens right away.</div>
+    <form id="f2" novalidate>
+      <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      <input type="email" name="email" required placeholder="Your email" autocomplete="email">
+      <button type="submit">Start breathing, free</button>
+    </form>
+    <p class="nodl">No download. Opens right here.</p>
+    <div class="consent">Free. I’ll email you the link and an occasional note on breathing. Unsubscribe any time. <a href="/sleep-switch/privacy/">Privacy</a></div>
+  </section>
 
-// ---------- settings: duration + sound (as in Sleep Switch) ----------
-const DURS = [{ r: 3, l: '1 minute', s: 'quick reset' }, { r: 4, l: '4 rounds', s: '1¼ min', rec: 'recommended' }, { r: 8, l: '8 rounds', s: '2½ min' }, { r: 16, l: '5 minutes', s: '' },
-  { r: 32, l: '10 minutes', s: '', own: 1 }, { r: 47, l: '15 minutes', s: '', own: 1 }, { r: 63, l: '20 minutes', s: '', own: 1 }, { r: 95, l: '30 minutes', s: '', own: 1 }, { r: 189, l: '1 hour', s: '', own: 1 }];
-const pref = (k, d) => { try { const v = localStorage.getItem('s478.' + k); return v == null ? d : v; } catch (e) { return d; } };
-const setPref = (k, v) => { try { localStorage.setItem('s478.' + k, v); } catch (e) {} };
-const PACE = 0.7; // Faster count = the same 4-7-8 pattern at 0.7 of the time, as in Sleep Switch
-const paceF = () => 1; // Leo 2026-12-16: no Normal/Faster switch on Home; every practice starts at the normal count, Faster is offered inside the practice for that one session
-const BYMIN = [0, 3, 4, 5, 6, 7, 8]; // durations given in minutes: more rounds at the faster count
-const dur = () => { const i = +pref('dur', 1), d = DURS[i] || DURS[1], f = paceF(); if (f === 1) return d; const r = BYMIN.includes(i) ? Math.round(d.r / f) : d.r; return Object.assign({}, d, { r, s: i === 1 ? '1 min' : i === 2 ? '1¾ min' : d.s }); };
-const withBowls = () => pref('bowls', '1') === '1';
-function openAbout() { document.getElementById('about').classList.add('on'); }
-function openInfo() { document.getElementById('info').classList.add('on'); }
-function closeSheets() { document.querySelectorAll('.sheet').forEach(x => x.classList.remove('on')); }
-function openPick(kind) {
-  const L = document.getElementById('pickList');
-  if (kind === 'time') {
-    document.getElementById('pickCap').textContent = 'Duration';
-    const row = (d, i) => `<button class="opt${(DURS[+pref('dur', 1)] ? +pref('dur', 1) : 1) === i ? ' sel' : ''}" onclick="setPref('dur',${i});closeSheets();render()"><span>${d.l} <small>${paceF() !== 1 && i === 1 ? '1 min' : paceF() !== 1 && i === 2 ? '1¾ min' : d.s}</small></span>${d.rec ? '<small class="rec">' + d.rec + '</small>' : ''}</button>`;
-    L.innerHTML = DURS.map((d, i) => d.own ? '' : row(d, i)).join('') + '<div class="cap own">your choice</div>' + DURS.map((d, i) => d.own ? row(d, i).replace('</button>', '<small class="long">longer</small></button>') : '').join('') + '<p class="isafe">Beginners are usually advised to do no more than 8 rounds. Longer is your choice, at your own risk. Stop if you feel dizzy.</p>';
-  } else {
-    document.getElementById('pickCap').textContent = 'Sound';
-    L.innerHTML = [['1', 'Breath + bowls', 'a soft singing bowl every two rounds'], ['0', 'Breath only', 'just the sound of the breath'], ['off', 'Silent', 'no sound, follow the light']].map(([v, l, d]) => `<button class="opt${pref('bowls', '1') === v ? ' sel' : ''}" onclick="setPref('bowls','${v}');closeSheets();render()"><span>${l}<br><small style="text-transform:none;letter-spacing:0;font-size:12.5px">${d}</small></span></button>`).join('');
-  }
-  document.getElementById('pick').classList.add('on');
-}
-function bowl(f0) {
-  if (!ac || !soundOn || !withBowls()) return;
-  const t0 = ac.currentTime;
-  [[1, 0.06, 9], [2.76, 0.018, 5], [5.04, 0.005, 3]].forEach(([r, a, tau]) => {
-    for (const det of [0, 0.7 / r]) {
-      const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f0 * r + det;
-      g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(a, t0 + 2.5); g.gain.setTargetAtTime(0.0001, t0 + 2.5, tau / 3);
-      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 2.5 + tau * 2);
-    }
+</main>
+<script>
+  // same signup as Sleep Switch: email → byleo-signup worker (Cloudflare) → systeme.io contact + tag; then the app opens.
+  // tag "478" needs the worker to accept it (prepared, not deployed yet) and a systeme.io rule that sends the 4-7-8 email.
+  const SIGNUP_URL = "https://byleo-signup.leo-daf.workers.dev", APP_URL = "app/" + location.search;
+  document.querySelectorAll("form").forEach((form) => {
+    const input = form.querySelector('input[name="email"]'), button = form.querySelector("button"), label = button.textContent;
+    const err = document.createElement("div"); err.className = "err"; err.hidden = true; form.after(err);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault(); err.hidden = true;
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Please enter a valid email address."; err.hidden = false; return; }
+      button.disabled = true; button.textContent = "Opening…";
+      try {
+        const res = await fetch(SIGNUP_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, tag: "478", website: form.website.value }) });
+        if (!res.ok) throw new Error(String(res.status));
+        location.href = APP_URL;
+      } catch {
+        location.href = APP_URL; // never leave them stuck: the app opens even if the email step failed
+      }
+    });
   });
-}
-// "Hi, I'm Leo" line under the title, as in Sleep Switch: shown on the first visits, then on a tap on the photo
-let hiT;
-function hiShow(again) {
-  const p = document.getElementById('hiline'), ph = document.getElementById('introPh');
-  ph.classList.remove('in'); void ph.offsetWidth; ph.classList.add('in');
-  setTimeout(() => p.classList.add('on'), again ? 0 : 700);
-  clearTimeout(hiT); hiT = setTimeout(() => p.classList.remove('on'), again ? 8000 : 8700);
-}
-(() => { let n = 0; try { n = +localStorage.getItem('s478.hi') || 0; localStorage.setItem('s478.hi', n + 1); } catch (e) {} if (n < 2) hiShow(false); else document.getElementById('introPh').classList.add('in'); })();
-
-// ---------- the session ----------
-const READY = 3;
-let run = null;
-function go() {
-  audioInit(true);
-  const n = streak().length, doneToday = !!st.days[today()];
-  run = { t0: performance.now() + READY * 1000, last: -1, day: doneToday ? n : n + 1, done: false, rounds: dur().r, f: paceF() };
-  document.getElementById('pDay').textContent = fmt(run.rounds * R * run.f);
-  document.getElementById('sndBtn').textContent = soundOn ? 'Sound on' : 'Sound off';
-  document.getElementById('rounds').innerHTML = run.rounds <= 8 ? '<i></i>'.repeat(run.rounds) : '';
-  try { navigator.wakeLock?.request('screen').then(w => run && (run.wake = w)).catch(() => {}); } catch (e) {}
-  ping('start', run.rounds * R * run.f / 60, { d: run.day });
-  show('practice'); requestAnimationFrame(tick);
-}
-function tick(now) {
-  if (!run || run.done) return;
-  const Tr = (now - run.t0) / 1000, T = Tr / run.f;
-  document.getElementById('pDay').textContent = fmt(run.rounds * R * run.f - Math.max(0, Tr)); // T counts in 4-7-8 'seconds'; at the faster count they pass quicker
-  drawPath(document.getElementById('pathSvg'), T, { speed: 20, hi: 70, lo: 190, rounds: run.rounds, from: 0 });
-  const pw = document.getElementById('pw'), pn = document.getElementById('pn'), ph = document.getElementById('ph');
-  if (T < 0) { pw.textContent = 'Get ready'; pn.textContent = Math.ceil(-Tr); ph.textContent = 'Get comfortable. We start with a breath in.'; }
-  else if (T >= run.rounds * R) { bowl(146.83); finish(); return; }
-  else {
-    const r = Math.floor(T / R), p = phaseAt(T % R), idx = r * 3 + p.i;
-    if (idx !== run.last) { run.last = idx; breathSound(p.i, p.ph.s * run.f); if (p.i === 0 && r % 2 === 0) bowl(r % 4 === 0 ? 146.83 : 220); document.querySelectorAll('#rounds i').forEach((el, k) => el.classList.toggle('on', k <= r)); }
-    pw.textContent = p.ph.w; pn.textContent = p.n; ph.textContent = p.ph.h;
-  }
-  requestAnimationFrame(tick);
-}
-const WHEN = [['In bed', '22:30'], ['After brushing teeth', '22:00'], ['With morning coffee', '08:00'], ['After lunch', '13:30']];
-function whenUI() { document.getElementById('when').innerHTML = WHEN.map(([l, t]) => `<button class="${document.getElementById('rTime').value === t ? 'on' : ''}" onclick="document.getElementById('rTime').value='${t}';whenUI();st.rLabel='${l}'">${l}</button>`).join(''); }
-function addReminder() {
-  const t = (document.getElementById('rTime').value || '22:30').replace(':', ''), left = Math.max(1, 7 - streak().length), d0 = addDays(today(), 1).replace(/-/g, '');
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//byleo.org//478//EN', 'BEGIN:VEVENT', 'UID:478-' + d0 + '-' + t + '@byleo.org', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART:' + d0 + 'T' + t + '00', 'DURATION:PT5M', 'RRULE:FREQ=DAILY;COUNT=' + left,
-    'SUMMARY:4-7-8 · light today\'s star', 'DESCRIPTION:About a minute. ' + (st.rLabel ? st.rLabel + '. ' : '') + 'https://byleo.org/478/', 'URL:https://byleo.org/478/', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:4-7-8 · about a minute', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'breathe-478.ics'; document.body.appendChild(a); a.click(); a.remove();
-  st.reminder = today(); save(); document.getElementById('remind').innerHTML = '<div class="cap">a reminder for tomorrow</div><p>Your calendar will remind you. See you tomorrow.</p>';
-}
-const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-const UA = navigator.userAgent, isIOS = /iphone|ipad|ipod/i.test(UA), inApp = /Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(UA);
-let deferred = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; renderInstall(); });
-function renderInstall() {
-  const el = document.getElementById('install');
-  if (standalone) { el.style.display = 'none'; return; }
-  const share = '<svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
-  const how = inApp ? (isIOS ? '<div class="how">1. Tap <b>⋯</b> at the top, then <b>Open in external browser</b><br>2. In Safari tap Share ' + share + ' then <b>Add to Home Screen</b></div>'
-                             : '<div class="how">1. Tap <b>⋮</b> at the top, then <b>Open in Chrome</b><br>2. In Chrome tap <b>⋮</b> then <b>Install app</b></div>')
-    : deferred ? '<button class="ib" onclick="deferred.prompt()">Install the app</button>'
-    : isIOS ? '<div class="how">Tap Share ' + share + ' then <b>Add to Home Screen</b></div>'
-    : /android/i.test(UA) ? '<div class="how">Tap menu <b>⋮</b> then <b>Install app</b></div>'
-    : '<div class="how">iPhone: Share → <b>Add to Home Screen</b> · Android: ⋮ → <b>Install app</b></div>';
-  el.innerHTML = '<img src="icon478-192.png" alt=""><div><b>Keep it on your home screen</b><span>' + (Object.keys(st.days).length ? 'Stars are saved only when it\'s on your home screen. Add it now, so you don\'t lose them.' : 'So you don\'t lose this app or your stars. Stars are saved only when it\'s on your home screen, so add it before you start.') + '</span>' + how + '</div>';
-}
-function preCalm() {
-  document.getElementById('preRate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button onclick="preRun=${v};go()">${v}</button>`).join('');
-  preRun = 0; show('pre');
-}
-let preRun = 0;
-function goFaster() { // switch to the Faster count mid-practice, without a jump
-  if (!run || run.done || run.f !== 1) return;
-  const now = performance.now(), T = (now - run.t0) / 1000;
-  if (T > 0) run.t0 = now - T * PACE * 1000;
-  run.f = PACE; const i = +pref('dur', 1);
-  if (BYMIN.includes(i)) { run.rounds = Math.round((DURS[i] || DURS[1]).r / PACE); document.getElementById('rounds').innerHTML = run.rounds <= 8 ? '<i></i>'.repeat(run.rounds) : ''; }
-}
-const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-function endRun() { try { run?.wake?.release(); } catch (e) {} }
-function stopNow() { if (run && !run.done) { ping('stop', Math.max(0, (performance.now() - run.t0) / 60000)); run.done = true; endRun(); } run = null; home(); }
-function finish() {
-  run.done = true; endRun();
-  const k = today(), first = !Object.keys(st.days).length, again = !!st.days[k]; // again: today's star is already lit
-  if (streak().length === 0 && !st.days[k]) st.since = k; // a fresh run starts today
-  st.days[k] = { n: (st.days[k]?.n || 0) + 1, calm: st.days[k]?.calm || 0, before: preRun || st.days[k]?.before || 0 };
-  document.getElementById('delta').innerHTML = '';
-  const n = streak().length; let justDone = false;
-  if (n >= 7 && !st.complete) { st.complete = k; justDone = true; }
-  save();
-  ping('finish', run.rounds * R * run.f / 60, { d: n, f: first ? 1 : 0 });
-  if (justDone) ping('day7', 0, { d: 7 });
-  const m = Math.min(n, 7), MSG = [, ['The first star.', 'The hardest step is done. Come back tomorrow for star 2.'], ['Two stars, one line.', 'A pattern is starting. See you tomorrow for star 3.'], ['Three in a row.', 'Your body is learning the rhythm. Star 4 tomorrow.'], ['Past halfway.', 'Star 5 tomorrow.'], ['Five stars.', 'Noticed any change? Two stars to go.'], ['One star to go.', 'Tomorrow your constellation will be complete.'], ['Seven days. The Calm One.', 'Your constellation is complete. How calm do you feel?']];
-  document.getElementById('dCap').textContent = again ? `Star ${m} of 7 · already lit today` : `Star ${m} of 7 · lit`;
-  document.getElementById('dTitle').textContent = again ? 'Beautiful work.' : MSG[m][0];
-  document.getElementById('dLead').textContent = again ? (m >= 7 ? 'Your constellation is already complete. Breathe whenever you like.' : `Today's star is already lit. Come back tomorrow for star ${m + 1}.`) : MSG[m][1];
-  document.getElementById('doneQuote').innerHTML = qHTML(QUOTES[(dayNo() + 1) % QUOTES.length]);
-  const rem = document.getElementById('remind'); rem.style.display = st.reminder || n >= 7 ? 'none' : ''; if (!st.reminder) whenUI();
-  document.getElementById('dSky').innerHTML = skySVG(Math.min(n, 7), { id: 'd', newStar: !again });
-  setTimeout(() => calmNow(false), 0);
-  document.getElementById('rate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button onclick="rate(${v})" class="${st.days[k].calm === v ? 'sel' : ''}">${v}</button>`).join('');
-  run.justDone = justDone;
-  show('done');
-}
-function rate(v) {
-  const k = today(); if (!st.days[k]) return; st.days[k].calm = v; save();
-  [...document.querySelectorAll('#rate button')].forEach((b, i) => b.classList.toggle('sel', i + 1 === v));
-  calmNow(true);
-  const b = st.days[k].before; document.getElementById('delta').innerHTML = b ? `Before: <b>${b}</b> → now: <b>${v}</b>${v > b ? ' &nbsp;·&nbsp; ' + (v - b) + (v - b === 1 ? ' point' : ' points') + ' calmer' : ''}` : '';
-  if (run && run.justDone) setTimeout(showFinished, 600);
-}
-function calmNow(grow) { // 7 bars: the days of this run so far, today's bar in place
-  const cal = streak().map(k => st.days[k].calm || 0), box = document.getElementById('calm1');
-  if (!cal[cal.length - 1]) { document.getElementById('calmNow').classList.remove('on'); return; }
-  document.getElementById('calmNow').classList.add('on'); box.innerHTML = calmChart(cal);
-  if (grow) { const last = box.querySelector('.calm').children[cal.length - 1], h = last.style.height; last.style.height = '3px'; void last.offsetHeight; setTimeout(() => { last.style.height = h; }, 40); }
-}
-function showFinished() { document.getElementById('calm2').innerHTML = calmChart(streak().map(k => st.days[k].calm || 0));  document.getElementById('fSky').innerHTML = skySVG(7, { id: 'f' }); show('finished'); }
-function restartChallenge() { st.since = addDays(today(), 1); if (st.days[today()]) st.since = today(); st.complete = null; if (st.days[today()]) { /* today counts as day 1 */ } save(); home(); }
-
-render();
-ping('open', 0);
 </script>
 <!-- Cloudflare Web Analytics (no cookies) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ccec33f9702440bc9ad04e8fd7ba3077"}'></script>
 </body>
