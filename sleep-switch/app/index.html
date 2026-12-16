@@ -427,6 +427,12 @@
   .leocard .classes img:first-child { margin-left: 0; }
   .leocard .classes .t { font-size: 12.5px; color: rgba(244,241,236,.6); }
 </style>
+<style>
+  .tabs button { white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+  .tabs { max-width: calc(100vw - 20px); }
+  .screen { padding-bottom: calc(env(safe-area-inset-bottom) + 14px + var(--tabsH, 66px) + 30px); }
+  #practice { padding-bottom: 40px; }
+</style>
 </head>
 <body>
 <div id="dimmer"></div>
@@ -1459,6 +1465,10 @@ function hiShow(again) {
   let n = 0; try { n = +localStorage.getItem('sb.hi') || 0; localStorage.setItem('sb.hi', n + 1); } catch (e) {}
   if (n < 2) hiShow(false); else ph.classList.add('in');
 })();
+
+(function () { const t = document.getElementById('tabs'); if (!t) return;
+  const set = () => document.documentElement.style.setProperty('--tabsH', t.offsetHeight + 'px');
+  set(); if (window.ResizeObserver) new ResizeObserver(set).observe(t); addEventListener('load', set); })();
 </script>
 <!-- Cloudflare Web Analytics (no cookies) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ccec33f9702440bc9ad04e8fd7ba3077"}'></script>
 </body>
