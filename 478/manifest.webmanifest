@@ -1,7 +1,6 @@
 {
   "name": "4-7-8 · 7 days",
   "short_name": "4-7-8",
-  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#15233F",

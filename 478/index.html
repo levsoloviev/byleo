@@ -378,6 +378,7 @@
   </div>
 
   <button class="start" onclick="preCalm()">Start</button><!-- DR-1: sticky Start -->
+  <div class="install" id="install"></div><!-- Leo 2026-12-16: above the stars -->
   <!-- DR-3: the constellation moved up, right under Start; the install card now follows it -->
   <div class="prog">
     <svg class="sky7" id="track" viewBox="0 0 300 120" aria-label="Your 7-day constellation"></svg>
@@ -385,7 +386,6 @@
     <div class="everyday"><b>Why every day?</b> A little every day does more than a lot now and then. That's how the brain builds a habit, like brushing your teeth: two minutes every day, not thirty at the weekend. I suggest trying 7 days and seeing what changes.</div>
   </div>
 
-  <div class="install" id="install"></div>
 
   <div class="quote" id="homeQuote"></div>
 
@@ -467,8 +467,8 @@
   <div class="in leocard aboutin">
     <div class="who"><img src="leo.jpg" alt="Leo Soloviev" width="64" height="64"><div><b>Leo Soloviev</b><span>Breathwork coach · ex-corporate lawyer in New York, London and Moscow</span></div></div>
     <div class="story">
-      <p>For years I worked as a corporate lawyer. Long days, late nights, never enough rest. In 2013 I found breathwork and meditation, and they changed how I sleep and how I live.</p>
-      <p>I trained with teachers from the UK, US and India and have been coaching since 2017. 4‑7‑8 is one of the breaths that really help with anxiety, stress and trouble falling asleep. I made this small app so you can practise it every day. Free, for everyone.</p>
+      <p>For years I worked as a corporate lawyer. Constant stress, long days, and almost no real recovery: I didn't know how to switch off. In 2013 I found breathwork and meditation, and with them a way to reset in a few minutes.</p>
+      <p>I trained with teachers from the UK, US and India and have been coaching since 2017. 4‑7‑8 is one of the breaths I come back to when stress builds up and the body needs a reset. I made this small app so you can practise it every day. Free, for everyone.</p>
       <div class="classes"><div class="st"><img src="class-1.jpg" alt=""><img src="class-2.jpg" alt=""><img src="class-3.jpg" alt=""></div><div class="t">From my classes</div></div>
     </div>
     <div class="sign"><span>Breathe well.</span><b>Leo</b></div>
@@ -498,7 +498,16 @@
 const KEY = 's478';
 const st = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
 st.days = st.days || {}; if (st.scale !== 10) { Object.values(st.days).forEach(d => { if (d.calm) d.calm *= 2; }); st.scale = 10; } // calm was 1-5 until 2026-12-16, now 1-10 { 'YYYY-MM-DD': { n: sessions, calm: 1..5 } }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} keepUrl(); };
+// Leo 2026-12-16: carry the stars into the home-screen app. On iPhone, Safari and the icon keep separate memory,
+// so the page address holds a tiny copy of the stars (?s=…); "Add to Home Screen" saves that address and the icon reads it once.
+function packStars() { const d = Object.entries(st.days || {}).sort().map(([k, v]) => k.replace(/-/g, '') + '.' + (v.calm || 0) + '.' + (v.before || 0)).join('_'); return d ? 's=' + d + (st.since ? '&f=' + st.since.replace(/-/g, '') : '') : ''; }
+function keepUrl() { try { const p = packStars(), u = location.pathname + (p ? '?' + p : ''); if (u !== location.pathname + location.search) history.replaceState(null, '', u); } catch (e) {} }
+(() => { try {
+  const q = new URLSearchParams(location.search), d = q.get('s'), k8 = x => x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6, 8);
+  if (d) d.split('_').forEach(x => { const [k, c, b] = x.split('.'); if (/^\d{8}$/.test(k) && !st.days[k8(k)]) st.days[k8(k)] = { n: 1, calm: +c || 0, before: +b || 0 }; });
+  const f = q.get('f'); if (f && /^\d{8}$/.test(f) && !st.since) st.since = k8(f);
+} catch (e) {} })();
 const dayKey = d => { const z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
 const addDays = (k, n) => { const d = new Date(k + 'T12:00:00'); d.setDate(d.getDate() + n); return dayKey(d); };
 const today = () => dayKey(new Date(Date.now() - 4 * 3600e3)); // a day ends at 4 a.m., so a breath at 00:20 still counts for the night before
@@ -774,7 +783,7 @@ function renderInstall() {
     : isIOS ? '<div class="how">Tap Share ' + share + ' then <b>Add to Home Screen</b></div>'
     : /android/i.test(UA) ? '<div class="how">Tap menu <b>⋮</b> then <b>Install app</b></div>'
     : '<div class="how">iPhone: Share → <b>Add to Home Screen</b> · Android: ⋮ → <b>Install app</b></div>';
-  el.innerHTML = '<img src="icon478-192.png" alt=""><div><b>Keep it on your home screen</b><span>' + (Object.keys(st.days).length ? 'One tap tomorrow, no searching for the link.' : 'Add it before you start, so your stars stay in the app. Then it\'s one tap away tomorrow.') + '</span>' + how + '</div>';
+  el.innerHTML = '<img src="icon478-192.png" alt=""><div><b>Keep it on your home screen</b><span>' + (Object.keys(st.days).length ? 'Stars are saved only when it\'s on your home screen. Add it now, so you don\'t lose them.' : 'So you don\'t lose this app or your stars. Stars are saved only when it\'s on your home screen, so add it before you start.') + '</span>' + how + '</div>';
 }
 function preCalm() {
   document.getElementById('preRate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button onclick="preRun=${v};go()">${v}</button>`).join('');
