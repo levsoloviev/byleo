@@ -159,7 +159,7 @@
   .disc { margin: 22px 2px 0; font-size: 10.5px; line-height: 1.55; color: rgba(244,241,236,.38); }
   .sheet { position: fixed; inset: 0; z-index: 30; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.6); }
   .sheet.on { display: flex; }
-  .sheet .in { width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; border-radius: 30px 30px 0 0; padding: 26px 24px calc(env(safe-area-inset-bottom) + 22px); background: #0A1020; border-top: 1px solid var(--faint); }
+  .sheet .in { width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; border-radius: 30px 30px 0 0; padding: 26px 24px calc(env(safe-area-inset-bottom) + 22px); background: var(--card); border-top: 1px solid var(--faint); }
   .sheet h3 { font-size: 26px; font-weight: 300; margin: 6px 0 10px; }
   .how { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: s; }
   .how li { counter-increment: s; position: relative; padding: 9px 0 9px 34px; border-bottom: 1px solid var(--faint); font-size: 15px; line-height: 1.45; }
@@ -217,6 +217,16 @@
   .aboutin .who img { width: 64px; height: 64px; }
   .itip { margin-top: 14px; padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,.05); font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.8); }
   .itip b { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--lilac); margin-bottom: 3px; }
+  .intro p.why { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--faint); font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.72); }
+  .everyday { margin: 2px 0 18px; padding: 13px 15px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid var(--faint); font-size: 13px; line-height: 1.55; color: rgba(244,241,236,.75); }
+  .everyday b { color: var(--dot); font-weight: 500; }
+  .sdesc .sintro { margin: 0 20px 16px; font-size: 14.5px; line-height: 1.55; color: rgba(244,241,236,.82); }
+  .sdesc .sintro b { color: var(--dot); font-weight: 500; }
+  .opt small.long { color: var(--dot); }
+  /* research line, as in Sleep Switch */
+  .sdesc .res { margin: 16px 20px 0; }
+  .res div { padding: 12px 16px; border-radius: 16px; background: rgba(255,255,255,.05); font-size: 12.5px; line-height: 1.45; color: rgba(244,241,236,.78); }
+  .res b { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-bottom: 3px; }
 </style>
 </head>
 <body>
@@ -232,8 +242,9 @@
     <button class="phm" id="introPh" onclick="hiShow(true)" aria-label="Hi, I'm Leo"><img src="leo.jpg" alt=""><svg width="68" height="68" viewBox="0 0 68 68"><circle class="rg" cx="34" cy="34" r="32" fill="none" stroke="rgba(247,227,176,.55)" stroke-width="1.5"/><g class="orb"><circle cx="34" cy="2" r="6" fill="#F7E3B0" opacity=".18"/><circle cx="34" cy="2" r="3" fill="#F7E3B0"/></g></svg></button>
     <div class="cap">4-7-8 · 7 days</div>
     <h2><span class="n">7</span> days to a calmer mind</h2>
-    <p class="hiline" id="hiline"><b>Hi, I'm Leo.</b> Breathwork since 2013, teaching since 2017. This is the one breath I'd give a friend to start with.</p>
+    <p class="hiline" id="hiline"><b>Hi, I'm Leo.</b> Breathwork since 2013, teaching since 2017. When anxiety hits or sleep won't come, this is one of the breaths that really helps.</p>
     <p class="lead">One powerful breath, about a minute a day.</p>
+    <p class="why" id="why">One of the most recommended breaths for anxiety and sleep. Dr Andrew Weil calls it “a natural tranquilizer for the nervous system”.</p>
   </div>
 
   <div class="slide" onclick="go()">
@@ -255,6 +266,7 @@
   <div class="prog">
     <svg class="sky7" id="track" viewBox="0 0 300 120" aria-label="Your 7-day constellation"></svg>
     <p class="note" id="trackNote"></p>
+    <div class="everyday"><b>Why every day?</b> In breathwork, regularity matters more than length: repetition is what builds new pathways in the brain. You brush your teeth for two minutes every day, not for half an hour on Saturday. Breathe the same way. The stars help you get to the end. Do 7 days and notice what changes.</div>
   </div>
 
   <div class="quote" id="homeQuote"></div>
@@ -262,11 +274,12 @@
   <div class="sdesc">
     <div class="pic" style="background-image:url(morning-lake.jpg)"><div class="cap">what it does</div></div>
     <div class="pts">
-      <div><i><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></i><div><b>Slows your heart</b><p>The long breath out is the body's own brake.</p></div></div>
-      <div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="2.2" fill="currentColor" stroke="none"/></svg></i><div><b>Quietens a busy mind</b><p>Counting to 4, 7 and 8 gives your thoughts one simple job.</p></div></div>
-      <div><i><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M5 12H3M21 12h-2M7 7 5.6 5.6M18.4 18.4 17 17M7 17l-1.4 1.4M18.4 5.6 17 7"/><circle cx="12" cy="12" r="3.5"/></svg></i><div><b>Works anywhere, in a minute</b><p>Before a hard call, in traffic, or at night in bed.</p></div></div>
-      <div><i><svg viewBox="0 0 24 24"><path d="M4 18c3-6 6-9 16-12M14 6h6v6"/></svg></i><div><b>Gets stronger with practice</b><p>A few days in a row and your body learns to calm down faster.</p></div></div>
+      <div><i><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/></svg></i><div><b>4 in, hold 7, 8 out</b><p>In through your nose, out slowly through your mouth. The hold settles the breath.</p></div></div>
+      <div><i><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg></i><div><b>A slower heart</b><p>Every long breath out slows your heart a little.</p></div></div>
+      <div><i><svg viewBox="0 0 24 24"><path d="M4 5h16v10.5H9.5L5 19v-3.5H4z"/></svg></i><div><b>When anxiety hits</b><p>Before an exam or a hard call, or in bed when sleep won’t come. Start with 4 rounds, about a minute.</p></div></div>
+      <div><i><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg></i><div><b>From an old yoga breath</b><p>Shaped into 4‑7‑8 by Dr Andrew Weil from pranayama, the ancient yogic science of breath.</p></div></div>
     </div>
+    <div class="res"><div><b>Physiological Reports, 2022</b>In healthy young adults, a few rounds of 4‑7‑8 brought the heart into a calmer rhythm and improved blood pressure: signs the body is relaxing.</div></div>
   </div>
 
   <div class="foot"><button onclick="openAbout()">About</button> · byleo.org</div>
@@ -299,8 +312,7 @@
 <section class="screen" id="finished">
   <div class="finish" style="margin-top:8vh">
     <div class="cap">Challenge complete</div>
-    <div class="big">7</div>
-    <h1>stars. The Calm One.</h1>
+    <h1>7 stars. The Calm One.</h1>
     <p class="lead">You kept a promise to yourself for a whole week. Keep the breath: it is yours now.</p>
   </div>
   <div class="card"><svg class="sky7" id="fSky" viewBox="0 0 300 120"></svg></div>
@@ -309,7 +321,7 @@
     <div class="calm" id="calm2"></div>
     <div class="calmlbl"><span>day 1</span><span>day 7</span></div>
   </div>
-  <button class="ghost" onclick="restartChallenge()">Start a new 7 days</button>
+  <button class="ghost" onclick="restartChallenge()">Start another 7 days</button>
   <button class="ghost" onclick="home()">Back</button>
 </section>
 
@@ -319,7 +331,7 @@
     <div class="who"><img src="leo.jpg" alt="Leo Soloviev" width="64" height="64"><div><b>Leo Soloviev</b><span>Breathwork coach · ex-corporate lawyer in New York, London and Moscow</span></div></div>
     <div class="story">
       <p>For years I worked as a corporate lawyer. Long days, late nights, never enough rest. In 2013 I found breathwork and meditation, and they changed how I sleep and how I live.</p>
-      <p>I trained with teachers from the UK, US and India and have been coaching since 2017. 4-7-8 is the breath I'd give a friend to start with, so I made this small app for it. Free, for everyone.</p>
+      <p>I trained with teachers from the UK, US and India and have been coaching since 2017. 4‑7‑8 is one of the breaths that really help with anxiety, stress and trouble falling asleep. I made this small app so you can practise it every day. Free, for everyone.</p>
       <div class="classes"><div class="st"><img src="class-1.jpg" alt=""><img src="class-2.jpg" alt=""><img src="class-3.jpg" alt=""></div><div class="t">From my classes</div></div>
     </div>
     <div class="sign"><span>Breathe well.</span><b>Leo</b></div>
@@ -418,13 +430,13 @@ const R = 19, PH = [{ at: 0, s: 4, w: 'Breathe in', h: 'quietly through your nos
 function pathY(tau, hi, lo, rounds) {
   if (tau < 0 || (rounds && tau >= rounds * R)) return lo;
   const p = tau % R;
-  return p < 4 ? lo + (hi - lo) * p / 4 : p < 11 ? hi : hi + (lo - hi) * (p - 11) / 8;
+  const e = x => 0.5 - 0.5 * Math.cos(Math.PI * x); // eased, so the line flows like a wave (Leo 2026-12-16, as in the Fibonacci reel)
+  return p < 4 ? lo + (hi - lo) * e(p / 4) : p < 11 ? hi : hi + (lo - hi) * e((p - 11) / 8);
 }
 function pathD(T, cx, speed, hi, lo, a, b, rounds) {
-  const pts = [[cx + (a - T) * speed, pathY(a, hi, lo, rounds)]];
-  for (let k = Math.floor(a / R) - 1; k <= Math.ceil(b / R) + 1; k++) for (const c of [0, 4, 11, 19]) { const tau = k * R + c; if (tau > a && tau < b) pts.push([cx + (tau - T) * speed, pathY(tau, hi, lo, rounds)]); }
+  const pts = [], step = 0.25; // sample the curve every quarter second
+  for (let tau = a; tau < b; tau += step) pts.push([cx + (tau - T) * speed, pathY(tau, hi, lo, rounds)]);
   pts.push([cx + (b - T) * speed, pathY(b, hi, lo, rounds)]);
-  pts.sort((p, q) => p[0] - q[0]);
   return 'M ' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L ');
 }
 function drawPath(svg, T, o) {
@@ -467,7 +479,7 @@ function audioInit(fresh) {
 document.addEventListener('pointerdown', () => { if (ac && (acDirty || ac.state !== 'running')) audioInit(true); }, true);
 function breathSound(k, dur) {
   if (ac && ac.state !== 'running') ac.resume().catch(() => {});
-  if (!ac || !soundOn || k === 1) return;
+  if (!ac || !soundOn || pref('bowls', '1') === 'off' || k === 1) return;
   const mouth = k === 2, t0 = ac.currentTime, src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
   const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = mouth ? 0.7 : 1.1;
   const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t0); const peak = mouth ? 0.32 : 0.22;
@@ -505,19 +517,19 @@ function render() {
   else if (doneToday) note = `<b>Star ${n} is lit.</b> ${n < 7 ? `Come back tomorrow for star ${n + 1}.` : ''}`;
   else note = `Today lights <b>star ${n + 1} of 7</b>. Don't break the chain.`;
   document.getElementById('trackNote').innerHTML = note;
-  document.getElementById('homeQuote').innerHTML = qHTML(Object.keys(st.days).length ? QUOTES[dayNo() % QUOTES.length] : QUOTES[1]);
+  document.getElementById('homeQuote').innerHTML = qHTML(Object.keys(st.days).length ? QUOTES[dayNo() % QUOTES.length] : QUOTES[2]); // first visit: not Weil again, his line is already in the title card
   document.getElementById('tTime').textContent = dur().l;
   document.getElementById('cardMeta').textContent = `in 4 · hold 7 · out 8 · ${dur().s || dur().l}`;
   const hr = new Date().getHours(); document.getElementById('hello').textContent = hr >= 17 || hr < 4 ? 'Good evening' : hr < 12 ? 'Good morning' : 'Good afternoon';
   const now = new Date(), dow = now.getDay();
   document.getElementById('days').innerHTML = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((x, i) => { const d = new Date(now); d.setDate(now.getDate() - dow + i); return `<span class="${i === dow ? 'on' : ''} ${st.days[dayKey(d)] ? 'done' : ''}">${x}</span>`; }).join('');
-  document.getElementById('tSound').textContent = withBowls() ? 'Breath + bowls' : 'Breath only';
+  document.getElementById('tSound').textContent = { '1': 'Breath + bowls', '0': 'Breath only', off: 'Silent' }[pref('bowls', '1')] || 'Breath + bowls';
 }
 const bars = calm => Array.from({ length: 7 }, (_, i) => calm[i] ? `<div style="height:${calm[i] * 20}%"></div>` : '<div class="empty"></div>').join('');
 
 // ---------- settings: duration + sound (as in Sleep Switch) ----------
-const DURS = [{ r: 3, l: 'Quick reset', s: '1 min' }, { r: 4, l: '4 rounds', s: '1¼ min', rec: 'recommended' }, { r: 8, l: '8 rounds', s: '2½ min' }, { r: 16, l: '5 minutes', s: '' },
-  { r: 32, l: '10 minutes', s: '', own: 1 }, { r: 47, l: '15 minutes', s: '', own: 1 }, { r: 63, l: '20 minutes', s: '', own: 1 }, { r: 95, l: '30 minutes', s: '', own: 1 }];
+const DURS = [{ r: 3, l: '1 minute', s: 'quick reset' }, { r: 4, l: '4 rounds', s: '1¼ min', rec: 'recommended' }, { r: 8, l: '8 rounds', s: '2½ min' }, { r: 16, l: '5 minutes', s: '' },
+  { r: 32, l: '10 minutes', s: '', own: 1 }, { r: 47, l: '15 minutes', s: '', own: 1 }, { r: 63, l: '20 minutes', s: '', own: 1 }, { r: 95, l: '30 minutes', s: '', own: 1 }, { r: 189, l: '1 hour', s: '', own: 1 }];
 const pref = (k, d) => { try { const v = localStorage.getItem('s478.' + k); return v == null ? d : v; } catch (e) { return d; } };
 const setPref = (k, v) => { try { localStorage.setItem('s478.' + k, v); } catch (e) {} };
 const dur = () => DURS[+pref('dur', 1)] || DURS[1];
@@ -530,10 +542,10 @@ function openPick(kind) {
   if (kind === 'time') {
     document.getElementById('pickCap').textContent = 'Duration';
     const row = (d, i) => `<button class="opt${dur() === d ? ' sel' : ''}" onclick="setPref('dur',${i});closeSheets();render()"><span>${d.l} <small>${d.s}</small></span>${d.rec ? '<small class="rec">' + d.rec + '</small>' : ''}</button>`;
-    L.innerHTML = DURS.map((d, i) => d.own ? '' : row(d, i)).join('') + '<div class="cap own">your choice</div><div class="owngrid">' + DURS.map((d, i) => d.own ? `<button class="${dur() === d ? 'sel' : ''}" onclick="setPref('dur',${i});closeSheets();render()">${d.l.replace(' minutes', '')}<small>min</small></button>` : '').join('') + '</div><p class="isafe">Longer than 8 rounds is more than beginners are advised. Your choice, at your own risk; stop if you feel dizzy.</p>';
+    L.innerHTML = DURS.map((d, i) => d.own ? '' : row(d, i)).join('') + '<div class="cap own">your choice</div>' + DURS.map((d, i) => d.own ? row(d, i).replace('</button>', '<small class="long">longer</small></button>') : '').join('') + '<p class="isafe">More than 8 rounds is beyond what beginners are advised. Your choice, at your own risk; stop if you feel dizzy.</p>';
   } else {
     document.getElementById('pickCap').textContent = 'Sound';
-    L.innerHTML = [['1', 'Breath + bowls', 'a soft singing bowl every two rounds'], ['0', 'Breath only', 'just the sound of the breath']].map(([v, l, d]) => `<button class="opt${pref('bowls', '1') === v ? ' sel' : ''}" onclick="setPref('bowls','${v}');closeSheets();render()"><span>${l}<br><small style="text-transform:none;letter-spacing:0;font-size:12.5px">${d}</small></span></button>`).join('');
+    L.innerHTML = [['1', 'Breath + bowls', 'a soft singing bowl every two rounds'], ['0', 'Breath only', 'just the sound of the breath'], ['off', 'Silent', 'no sound, follow the light']].map(([v, l, d]) => `<button class="opt${pref('bowls', '1') === v ? ' sel' : ''}" onclick="setPref('bowls','${v}');closeSheets();render()"><span>${l}<br><small style="text-transform:none;letter-spacing:0;font-size:12.5px">${d}</small></span></button>`).join('');
   }
   document.getElementById('pick').classList.add('on');
 }
@@ -590,7 +602,7 @@ function endRun() { try { run?.wake?.release(); } catch (e) {} }
 function stopNow() { if (run && !run.done) { ping('stop', Math.max(0, (performance.now() - run.t0) / 60000)); run.done = true; endRun(); } run = null; home(); }
 function finish() {
   run.done = true; endRun();
-  const k = today(), first = !Object.keys(st.days).length;
+  const k = today(), first = !Object.keys(st.days).length, again = !!st.days[k]; // again: today's star is already lit
   if (streak().length === 0 && !st.days[k]) st.since = k; // a fresh run starts today
   st.days[k] = { n: (st.days[k]?.n || 0) + 1, calm: st.days[k]?.calm || 0 };
   const n = streak().length; let justDone = false;
@@ -598,11 +610,12 @@ function finish() {
   save();
   ping('finish', run.rounds * R / 60, { d: n, f: first ? 1 : 0 });
   if (justDone) ping('day7', 0, { d: 7 });
-  document.getElementById('dCap').textContent = `Star ${Math.min(n, 7)} of 7 · lit`;
-  document.getElementById('dTitle').textContent = n >= 7 ? 'Seven days. You did it.' : 'Beautiful work.';
-  document.getElementById('dLead').textContent = n >= 7 ? 'Your constellation is complete. Tap how calm you feel.' : n === 6 ? 'One star to go. Come back tomorrow to complete it.' : `A new star in your sky. Come back tomorrow for star ${n + 1}: don't break the chain.`;
+  const m = Math.min(n, 7), MSG = [, ['The first star.', 'The hardest step is done. Come back tomorrow for star 2.'], ['Two stars, one line.', 'A pattern is starting. See you tomorrow for star 3.'], ['Three in a row.', 'Your body is learning the rhythm. Star 4 tomorrow.'], ['Past halfway.', 'More than half your sky is lit. Star 5 tomorrow.'], ['Five stars.', 'Notice anything? Calmer starts, easier evenings. Two to go.'], ['One star to go.', 'Tomorrow your constellation is complete.'], ['Seven days. The Calm One.', 'Your constellation is complete. Tap how calm you feel.']];
+  document.getElementById('dCap').textContent = again ? `Star ${m} of 7 · already lit today` : `Star ${m} of 7 · lit`;
+  document.getElementById('dTitle').textContent = again ? 'Beautiful work.' : MSG[m][0];
+  document.getElementById('dLead').textContent = again ? (m >= 7 ? 'Your constellation is already complete. Breathe whenever you like.' : `Today's star is already lit: one star a day. Come back tomorrow for star ${m + 1}.`) : MSG[m][1];
   document.getElementById('doneQuote').innerHTML = qHTML(QUOTES[(dayNo() + 1) % QUOTES.length]);
-  document.getElementById('dSky').innerHTML = skySVG(Math.min(n, 7), { id: 'd', newStar: true });
+  document.getElementById('dSky').innerHTML = skySVG(Math.min(n, 7), { id: 'd', newStar: !again });
   document.getElementById('rate').innerHTML = [1, 2, 3, 4, 5].map(v => `<button onclick="rate(${v})" class="${st.days[k].calm === v ? 'sel' : ''}">${v}</button>`).join('');
   run.justDone = justDone;
   show('done');
