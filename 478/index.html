@@ -442,7 +442,7 @@ function pathD(T, cx, speed, hi, lo, a, b, rounds) {
 }
 function drawPath(svg, T, o) {
   const span = 200 / o.speed + 1, hid = 'halo-' + svg.id; // one gradient id per svg: a hidden svg's gradient doesn't paint
-  svg.innerHTML = `<defs><radialGradient id="${hid}"><stop offset="0" stop-color="#F7E3B0" stop-opacity=".5"/><stop offset="1" stop-color="#F7E3B0" stop-opacity="0"/></radialGradient></defs>` +
+  svg.innerHTML = `<defs><radialGradient id="${hid}"><stop offset="0" stop-color="#C9D6F2" stop-opacity=".55"/><stop offset="1" stop-color="#C9D6F2" stop-opacity="0"/></radialGradient></defs>` +
     `<path d="${pathD(T, 200, o.speed, o.hi, o.lo, T - span, T + span, o.rounds)}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.6" stroke-linejoin="round"/>` +
     `<path d="${pathD(T, 200, o.speed, o.hi, o.lo, Math.max(T - span, o.from ?? -1e9), T, o.rounds)}" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>` +
     `<circle cx="200" cy="${pathY(T, o.hi, o.lo, o.rounds).toFixed(1)}" r="44" fill="url(#${hid})"/><circle cx="200" cy="${pathY(T, o.hi, o.lo, o.rounds).toFixed(1)}" r="9" fill="#F7E3B0"/>`;
