@@ -923,13 +923,27 @@ function pathGeom(p) {
 
 // ---------- sound: made in code, no files ----------
 let ac = null, noiseBuf = null, master = null;
-function audioInit() {
-  if (ac) return; ac = new (window.AudioContext || window.webkitAudioContext)();
+let acDirty = false;
+window.addEventListener('pageshow', e => { if (e.persisted) acDirty = true; });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') acDirty = true; });
+function audioInit(fresh) {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  if (ac && (fresh || acDirty || ac.state === 'closed')) { const old = ac; ac = null; try { old.onstatechange = null; old.close().catch(() => {}); } catch (e) {} }
+  if (ac) return; acDirty = false; const c = ac = new (window.AudioContext || window.webkitAudioContext)();
+  c.onstatechange = () => { if (c === ac && c.ran && c.state !== 'running') acDirty = true; if (c.state === 'running') c.ran = true; };
+  if (c.state === 'running') c.ran = true; c.resume().catch(() => {});
+  try { const b = c.createBuffer(1, 1, 22050), s0 = c.createBufferSource(); s0.buffer = b; s0.connect(c.destination); s0.start(0); } catch (e) {}
   master = ac.createGain(); master.gain.value = 0.9; master.connect(ac.destination);
   noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = noiseBuf.getChannelData(0); let s = 12345;
   for (let i = 0; i < d.length; i++) { s = (s * 16807) % 2147483647; d[i] = (s / 2147483647) * 2 - 1; }
 }
+function audioFix() {
+  if (!ac) return;
+  if (acDirty && window.Capacitor) audioInit(true); else if (ac.state !== 'running') ac.resume().catch(() => {});
+}
+document.addEventListener('pointerdown', () => { if (ac && (acDirty || ac.state !== 'running')) audioInit(true); }, true);
 function breathSound(k, dur, mouth) {
+  audioFix();
   if (!ac || !opt().breath || k === 'hold') return;
   const t0 = ac.currentTime, src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
   const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = mouth ? 0.7 : 1.1;
@@ -940,6 +954,7 @@ function breathSound(k, dur, mouth) {
   src.connect(bp); bp.connect(g); g.connect(master); src.start(t0); src.stop(t0 + dur + 0.1);
 }
 function bowl(f0) {
+  audioFix();
   if (!ac || !opt().bowl) return;
   const t0 = ac.currentTime;
   [[1, 0.06, 9], [2.76, 0.018, 5], [5.04, 0.005, 3]].forEach(([r, a, tau]) => {
@@ -963,7 +978,7 @@ function ping(e, m, first) {
   } catch (e) {}
 }
 async function start() {
-  audioInit(); if (ac.state === 'suspended') ac.resume().catch(() => {});
+  audioInit(true); ac.resume().catch(() => {});
   try { wake = await navigator.wakeLock?.request('screen'); } catch (e) {}
   const restart = run && !run.done;
   const p = P[cur], g = pathGeom(p);
