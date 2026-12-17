@@ -42,7 +42,7 @@
   .fr div { height: 300px; border-radius: 21px; overflow: hidden; background: #15233F; }
   .fr img { display: block; width: 100%; height: auto; }
   @media (prefers-reduced-motion: reduce) { .strip { animation: none; } .screens { overflow-x: auto; } }
-  .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 0; }
+  .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 0; }
   .perk { display: flex; flex-direction: column; gap: 9px; padding: 13px 13px 14px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid var(--faint); }
   .perk .ic { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: rgba(247,227,176,.10); }
   .perk .ic svg { width: 18px; height: 18px; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -64,6 +64,22 @@
   .by img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
   .consent a { color: inherit; }
   .err { color: var(--gold); font-size: 13px; text-align: center; margin-top: 8px; }
+  /* compact "What you get" (Leo 2026-12-17) */
+  .perk { padding: 11px 12px 12px; gap: 6px; border-radius: 14px; }
+  .perk > div:last-child b { font-size: 14px; }
+  .perk span { font-size: 12px; line-height: 1.35; margin-top: 2px; }
+  .perk .ic { width: 28px; height: 28px; border-radius: 9px; }
+  .perk .ic svg { width: 16px; height: 16px; }
+  /* white "In your own words" band, comment style */
+  .words { margin: 30px -22px 0; padding: 26px 22px 18px; background: #FFFFFF; color: #1C1E21; }
+  .words h3 { margin: 0; text-align: center; font-size: 22px; font-weight: 500; letter-spacing: -.01em; color: #15233F; }
+  .words .wsub { margin: 4px 0 14px; text-align: center; font-size: 13px; color: #65676B; }
+  .cm { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; }
+  .cav { flex: none; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; }
+  .cav svg { display: block; width: 36px; height: 36px; }
+  .cb { background: #F0F2F5; border-radius: 18px; padding: 8px 12px 9px; }
+  .cb b { display: block; font-size: 13px; font-weight: 600; color: #050505; }
+  .cb p { margin: 2px 0 0; font-size: 14.5px; line-height: 1.4; color: #050505; font-weight: 400; }
   .scap { margin: 36px 0 12px; text-align: center; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
   .card { padding: 18px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid var(--faint); }
   .quote { font-size: 19px; line-height: 1.45; }
@@ -139,6 +155,18 @@
     <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/></svg></div><div><b>A tracker</b><span>One star a day helps you keep going</span></div></div>
     <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>See how you feel</b><span>Rate your calm before and after</span></div></div>
   </div>
+
+  <!-- your own words (Leo 2026-12-17): white section like comments on Instagram/Facebook; public comments on the 4-7-8 reel, trimmed only (sources: COMMENTS-PROOF.md) -->
+  <section class="words">
+    <h3>In your own words</h3>
+    <p class="wsub">What you say about this breathing protocol</p>
+    <div class="cms">
+      <div class="cm"><div class="cav"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#1C2D52"/><path d="M24 9a11 11 0 1 0 7 19.5A9 9 0 0 1 24 9z" fill="#F7E3B0"/><circle cx="12" cy="12" r="1.2" fill="#F7E3B0"/><circle cx="31" cy="13" r=".9" fill="#F7E3B0"/></svg></div><div class="cb"><b>Jeff O.</b><p>This is so simple. I have used this technique for the last 5 years and it is fabulous.</p></div></div>
+      <div class="cm"><div class="cav"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#1C2D52"/><path d="M8 27 a12 12 0 0 1 24 0 Z" fill="#F7E3B0"/><g stroke="#F7E3B0" stroke-width="1.6" stroke-linecap="round"><path d="M20 9v4M9 15l3 3M31 15l-3 3M5 23h3M32 23h3"/></g><path d="M4 30h32" stroke="#5C8AD6" stroke-width="2"/></svg></div><div class="cb"><b>Lorca G.</b><p>That’s also the trick my boss, who is a doctor, shared with me. … And it’s effective! Thanks.</p></div></div>
+      <div class="cm"><div class="cav"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#1C2D52"/><path d="M4 16 q4-4 8 0 t8 0 t8 0 t8 0" fill="none" stroke="#F7E3B0" stroke-width="2" stroke-linecap="round"/><path d="M4 22 q4-4 8 0 t8 0 t8 0 t8 0" fill="none" stroke="#C9D6F2" stroke-width="2" stroke-linecap="round"/><path d="M4 28 q4-4 8 0 t8 0 t8 0 t8 0" fill="none" stroke="#F7E3B0" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg></div><div class="cb"><b>John L.</b><p>100 percent works. I do it every day before bed and it helps me sleep and relax.</p></div></div>
+      <div class="cm"><div class="cav"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#1C2D52"/><path d="M10 30 C10 16 18 9 31 9 C31 22 24 30 10 30 Z" fill="#F7E3B0"/><path d="M11 29 L27 13" stroke="#5C8AD6" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="cb"><b>Krystal S.</b><p>Helps me sleep. Very effective.</p></div></div>
+    </div>
+  </section>
 
 
   <section class="get" id="get-f2">
