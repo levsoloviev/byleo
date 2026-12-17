@@ -23,8 +23,8 @@
   html, body { margin: 0; background: #15233F; }
   body { color: var(--fg); font-family: Manrope, -apple-system, system-ui, sans-serif; font-weight: 300; background: radial-gradient(100% 55% at 50% 0%, #3A5A9A 0%, #15233F 70%) fixed, #15233F; }
   main { position: relative; max-width: 460px; margin: 0 auto; padding: 0 22px 44px; overflow: hidden; }
-  .hero { padding: 46px 0 0; text-align: center; }
-  .hero .icon { display: block; width: 84px; height: 84px; margin: 0 auto; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  .hero { padding: 32px 0 0; text-align: center; }
+  .hero .icon { display: block; width: 60px; height: 60px; margin: 0 auto; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
   .hero .cap { margin-top: 18px; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
   h1 { font-size: 36px; font-weight: 300; line-height: 1.12; letter-spacing: -.02em; margin: 18px 0 10px; text-wrap: balance; }
   h1 .n { color: var(--gold); font-weight: 500; }
@@ -42,7 +42,7 @@
   .fr div { height: 300px; border-radius: 21px; overflow: hidden; background: #15233F; }
   .fr img { display: block; width: 100%; height: auto; }
   @media (prefers-reduced-motion: reduce) { .strip { animation: none; } .screens { overflow-x: auto; } }
-  .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 0; }
+  .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 0; }
   .perk { display: flex; flex-direction: column; gap: 9px; padding: 13px 13px 14px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid var(--faint); }
   .perk .ic { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: rgba(247,227,176,.10); }
   .perk .ic svg { width: 18px; height: 18px; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -64,6 +64,43 @@
   .by img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
   .consent a { color: inherit; }
   .err { color: var(--gold); font-size: 13px; text-align: center; margin-top: 8px; }
+  /* compact "What you get" (Leo 2026-12-17) */
+  .perk { padding: 11px 12px 12px; gap: 6px; border-radius: 14px; }
+  .perk > div:last-child b { font-size: 14px; }
+  .perk span { font-size: 12px; line-height: 1.35; margin-top: 2px; }
+  .perk .ic { width: 28px; height: 28px; border-radius: 9px; }
+  .perk .ic svg { width: 16px; height: 16px; }
+  /* white "In your own words" band, comment style */
+  .words { margin: 28px 0 0; padding: 22px 16px 16px; border-radius: 24px; background: #FFFFFF; color: #1C1E21; box-shadow: 0 12px 34px rgba(6,10,24,.35); }
+  .words h3 { margin: 0; text-align: center; font-size: 22px; font-weight: 500; letter-spacing: -.01em; color: #15233F; }
+  .words .wsub { margin: 4px 0 14px; text-align: center; font-size: 13px; color: #65676B; }
+  .cm { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; }
+  .cav { flex: none; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; }
+  .cav svg { display: block; width: 36px; height: 36px; }
+  .cb { background: #F0F2F5; border-radius: 18px; padding: 8px 12px 9px; }
+  .cb b { display: block; font-size: 13px; font-weight: 600; color: #050505; }
+  .cb p { margin: 2px 0 0; font-size: 14.5px; line-height: 1.4; color: #050505; font-weight: 400; }
+  .cb { position: relative; }
+  .cm { padding: 8px 0 12px; }
+  .rx { position: absolute; right: -6px; bottom: -11px; display: flex; align-items: center; gap: 0; padding: 2px 6px 2px 2px; border-radius: 20px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); font-style: normal; }
+  .rx i { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; border: 2px solid #fff; margin-right: -4px; }
+  .rx i svg { width: 10px; height: 10px; }
+  .rx .rl { background: #1877F2; z-index: 2; }
+  .rx .rh { background: #F33E58; z-index: 1; }
+  .rx { padding: 2px 6px 2px 2px; } .rx i:last-child { margin-right: 0; }
+  .wtot { display: flex; align-items: center; justify-content: center; gap: 8px; margin: -6px 0 12px; font-size: 13px; color: #65676B; }
+  .rx2 { display: flex; }
+  .rx2 i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; margin-right: -5px; display: block; }
+  .rx2 .rl { background: #1877F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M5 7v6H3.2A1.2 1.2 0 0 1 2 11.8V8.2A1.2 1.2 0 0 1 3.2 7zM6 13V7l2.6-4.2c.3-.5 1-.6 1.4-.2.4.3.5.8.4 1.3L9.8 6.5h2.8c.9 0 1.6.9 1.3 1.8l-1.2 3.6c-.2.6-.8 1.1-1.4 1.1z'/%3E%3C/svg%3E") center/10px no-repeat; z-index: 2; position: relative; }
+  .rx2 .rh { background: #F33E58 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M8 13.4S2.5 10.2 2.5 6.4A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.5 1.4c0 3.8-5.5 7-5.5 7z'/%3E%3C/svg%3E") center/10px no-repeat; }
+  /* legibility in daylight (expert review 2026-12-17) */
+  .hero .why { color: rgba(244,241,236,.85); font-weight: 400; }
+  .gift { color: rgba(244,241,236,.8); }
+  .perk span { color: rgba(244,241,236,.82); font-weight: 400; }
+  .consent { color: rgba(244,241,236,.7); }
+  .trk { margin: 8px 0 0; font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--gold); }
+  .q1 { margin: 14px auto 0; max-width: 320px; text-align: center; font-size: 14.5px; line-height: 1.45; font-weight: 400; color: rgba(244,241,236,.92); text-wrap: balance; }
+  .q1 span { display: block; margin-top: 3px; font-size: 12px; color: rgba(244,241,236,.6); }
   .scap { margin: 36px 0 12px; text-align: center; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
   .card { padding: 18px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid var(--faint); }
   .quote { font-size: 19px; line-height: 1.45; }
@@ -100,10 +137,10 @@
 </script>
 <main>
   <section class="hero">
-    <img class="icon" src="img/icon478.png" alt="4-7-8 app icon" width="84" height="84">
+    <img class="icon" src="img/icon478.png" alt="4-7-8 app icon" width="60" height="60">
     <h1>4-7-8 Breath App</h1>
-    <p class="sub">One powerful breath, <b>about a minute a day</b>.</p>
-    <p class="why">One of the most recommended breath protocols for stress, anxiety and sleep.</p>
+    <p class="sub">One powerful breathing technique, <b>only about a minute a day</b>.</p>
+    <p class="why">A breath protocol doctors recommend for stress, anxiety and sleep.</p>
     <div class="wq"><span>“A natural tranquilizer for the nervous system.”</span><cite>Dr Andrew Weil</cite></div>
   </section>
 
@@ -111,11 +148,11 @@
     <div class="gift"><span class="lead">Leave your email and the app opens right away</span>I’ll send you the link too, so you don’t lose it.</div>
     <form id="f1" novalidate>
       <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-      <input type="email" name="email" required placeholder="Your email" autocomplete="email">
+      <input type="email" name="email" required placeholder="Your email" autocomplete="email" inputmode="email" enterkeyhint="go">
       <button type="submit">Start breathing, free</button>
     </form>
     <p class="nodl">No download. Opens right here.</p>
-    <div class="consent">Free. I’ll email you the link and an occasional note on breathing. Unsubscribe any time. <a href="/sleep-switch/privacy/">Privacy</a></div>
+    <div class="consent">Free. Occasional notes on breathing, unsubscribe any time. <a href="/sleep-switch/privacy/">Privacy</a></div>
     <div class="by"><img src="img/leo.jpg" alt="" width="32" height="32"><span>By Leo · breathwork since 2013, teaching since 2017</span></div>
   </section>
 
@@ -134,22 +171,35 @@
 
   <p class="scap">What you get in the app</p>
   <div class="perks">
-    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/></svg></div><div><b>A timer, any length</b><span>From 1 minute to an hour. Choose yours</span></div></div>
-    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/></svg></div><div><b>Fully guided</b><span>Every count timed in the right proportion. Follow the light and sound</span></div></div>
-    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/></svg></div><div><b>A tracker</b><span>One star a day helps you keep going</span></div></div>
-    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>See how you feel</b><span>Rate your calm before and after</span></div></div>
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/></svg></div><div><b>A timer</b><span>Start with 1 minute, then choose the length that suits you.</span></div></div>
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/></svg></div><div><b>Fully guided</b><span>Every count is measured in the right proportion. Just follow the light and the sound.</span></div></div>
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/></svg></div><div><b>A tracker</b><span>It tracks your progress and helps you keep going.</span></div></div>
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>See how you feel</b><span>Rate how you feel before and after, and watch it change day by day.</span></div></div>
   </div>
+
+  <!-- your own words (Leo 2026-12-17): white section like comments on Instagram/Facebook; public comments on the 4-7-8 reel, trimmed only (sources: COMMENTS-PROOF.md) -->
+  <section class="words">
+    <h3>What people say</h3>
+    <p class="wsub">about this breathing protocol</p>
+    <div class="wtot"><span class="rx2"><i class="rl"></i><i class="rh"></i></span>8,600+ likes</div>
+    <div class="cms">
+      <div class="cm"><div class="cav"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#1C2D52"/><path d="M24 9a11 11 0 1 0 7 19.5A9 9 0 0 1 24 9z" fill="#F7E3B0"/><circle cx="12" cy="12" r="1.2" fill="#F7E3B0"/><circle cx="31" cy="13" r=".9" fill="#F7E3B0"/></svg></div><div class="cb"><b>Jeff O.</b><p>This is so simple. I have used this technique for the last 5 years and it is fabulous.</p><span class="rx"><i class="rl"><svg viewBox="0 0 16 16"><path fill="#fff" d="M5 7v6H3.2A1.2 1.2 0 0 1 2 11.8V8.2A1.2 1.2 0 0 1 3.2 7zM6 13V7l2.6-4.2c.3-.5 1-.6 1.4-.2.4.3.5.8.4 1.3L9.8 6.5h2.8c.9 0 1.6.9 1.3 1.8l-1.2 3.6c-.2.6-.8 1.1-1.4 1.1z"/></svg></i><i class="rh"><svg viewBox="0 0 16 16"><path fill="#fff" d="M8 13.4S2.5 10.2 2.5 6.4A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.5 1.4c0 3.8-5.5 7-5.5 7z"/></svg></i></span></div></div>
+      <div class="cm"><div class="cav"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#1C2D52"/><path d="M8 27 a12 12 0 0 1 24 0 Z" fill="#F7E3B0"/><g stroke="#F7E3B0" stroke-width="1.6" stroke-linecap="round"><path d="M20 9v4M9 15l3 3M31 15l-3 3M5 23h3M32 23h3"/></g><path d="M4 30h32" stroke="#5C8AD6" stroke-width="2"/></svg></div><div class="cb"><b>Lorca G.</b><p>That’s also the trick my boss, who is a doctor, shared with me. … And it’s effective! Thanks.</p><span class="rx"><i class="rl"><svg viewBox="0 0 16 16"><path fill="#fff" d="M5 7v6H3.2A1.2 1.2 0 0 1 2 11.8V8.2A1.2 1.2 0 0 1 3.2 7zM6 13V7l2.6-4.2c.3-.5 1-.6 1.4-.2.4.3.5.8.4 1.3L9.8 6.5h2.8c.9 0 1.6.9 1.3 1.8l-1.2 3.6c-.2.6-.8 1.1-1.4 1.1z"/></svg></i></span></div></div>
+      <div class="cm"><div class="cav"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#1C2D52"/><path d="M4 16 q4-4 8 0 t8 0 t8 0 t8 0" fill="none" stroke="#F7E3B0" stroke-width="2" stroke-linecap="round"/><path d="M4 22 q4-4 8 0 t8 0 t8 0 t8 0" fill="none" stroke="#C9D6F2" stroke-width="2" stroke-linecap="round"/><path d="M4 28 q4-4 8 0 t8 0 t8 0 t8 0" fill="none" stroke="#F7E3B0" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg></div><div class="cb"><b>John L.</b><p>100 percent works. I do it every day before bed and it helps me sleep and relax.</p><span class="rx"><i class="rl"><svg viewBox="0 0 16 16"><path fill="#fff" d="M5 7v6H3.2A1.2 1.2 0 0 1 2 11.8V8.2A1.2 1.2 0 0 1 3.2 7zM6 13V7l2.6-4.2c.3-.5 1-.6 1.4-.2.4.3.5.8.4 1.3L9.8 6.5h2.8c.9 0 1.6.9 1.3 1.8l-1.2 3.6c-.2.6-.8 1.1-1.4 1.1z"/></svg></i><i class="rh"><svg viewBox="0 0 16 16"><path fill="#fff" d="M8 13.4S2.5 10.2 2.5 6.4A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.5 1.4c0 3.8-5.5 7-5.5 7z"/></svg></i></span></div></div>
+      <div class="cm"><div class="cav"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#1C2D52"/><path d="M10 30 C10 16 18 9 31 9 C31 22 24 30 10 30 Z" fill="#F7E3B0"/><path d="M11 29 L27 13" stroke="#5C8AD6" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="cb"><b>Krystal S.</b><p>Helps me sleep. Very effective.</p><span class="rx"><i class="rl"><svg viewBox="0 0 16 16"><path fill="#fff" d="M5 7v6H3.2A1.2 1.2 0 0 1 2 11.8V8.2A1.2 1.2 0 0 1 3.2 7zM6 13V7l2.6-4.2c.3-.5 1-.6 1.4-.2.4.3.5.8.4 1.3L9.8 6.5h2.8c.9 0 1.6.9 1.3 1.8l-1.2 3.6c-.2.6-.8 1.1-1.4 1.1z"/></svg></i></span></div></div>
+    </div>
+  </section>
 
 
   <section class="get" id="get-f2">
     <div class="gift"><span class="lead">Start your first minute now</span>Leave your email and the app opens right away.</div>
     <form id="f2" novalidate>
       <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-      <input type="email" name="email" required placeholder="Your email" autocomplete="email">
+      <input type="email" name="email" required placeholder="Your email" autocomplete="email" inputmode="email" enterkeyhint="go">
       <button type="submit">Start breathing, free</button>
     </form>
     <p class="nodl">No download. Opens right here.</p>
-    <div class="consent">Free. I’ll email you the link and an occasional note on breathing. Unsubscribe any time. <a href="/sleep-switch/privacy/">Privacy</a></div>
+    <div class="consent">Free. Occasional notes on breathing, unsubscribe any time. <a href="/sleep-switch/privacy/">Privacy</a></div>
   </section>
 
 </main>
