@@ -56,14 +56,14 @@
   @keyframes tbar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
   .mg svg { width: 100%; height: 36px; overflow: visible; }
   .ms svg { width: 100%; height: 36px; display: block; overflow: visible; }
-  .ms .cl { stroke: #C8DCFA; stroke-opacity: .5; stroke-width: 1.4; stroke-dasharray: 60; animation: cline 8s ease-out infinite; animation-delay: calc(var(--k) * .7s + .35s); }
-  .ms .cs { transform-box: fill-box; transform-origin: center; animation: cstar 8s cubic-bezier(.2,.8,.2,1) infinite; animation-delay: calc(var(--k) * .7s); }
-  @keyframes cstar { 0%, 2% { opacity: 0; transform: scale(.2); } 10%, 100% { opacity: 1; transform: none; } }
-  @keyframes cline { 0%, 2% { stroke-dashoffset: 60; } 10%, 100% { stroke-dashoffset: 0; } }
+  .ms .cl { stroke: #C8DCFA; stroke-opacity: .5; stroke-width: 1.4; stroke-dasharray: 60; animation: cline 6s ease-out infinite both; animation-delay: calc(var(--k) * .3s + .15s); }
+  .ms .cs { transform-box: fill-box; transform-origin: center; animation: cstar 6s cubic-bezier(.2,.8,.2,1) infinite both; animation-delay: calc(var(--k) * .3s); }
+  @keyframes cstar { 0% { opacity: 0; transform: scale(.2); } 8%, 100% { opacity: 1; transform: none; } }
+  @keyframes cline { 0% { stroke-dashoffset: 60; } 8%, 100% { stroke-dashoffset: 0; } }
   .mb { align-items: stretch; }
   .mb .bs { flex: 1; display: flex; align-items: flex-end; gap: 4px; }
-  .mb .bs i { flex: 1; height: var(--h); border-radius: 4px 4px 1px 1px; background: linear-gradient(180deg, var(--c) 0 3px, rgba(244,241,236,.12) 3px); box-shadow: 0 -2px 8px color-mix(in srgb, var(--c) 70%, transparent); transform-origin: bottom; animation: bar 7s cubic-bezier(.2,.8,.2,1) infinite; animation-delay: calc(var(--k) * .12s); }
-  @keyframes bar { 0%, 3% { transform: scaleY(.08); } 18%, 100% { transform: scaleY(1); } }
+  .mb .bs i { flex: 1; height: var(--h); border-radius: 4px 4px 1px 1px; background: linear-gradient(180deg, var(--c) 0 3px, rgba(244,241,236,.12) 3px); box-shadow: 0 -2px 8px color-mix(in srgb, var(--c) 70%, transparent); transform-origin: bottom; animation: bar 6s cubic-bezier(.2,.8,.2,1) infinite both; animation-delay: calc(var(--k) * .06s); }
+  @keyframes bar { 0% { transform: scaleY(.08); } 11%, 100% { transform: scaleY(1); } }
   @media (prefers-reduced-motion: reduce) { .mini *, .mini i svg { animation: none !important; } }
   .perk span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: rgba(244,241,236,.68); }
   .get { margin: 24px 0 0; }
@@ -153,7 +153,11 @@
   @keyframes tw { 0%, 100% { opacity: .12; } 50% { opacity: .6; } }
   .iconw { position: relative; display: block; width: 60px; height: 60px; margin: 0 auto; }
   .iconw .breath { position: absolute; left: 30px; top: 19px; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(circle, rgba(247,227,176,.55) 0, rgba(247,227,176,.22) 35%, rgba(247,227,176,0) 70%); mix-blend-mode: screen; animation: breath478 19s ease-in-out infinite; }
+    background: radial-gradient(circle, rgba(247,227,176,.55) 0, rgba(247,227,176,.22) 35%, rgba(247,227,176,0) 70%); mix-blend-mode: screen; animation: breath478 19s ease-in-out 1.2s infinite backwards; }
+  .iconw .flash { position: absolute; left: 30px; top: 19px; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(255,246,220,1) 0, rgba(250,232,185,.85) 25%, rgba(247,227,176,.35) 50%, rgba(247,227,176,0) 72%); animation: flare478 1.5s cubic-bezier(.2,.8,.2,1) .5s both; }
+  /* one bright flash when the page opens, then the slow 4-7-8 breathing (Leo 2026-12-17) */
+  @keyframes flare478 { 0% { transform: scale(.3); opacity: 0; } 22% { transform: scale(2.6); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
   @keyframes breath478 { 0% { transform: scale(.55); opacity: .25; } 21% { transform: scale(1.25); opacity: 1; } 58% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(.55); opacity: .25; } }
   .hero .iconw, .hero h1, .hero .sub, .hero .why, .hero .wq span, .hero .wq cite { animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
   .hero h1 { animation-delay: .12s; } .hero .sub { animation-delay: .27s; } .hero .why { animation-delay: .42s; }
@@ -161,11 +165,13 @@
   .hero .wq span { display: block; animation-delay: .85s; } .hero .wq cite { animation-delay: 1.05s; }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   @keyframes drawl { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  /* the card animations start when the cards come into view, not on page load */
+  .js .perks:not(.in) .mini * { animation-play-state: paused; }
   .js .words .cm { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * .4s + .3s); }
   .js .words .cm .rx { transform: scale(.3); opacity: 0; transition: transform .45s cubic-bezier(.3,1.6,.5,1), opacity .2s; transition-delay: calc(var(--i) * .4s + .85s); }
   .js .words.in .cm { opacity: 1; transform: none; }
   .js .words.in .cm .rx { transform: none; opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { .hero *, .hero .wq::before, .hsky circle, .iconw .breath { animation: none !important; } .js .words .cm, .js .words .cm .rx { opacity: 1 !important; transform: none !important; transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .hero *, .hero .wq::before, .hsky circle, .iconw .breath, .iconw .flash { animation: none !important; } .js .words .cm, .js .words .cm .rx { opacity: 1 !important; transform: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -180,7 +186,7 @@
 <main>
   <section class="hero">
     <svg class="hsky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="34" cy="40" r="1.1" style="--d:0s"/><circle cx="78" cy="118" r="0.8" style="--d:1.7s"/><circle cx="352" cy="52" r="1.2" style="--d:0.9s"/><circle cx="318" cy="140" r="0.8" style="--d:2.6s"/><circle cx="20" cy="210" r="0.9" style="--d:3.4s"/><circle cx="386" cy="230" r="1" style="--d:1.2s"/><circle cx="120" cy="24" r="0.7" style="--d:4.1s"/><circle cx="286" cy="18" r="0.9" style="--d:2.1s"/><circle cx="56" cy="282" r="0.8" style="--d:0.4s"/><circle cx="370" cy="296" r="0.7" style="--d:3s"/></svg>
-    <span class="iconw"><img class="icon" src="img/icon478.png" alt="4-7-8 app icon" width="60" height="60"><i class="breath"></i></span>
+    <span class="iconw"><img class="icon" src="img/icon478.png" alt="4-7-8 app icon" width="60" height="60"><i class="breath"></i><i class="flash"></i></span>
     <h1>4-7-8 Breath App</h1>
     <p class="sub">One powerful breathing technique, <b>only about a minute a day</b>.</p>
     <p class="why">A breath protocol doctors recommend for stress, anxiety and sleep.</p>
@@ -290,6 +296,7 @@
 </script>
 
 <script>
+(function () { var p = document.querySelector(".perks"); if (!p) return; if (!("IntersectionObserver" in window)) return p.classList.add("in"); var o = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); p.classList.add("in"); } }, { threshold: 0, rootMargin: "0px 0px -10% 0px" }); o.observe(p); })();
 /* comments arrive one by one + likes count up, once, when the card scrolls into view */
 (function () { var w = document.querySelector(".words"); if (!w) return; var cms = w.querySelectorAll(".cm"); cms.forEach(function (c, i) { c.style.setProperty("--i", i); });
   var n = document.getElementById("likeN"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
