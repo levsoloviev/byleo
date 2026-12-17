@@ -343,6 +343,14 @@
   .opt.sel { background: rgba(247,227,176,.06); border-radius: 12px; padding-left: 10px; padding-right: 8px; }
   .disc { font-size: 11.5px; color: rgba(244,241,236,.55); }
   .isafe { font-size: 12px; color: rgba(244,241,236,.58); }
+
+  /* calm colours (Leo 2026-12-17): bars are dark with a glowing top in the day's colour; rating circles carry their colour */
+  .calm div:not(.empty) { background: linear-gradient(180deg, var(--c, var(--lilac)) 0 4px, color-mix(in srgb, var(--c, var(--lilac)) 22%, rgba(244,241,236,.06)) 4px); box-shadow: 0 -2px 8px color-mix(in srgb, var(--c, var(--lilac)) 65%, transparent); }
+  .rate button { border-color: color-mix(in srgb, var(--c, #fff) 55%, transparent) !important; color: color-mix(in srgb, var(--c, #fff) 75%, #F4F1EC); }
+  .ratelbl span:first-child { color: rgb(217,101,79); } .ratelbl span:last-child { color: rgb(143,180,232); }
+  .rate button { transition: background .25s ease, box-shadow .25s ease, color .25s ease, transform .25s ease; }
+  .rate button.sel { transform: scale(1.08); background: var(--c, var(--lilac2)); color: #0E1D3C; border-color: transparent !important; box-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent); }
+  .isafe .src { display: block; margin-top: 4px; font-size: 10.5px; opacity: .75; }
 </style>
 </head>
 <body>
@@ -683,11 +691,14 @@ function render() {
   document.getElementById('tSound').textContent = { '1': 'Breath + bowls', '0': 'Breath only', off: 'Silent' }[pref('bowls', '1')] || 'Breath + bowls';
 }
 const calmChart = cal => `<div class="chart"><div class="ax"><span>very calm</span><span>tense</span></div><div><div class="plot"><div class="calm">${bars(cal)}</div></div><div class="calmlbl"><span>day 1</span><span>day 7</span></div></div></div>`;
-const bars = calm => Array.from({ length: 7 }, (_, i) => calm[i] ? `<div style="height:${calm[i] * 10}%"></div>` : '<div class="empty"></div>').join('');
+// calm colours (Leo 2026-12-17, as on the landing): tense = red, through warm yellow, very calm = blue
+const CALMC = v => { const R = [217, 101, 79], Y = [242, 199, 107], B = [143, 180, 232], t = Math.max(0, Math.min(1, (v - 1) / 9)), [a, b, u] = t < .5 ? [R, Y, t * 2] : [Y, B, (t - .5) * 2]; return 'rgb(' + a.map((x, i) => Math.round(x + (b[i] - x) * u)).join(',') + ')'; };
+const bars = calm => Array.from({ length: 7 }, (_, i) => calm[i] ? `<div style="height:${calm[i] * 10}%;--c:${CALMC(calm[i])}"></div>` : '<div class="empty"></div>').join('');
 
 // ---------- settings: duration + sound (as in Sleep Switch) ----------
 const DURS = [{ r: 3, l: '1 minute', s: 'quick reset' }, { r: 4, l: '4 rounds', s: '1¼ min', rec: 'recommended' }, { r: 8, l: '8 rounds', s: '2½ min' }, { r: 16, l: '5 minutes', s: '' },
   { r: 32, l: '10 minutes', s: '', own: 1 }, { r: 47, l: '15 minutes', s: '', own: 1 }, { r: 63, l: '20 minutes', s: '', own: 1 }, { r: 95, l: '30 minutes', s: '', own: 1 }, { r: 189, l: '1 hour', s: '', own: 1 }];
+try { const _d = +localStorage.getItem('s478.dur'); if (_d > 3) localStorage.setItem('s478.dur', '3'); } catch (e) {} // longer times retired 2026-12-17 -> 5 minutes
 const pref = (k, d) => { try { const v = localStorage.getItem('s478.' + k); return v == null ? d : v; } catch (e) { return d; } };
 const setPref = (k, v) => { try { localStorage.setItem('s478.' + k, v); } catch (e) {} };
 const PACE = 0.7; // Faster count = the same 4-7-8 pattern at 0.7 of the time, as in Sleep Switch
@@ -703,7 +714,8 @@ function openPick(kind) {
   if (kind === 'time') {
     document.getElementById('pickCap').textContent = 'Duration';
     const row = (d, i) => `<button class="opt${(DURS[+pref('dur', 1)] ? +pref('dur', 1) : 1) === i ? ' sel' : ''}" onclick="setPref('dur',${i});closeSheets();render()"><span>${d.l} <small>${paceF() !== 1 && i === 1 ? '1 min' : paceF() !== 1 && i === 2 ? '1¾ min' : d.s}</small></span>${d.rec ? '<small class="rec">' + d.rec + '</small>' : ''}</button>`;
-    L.innerHTML = DURS.map((d, i) => d.own ? '' : row(d, i)).join('') + '<div class="cap own">your choice</div>' + DURS.map((d, i) => d.own ? row(d, i).replace('</button>', '<small class="long">longer</small></button>') : '').join('') + '<p class="isafe">Beginners are usually advised to do no more than 8 rounds. Longer is your choice, at your own risk. Stop if you feel dizzy.</p>';
+    // Leo 2026-12-17: 5 minutes is the most we offer; no longer times, just a quiet note
+    L.innerHTML = DURS.map((d, i) => d.own ? '' : row(d, i)).join('') + '<p class="isafe">You don\u2019t need more than this. In brain studies, change came from full, focused attention, not from long repetition (Merzenich, 1993).</p>';
   } else {
     document.getElementById('pickCap').textContent = 'Sound';
     L.innerHTML = [['1', 'Breath + bowls', 'a soft singing bowl every two rounds'], ['0', 'Breath only', 'just the sound of the breath'], ['off', 'Silent', 'no sound, follow the light']].map(([v, l, d]) => `<button class="opt${pref('bowls', '1') === v ? ' sel' : ''}" onclick="setPref('bowls','${v}');closeSheets();render()"><span>${l}<br><small style="text-transform:none;letter-spacing:0;font-size:12.5px">${d}</small></span></button>`).join('');
@@ -786,7 +798,7 @@ function renderInstall() {
   el.innerHTML = '<img src="icon478-192.png" alt=""><div><b>Keep it on your home screen</b><span>' + (Object.keys(st.days).length ? 'Stars are saved only when it\'s on your home screen. Add it now, so you don\'t lose them.' : 'So you don\'t lose this app or your stars. Stars are saved only when it\'s on your home screen, so add it before you start.') + '</span>' + how + '</div>';
 }
 function preCalm() {
-  document.getElementById('preRate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button onclick="preRun=${v};go()">${v}</button>`).join('');
+  document.getElementById('preRate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button style="--c:${CALMC(v)}" onclick="pickPre(${v},this)">${v}</button>`).join('');
   preRun = 0; show('pre');
 }
 let preRun = 0;
@@ -819,10 +831,12 @@ function finish() {
   const rem = document.getElementById('remind'); rem.style.display = st.reminder || n >= 7 ? 'none' : ''; if (!st.reminder) whenUI();
   document.getElementById('dSky').innerHTML = skySVG(Math.min(n, 7), { id: 'd', newStar: !again });
   setTimeout(() => calmNow(false), 0);
-  document.getElementById('rate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button onclick="rate(${v})" class="${st.days[k].calm === v ? 'sel' : ''}">${v}</button>`).join('');
+  document.getElementById('rate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button style="--c:${CALMC(v)}" onclick="rate(${v})" class="${st.days[k].calm === v ? 'sel' : ''}">${v}</button>`).join('');
   run.justDone = justDone;
   show('done');
 }
+// Leo 2026-12-17: the tapped circle fills with its colour first, so the choice is felt, then the practice starts
+function pickPre(v, b) { const box = b.parentNode; if (box.dataset.busy) return; box.dataset.busy = 1; preRun = v; box.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); setTimeout(() => { delete box.dataset.busy; go(); }, 550); }
 function rate(v) {
   const k = today(); if (!st.days[k]) return; st.days[k].calm = v; save();
   [...document.querySelectorAll('#rate button')].forEach((b, i) => b.classList.toggle('sel', i + 1 === v));
