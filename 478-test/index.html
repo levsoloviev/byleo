@@ -92,6 +92,8 @@
   .by { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 16px 0 0; font-size: 12.5px; color: rgba(244,241,236,.72); }
   .by img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
   .consent a { color: inherit; }
+  .hint { display: block; margin: 10px auto 0; background: none; border: 0; color: var(--gold); font: inherit; font-size: 14px; text-align: center; cursor: pointer; line-height: 1.45; }
+  .hint b { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .err { color: var(--gold); font-size: 13px; text-align: center; margin-top: 8px; }
   /* compact "What you get" (Leo 2026-12-17) */
   .perk { padding: 11px 12px 12px; gap: 6px; border-radius: 14px; }
@@ -270,11 +272,38 @@
   // same signup as Sleep Switch: email → byleo-signup worker (Cloudflare) → systeme.io contact + tag; then the app opens.
   // tag "478" needs the worker to accept it (prepared, not deployed yet) and a systeme.io rule that sends the 4-7-8 email.
   const SIGNUP_URL = "https://byleo-signup.leo-daf.workers.dev", APP_URL = "app/" + location.search;
+  // v17 (Leo 2026-12-19): "Did you mean …?" for common email typos. Suggests only, never changes the address by itself.
+  const KNOWN = ["gmail.com","googlemail.com","yahoo.com","ymail.com","hotmail.com","outlook.com","live.com","msn.com","icloud.com","me.com","mac.com","aol.com","proton.me","protonmail.com","mail.com","gmx.com","yahoo.co.uk","hotmail.co.uk","live.co.uk","btinternet.com","mail.ru","yandex.ru","ya.ru","bk.ru","list.ru","inbox.ru","rambler.ru"];
+  const MAIN = ["gmail.com","yahoo.com","hotmail.com","outlook.com","icloud.com","aol.com","live.com","msn.com","googlemail.com","protonmail.com","mail.ru","yandex.ru"];
+  function lev(a, b) { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1), i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1] ? d[i-2][j-2] + 1 : 99);
+    return d[m][n]; }
+  function suggest(email) {
+    const at = email.lastIndexOf("@"); if (at < 1) return null;
+    const user = email.slice(0, at), dom = email.slice(at + 1).toLowerCase();
+    if (KNOWN.includes(dom)) return null;
+    let best = null, bd = 99;
+    for (const k of MAIN) { const x = lev(dom, k); if (x < bd) { bd = x; best = k; } }
+    if (MAIN.some(k => k.replace(/\./g, "") === dom.replace(/\./g, ""))) return user + "@" + MAIN.find(k => k.replace(/\./g, "") === dom.replace(/\./g, ""));
+    if (best && bd <= (dom.length >= 9 ? 2 : 1)) return user + "@" + best;
+    const fixed = dom.replace(/\.(con|cmo|c0m|comm|cpm|vom|xom|coom|ocm)$/, ".com");
+    if (fixed !== dom) return user + "@" + fixed;
+    return null;
+  }
   document.querySelectorAll("form").forEach((form) => {
     const input = form.querySelector('input[name="email"]'), button = form.querySelector("button"), label = button.textContent;
     const err = document.createElement("div"); err.className = "err"; err.hidden = true; form.after(err);
+    const hint = document.createElement("button"); hint.type = "button"; hint.className = "hint"; hint.hidden = true; form.after(hint);
+    let offered = "";
+    function check() { const v = input.value.replace(/\s+/g, "").replace(/,(?=[^@]*$)/g, "."); if (v !== input.value) input.value = v;
+      const sg = suggest(v); if (sg) { hint.innerHTML = "Did you mean <b>" + sg.replace(/[<>&"]/g, "") + "</b>?"; hint.dataset.v = sg; hint.hidden = false; } else hint.hidden = true; return sg; }
+    input.addEventListener("blur", check);
+    input.addEventListener("input", () => { hint.hidden = true; });
+    hint.addEventListener("click", () => { input.value = hint.dataset.v; hint.hidden = true; offered = ""; form.requestSubmit(); });
     form.addEventListener("submit", async (e) => {
       e.preventDefault(); err.hidden = true;
+      if (check() && offered !== input.value) { offered = input.value; return; } // first press: show the hint; pressing again sends as typed
+      hint.hidden = true;
       const email = input.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Please enter a valid email address."; err.hidden = false; return; }
       button.disabled = true; button.textContent = "Opening…";
