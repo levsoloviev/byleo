@@ -359,7 +359,7 @@
         for (var k in W.p) land += '<path class="land" d="' + W.p[k] + '"/>';
         var st = codes.map(function (c, i) { return star(CAPS[c][0], CAPS[c][1], i); }).join("");
         document.getElementById("gmap").innerHTML = '<svg viewBox="0 0 360 170" role="img" aria-label="World map with a star for each country"><defs><filter id="gstar" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' + land + st + '</svg>';
-        document.getElementById("globeH").innerHTML = "People in <b>" + codes.length + " countries</b> practised " + WORDS[d.range];
+        document.getElementById("globeH").innerHTML = "People from <b>" + codes.length + " countries</b> practised " + WORDS[d.range];
         box.hidden = false; };
       document.head.appendChild(s);
     }).catch(function () {});
