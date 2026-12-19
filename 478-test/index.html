@@ -47,8 +47,11 @@
   .hero .dq span { display: block; font-size: 14.5px; line-height: 1.55; color: rgba(244,241,236,.68); }
   .hero .dq b { display: block; margin-top: 6px; font-size: 19px; line-height: 1.35; font-weight: 400; color: var(--gold); }
   .screens { position: relative; margin: 28px -22px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-  .strip { display: flex; gap: 14px; width: max-content; padding: 6px 0 18px; animation: strip 34s linear infinite; }
-  @keyframes strip { to { transform: translateX(-820px); } } /* 5 phones x (150 + 14) */
+  .strip { display: flex; gap: 14px; width: max-content; padding: 6px 0 18px; animation: strip 20s linear infinite; }
+  @keyframes strip { to { transform: translateX(-492px); } } /* v17: 3 phones x (150 + 14) */
+  .shot { flex: none; width: 150px; margin: 0; }
+  .shot figcaption { margin-top: 12px; text-align: center; font-size: 14px; font-weight: 500; line-height: 1.3; color: #fff; white-space: nowrap; }
+  .shot .num { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 7px; border-radius: 50%; border: 1px solid rgba(247,227,176,.6); color: var(--gold); font-size: 11px; font-weight: 600; vertical-align: 1px; }
   .fr { flex: none; width: 150px; padding: 5px; border-radius: 26px; background: #0E1528; box-shadow: 0 12px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); }
   .fr div { height: 300px; border-radius: 21px; overflow: hidden; background: #15233F; }
   .fr img { display: block; width: 100%; height: auto; }
@@ -221,16 +224,15 @@
   </section>
 
   <div class="screens" aria-label="App screens"><div class="strip">
-    <div class="fr"><div><img src="img/land-home.jpg" alt="Home: 7 days to a calmer mind" width="360" height="780"></div></div>
-    <div class="fr"><div><img src="img/land-practice.jpg" alt="The practice: follow the light, in 4, hold 7, out 8" width="360" height="780"></div></div>
-    <div class="fr"><div><img src="img/land-done.jpg" alt="After the practice: a new star and how calm you feel, before and after" width="360" height="780"></div></div>
-    <div class="fr"><div><img src="img/land-stars.jpg" alt="One star a day, 7 days in a row" width="360" height="780"></div></div>
-    <div class="fr"><div><img src="img/land-fin.jpg" alt="Day 7: your constellation is complete" width="360" height="780"></div></div>
-    <div class="fr" aria-hidden="true"><div><img src="img/land-home.jpg" alt="" width="360" height="780"></div></div>
-    <div class="fr" aria-hidden="true"><div><img src="img/land-practice.jpg" alt="" width="360" height="780"></div></div>
-    <div class="fr" aria-hidden="true"><div><img src="img/land-done.jpg" alt="" width="360" height="780"></div></div>
-    <div class="fr" aria-hidden="true"><div><img src="img/land-stars.jpg" alt="" width="360" height="780"></div></div>
-    <div class="fr" aria-hidden="true"><div><img src="img/land-fin.jpg" alt="" width="360" height="780"></div></div>
+    <figure class="shot"><div class="fr"><div><img src="img/land-home.jpg" alt="Home: set your length, then press start" width="360" height="780"></div></div><figcaption><span class="num">1</span>Built-in timer</figcaption></figure>
+    <figure class="shot"><div class="fr"><div><img src="img/land-practice.jpg" alt="The practice: follow the light, in 4, hold 7, out 8" width="360" height="780"></div></div><figcaption><span class="num">2</span>Fully guided</figcaption></figure>
+    <figure class="shot"><div class="fr"><div><img src="img/land-stars.jpg" alt="Your stars: one for each day you breathe" width="360" height="780"></div></div><figcaption><span class="num">3</span>Habit tracker</figcaption></figure>
+    <figure class="shot" aria-hidden="true"><div class="fr"><div><img src="img/land-home.jpg" alt="" width="360" height="780"></div></div><figcaption><span class="num">1</span>Built-in timer</figcaption></figure>
+    <figure class="shot" aria-hidden="true"><div class="fr"><div><img src="img/land-practice.jpg" alt="" width="360" height="780"></div></div><figcaption><span class="num">2</span>Fully guided</figcaption></figure>
+    <figure class="shot" aria-hidden="true"><div class="fr"><div><img src="img/land-stars.jpg" alt="" width="360" height="780"></div></div><figcaption><span class="num">3</span>Habit tracker</figcaption></figure>
+    <figure class="shot" aria-hidden="true"><div class="fr"><div><img src="img/land-home.jpg" alt="" width="360" height="780"></div></div><figcaption><span class="num">1</span>Built-in timer</figcaption></figure>
+    <figure class="shot" aria-hidden="true"><div class="fr"><div><img src="img/land-practice.jpg" alt="" width="360" height="780"></div></div><figcaption><span class="num">2</span>Fully guided</figcaption></figure>
+    <figure class="shot" aria-hidden="true"><div class="fr"><div><img src="img/land-stars.jpg" alt="" width="360" height="780"></div></div><figcaption><span class="num">3</span>Habit tracker</figcaption></figure>
   </div></div>
 
   <p class="scap">What you get in the app</p>
