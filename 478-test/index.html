@@ -198,6 +198,9 @@
   .study .cap { display: block; font-size: 10.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
   .study p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; color: rgba(244,241,236,.82); text-wrap: balance; }
   .study i { font-style: italic; color: #fff; }
+  /* v17 (Leo 2026-12-19): how-it-works chain under the first button only */
+  .chain { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 14px 0 0; font-size: clamp(10px, 3.2vw, 13px); color: rgba(244,241,236,.85); white-space: nowrap; }
+  .chain em { font-style: normal; color: var(--gold); opacity: .75; }
 </style>
 </head>
 <body>
@@ -219,12 +222,13 @@
   </section>
 
   <section class="get" id="get-f1">
-    <div class="gift"><span class="lead">Leave your email and the app opens right away in your browser</span>I’ll send you the link too, so you don’t lose it.</div>
+    <div class="gift"><span class="lead">Leave your email and the app opens right away</span>I’ll send you the link too, so you don’t lose it.</div>
     <form id="f1" novalidate>
       <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
       <input type="email" name="email" required placeholder="Your email" autocomplete="email" inputmode="email" enterkeyhint="go">
       <button type="submit">Open the free app</button>
     </form>
+    <div class="chain"><span>Your email</span><em aria-hidden="true">→</em><span>Opens in browser</span><em aria-hidden="true">→</em><span>No download required</span></div>
     <div class="consent">Free · No download · No subscription. Occasional breathing tips, unsubscribe any time. <a href="/sleep-switch/privacy/">Privacy</a></div>
     <div class="by"><img src="img/leo.jpg" alt="" width="32" height="32"><span>Leo Soloviev · breathwork since 2013<br>trained with teachers from the UK, US and India</span></div>
   </section>
@@ -265,7 +269,7 @@
 
 
   <section class="get" id="get-f2">
-    <div class="gift"><span class="lead">Start your first minute now</span>Leave your email and the app opens right away in your browser.</div>
+    <div class="gift"><span class="lead">Start your first minute now</span>Leave your email and the app opens right away.</div>
     <form id="f2" novalidate>
       <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
       <input type="email" name="email" required placeholder="Your email" autocomplete="email" inputmode="email" enterkeyhint="go">
