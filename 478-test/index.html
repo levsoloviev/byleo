@@ -4,12 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>4-7-8 Breath App · free · Leo Soloviev</title>
-<meta name="description" content="One powerful breath, about a minute a day. A free 4-7-8 breathing app, fully guided by light and sound, with a 7-day tracker. By breathwork coach Leo Soloviev.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://byleo.org/">
+<meta name="description" content="One powerful breathing technique, only about a minute a day. A free 4-7-8 breathing app, fully guided by light and sound, with a habit tracker. By breathwork coach Leo Soloviev.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="byleo.org">
-<meta property="og:title" content="4-7-8 Breath App">
-<meta property="og:description" content="One powerful breath, about a minute a day. A free, fully guided 7-day breathing app.">
-<meta property="og:image" content="img/land-home.jpg">
+<meta property="og:title" content="4-7-8 Breath App · free">
+<meta property="og:description" content="One powerful breathing technique, only about a minute a day. Fully guided by light and sound, for stress, anxiety and sleep.">
+<meta property="og:image" content="https://byleo.org/478/img/og-478.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="4-7-8 Breath App: one powerful breathing technique, only about a minute a day">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#15233F">
 <link rel="icon" href="img/icon478.png">
 <link rel="apple-touch-icon" href="img/icon478.png">
@@ -32,9 +38,14 @@
   .hero .sub b { font-weight: 600; color: #fff; }
   .hero .why { margin: 12px auto 0; max-width: 320px; font-size: 14.5px; line-height: 1.55; color: rgba(244,241,236,.72); text-wrap: balance; }
   /* Weil quote: set apart by a short gold line, same font (Leo 2026-12-16: designed, not three loose texts) */
-  .hero .wq { margin: 16px auto 0; max-width: 320px; padding-top: 14px; position: relative; font-size: 16px; line-height: 1.45; color: var(--fg); text-wrap: balance; }
+  .hero .wq { margin: 16px auto 0; max-width: 320px; padding-top: 14px; position: relative; font-size: 16px; line-height: 1.45; color: var(--gold); text-wrap: balance; }
   .hero .wq::before { content: ''; position: absolute; top: 0; left: 50%; width: 36px; height: 1px; margin-left: -18px; background: rgba(247,227,176,.6); }
   .hero .wq cite { display: block; margin-top: 6px; font-style: normal; font-size: 10.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(247,227,176,.85); }
+  /* doctors line as a soft card with a big gold quote mark (Leo 2026-12-17, variant 2) */
+  .hero .dq { position: relative; margin: 30px auto 0; max-width: 330px; padding: 22px 20px 18px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid var(--faint); text-wrap: balance; animation: rise .8s cubic-bezier(.2,.8,.2,1) .5s both; }
+  .hero .dq i { position: absolute; left: 50%; top: -21px; transform: translateX(-50%); font-family: Georgia, "Times New Roman", serif; font-style: normal; font-size: 56px; line-height: 1; font-weight: 400; color: var(--gold); }
+  .hero .dq span { display: block; font-size: 14.5px; line-height: 1.55; color: rgba(244,241,236,.68); }
+  .hero .dq b { display: block; margin-top: 6px; font-size: 19px; line-height: 1.35; font-weight: 400; color: var(--gold); }
   .screens { position: relative; margin: 28px -22px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
   .strip { display: flex; gap: 14px; width: max-content; padding: 6px 0 18px; animation: strip 34s linear infinite; }
   @keyframes strip { to { transform: translateX(-820px); } } /* 5 phones x (150 + 14) */
@@ -171,7 +182,7 @@
   .js .words .cm .rx { transform: scale(.3); opacity: 0; transition: transform .45s cubic-bezier(.3,1.6,.5,1), opacity .2s; transition-delay: calc(var(--i) * .9s + 1.2s); }
   .js .words.in .cm { opacity: 1; transform: none; }
   .js .words.in .cm .rx { transform: none; opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { .hero *, .hero .wq::before, .hsky circle, .iconw .breath, .iconw .flash { animation: none !important; } .js .words .cm, .js .words .cm .rx { opacity: 1 !important; transform: none !important; transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .hero *, .hero .dq, .hero .wq::before, .hsky circle, .iconw .breath, .iconw .flash { animation: none !important; } .js .words .cm, .js .words .cm .rx { opacity: 1 !important; transform: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -188,9 +199,8 @@
     <svg class="hsky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="34" cy="40" r="1.1" style="--d:0s"/><circle cx="78" cy="118" r="0.8" style="--d:1.7s"/><circle cx="352" cy="52" r="1.2" style="--d:0.9s"/><circle cx="318" cy="140" r="0.8" style="--d:2.6s"/><circle cx="20" cy="210" r="0.9" style="--d:3.4s"/><circle cx="386" cy="230" r="1" style="--d:1.2s"/><circle cx="120" cy="24" r="0.7" style="--d:4.1s"/><circle cx="286" cy="18" r="0.9" style="--d:2.1s"/><circle cx="56" cy="282" r="0.8" style="--d:0.4s"/><circle cx="370" cy="296" r="0.7" style="--d:3s"/></svg>
     <span class="iconw"><img class="icon" src="img/icon478.png" alt="4-7-8 app icon" width="60" height="60"><i class="breath"></i><i class="flash"></i></span>
     <h1>4-7-8 Breath App</h1>
-    <p class="sub">One powerful breathing technique, <b>only about a minute a day</b>.</p>
-    <p class="why">A breath protocol doctors recommend for stress, anxiety and sleep.</p>
-    <div class="wq"><span>“A natural tranquilizer for the nervous system.”</span><cite>Dr Andrew Weil</cite></div>
+    <p class="sub">One powerful breathing technique for stress, anxiety and sleep, <b>only about a minute a day</b>.</p>
+    <div class="dq"><i aria-hidden="true">“</i><span>A breath protocol doctors recommend as</span><b>“a natural tranquilizer for the nervous system.”</b></div>
   </section>
 
   <section class="get" id="get-f1">
