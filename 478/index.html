@@ -303,6 +303,20 @@
 
 </main>
 <script>
+  // A/B test of the button wording (Leo 2026-12-20): A = "Open the free app", B = "Start 4-7-8 breathing, free".
+  // 50/50 per browser, remembered; logs anonymous lpv (page view) / lps (signup) to byleo-stats. No cookies, no email.
+  (function () {
+    var k = "ab478btn", v, first = 0;
+    try { v = localStorage.getItem(k); } catch (e) {}
+    if (v !== "A" && v !== "B") { v = Math.random() < 0.5 ? "A" : "B"; first = 1; try { localStorage.setItem(k, v); } catch (e) {} }
+    window.AB478 = v;
+    var txt = v === "A" ? "Open the free app" : "Start 4-7-8 breathing, free";
+    document.querySelectorAll('form button[type="submit"]').forEach(function (b) { b.textContent = txt; });
+    window.abLog = function (e) { try { fetch("https://byleo-stats.leo-daf.workers.dev/e", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ e: e, p: "lp" + v, f: e === "lpv" ? first : 1 }), keepalive: true }); } catch (x) {} };
+    window.abLog("lpv");
+  })();
+</script>
+<script>
   // same signup as Sleep Switch: email → byleo-signup worker (Cloudflare) → systeme.io contact + tag; then the app opens.
   // tag "478" needs the worker to accept it (prepared, not deployed yet) and a systeme.io rule that sends the 4-7-8 email.
   const SIGNUP_URL = "https://byleo-signup.leo-daf.workers.dev", APP_URL = "app/" + location.search;
@@ -314,6 +328,7 @@
       const email = input.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Please enter a valid email address."; err.hidden = false; return; }
       button.disabled = true; button.textContent = "Opening…";
+      if (window.abLog) window.abLog("lps");
       try {
         const res = await fetch(SIGNUP_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, tag: "478", website: form.website.value }) });
         if (!res.ok) throw new Error(String(res.status));
