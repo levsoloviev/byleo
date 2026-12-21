@@ -854,9 +854,11 @@ st.days = st.days || {}; // { 'YYYY-MM-DD': { n: practices that day, calm: 1..10
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} keepUrl(); };
 // the page address keeps a tiny copy of the days, so "Add to Home Screen" carries the leaves over (as in the live app)
 function packStars() { const d = Object.entries(st.days || {}).sort().map(([k, v]) => k.replace(/-/g, '') + '.' + (v.calm || 0) + '.' + (v.before || 0)).join('_'); return d ? 's=' + d : ''; }
-function keepUrl() { try { const p = packStars(), keep = new URLSearchParams(location.search).get('out'), u = location.pathname + (p || keep ? '?' + [p, keep ? 'out=' + keep : ''].filter(Boolean).join('&') : ''); if (u !== location.pathname + location.search) history.replaceState(null, '', u); } catch (e) {} }
+/* u=1 in the address: the update note was already seen, carried to the Home Screen app (own storage on iPhone) */
+function keepUrl() { try { let seenU = null; try { seenU = localStorage.getItem(KEY + '.upd2'); } catch (e) {} const p = packStars(), keep = new URLSearchParams(location.search).get('out'), u = location.pathname + (p || keep || seenU ? '?' + [p, keep ? 'out=' + keep : '', seenU ? 'u=1' : ''].filter(Boolean).join('&') : ''); if (u !== location.pathname + location.search) history.replaceState(null, '', u); } catch (e) {} }
 (() => { try {
   const q = new URLSearchParams(location.search), d = q.get('s'), k8 = x => x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6, 8);
+  if (q.get('u') === '1') { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} } // update note already seen (carried in the address)
   if (d) d.split('_').forEach(x => { const [k, c, b] = x.split('.'); if (/^\d{8}$/.test(k) && !st.days[k8(k)]) st.days[k8(k)] = { n: 1, calm: +c || 0, before: +b || 0 }; });
 } catch (e) {} })();
 const dayKey = d => { const z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
@@ -1421,11 +1423,13 @@ setTimeout(coachShow, 1200); // the hint sits in the page under the tiles, so it
 
 // one-time "the app has grown" note (Leo 2026-12-21): only for people who already had days before this version.
 // A brand-new person is marked as seen on their first open, so they never get it. ?upd=1 shows it again (for Leo's check).
-function closeUpd() { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} document.getElementById('upd').hidden = true; }
+function closeUpd() { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} document.getElementById('upd').hidden = true; keepUrl(); }
 (() => { let seen = null; try { seen = localStorage.getItem(KEY + '.upd2'); } catch (e) {}
-  const force = new URLSearchParams(location.search).has('upd');
-  if (!force && !seen && !doneDays().length) { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} return; }
-  if (force || !seen) { document.getElementById('upd').hidden = false; widOpen = 1; } })();
+  const q0 = new URLSearchParams(location.search), force = q0.has('upd');
+  if (!seen && q0.get('u') === '1') { seen = '1'; try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} }
+  if (!force && !seen && !doneDays().length) { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} keepUrl(); return; }
+  if (force || !seen) { document.getElementById('upd').hidden = false; widOpen = 1; }
+  keepUrl(); })(); // keepUrl drops ?upd so a Home Screen icon never keeps it
 render(); show('home');
 ping('open', 0);
 
