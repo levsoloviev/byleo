@@ -681,6 +681,15 @@
   /* fold "What this app does for you" from a cross in its top-right corner (Leo 2026-12-21) */
   .wid { position: relative; }
   .widx { position: absolute; top: 10px; right: 10px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(244,241,236,.25); background: rgba(10,16,32,.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #F4F1EC; font-size: 20px; line-height: 1; display: grid; place-items: center; padding: 0; cursor: pointer; }
+  /* one-time note from Leo for people who used the app before the update (Leo 2026-12-21) */
+  .upd { position: relative; margin: 0 0 14px; padding: 16px 16px 14px; border-radius: 22px; background: rgba(30,48,88,.72); border: 1px solid rgba(247,227,176,.35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(6,10,24,.35); }
+  .upd[hidden] { display: none; }
+  .upd .uh { display: flex; align-items: center; gap: 12px; padding-right: 36px; }
+  .upd .uh img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1.5px solid rgba(247,227,176,.6); }
+  .upd .uh b { font-size: 18px; font-weight: 500; }
+  .upd p { margin: 10px 0 6px; font-size: 14.5px; line-height: 1.5; color: rgba(244,241,236,.9); }
+  .upd .us { font-size: 14px; color: #F7E3B0; }
+  .upd .widx { top: 12px; right: 12px; }
 </style>
 </head>
 <body class="js">
@@ -690,6 +699,12 @@
 
 <!-- HOME -->
 <section class="screen on" id="home">
+  <div class="upd" id="upd" hidden>
+    <button class="widx" aria-label="Close" onclick="closeUpd()">×</button>
+    <div class="uh"><img src="leo.jpg" alt="" width="44" height="44"><b>The app has grown 🌿</b></div>
+    <p>I've made it much better. You can now breathe with rain and forest sounds. Your stars have turned into leaves: one for every day you breathe, so you can watch your branch grow. All your days are still here.</p>
+    <span class="us">— Leo</span>
+  </div>
   <div class="hello"><h1 id="hello">Good evening</h1></div>
   <div class="days" id="days"></div>
   <div class="back" id="back"></div>
@@ -1404,6 +1419,13 @@ function coachNext(e) { e.stopPropagation(); coachStep(); }
 function coachTap(i) { if (coachI === i) setTimeout(coachStep, 300); }
 setTimeout(coachShow, 1200); // the hint sits in the page under the tiles, so it can show straight away
 
+// one-time "the app has grown" note (Leo 2026-12-21): only for people who already had days before this version.
+// A brand-new person is marked as seen on their first open, so they never get it. ?upd=1 shows it again (for Leo's check).
+function closeUpd() { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} document.getElementById('upd').hidden = true; }
+(() => { let seen = null; try { seen = localStorage.getItem(KEY + '.upd2'); } catch (e) {}
+  const force = new URLSearchParams(location.search).has('upd');
+  if (!force && !seen && !doneDays().length) { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} return; }
+  if (force || !seen) { document.getElementById('upd').hidden = false; widOpen = 1; } })();
 render(); show('home');
 ping('open', 0);
 
