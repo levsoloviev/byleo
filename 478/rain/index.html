@@ -788,7 +788,7 @@
       <p>After that I trained with teachers from the UK, US and in India, and I’ve been teaching since 2017. 4‑7‑8 is one of the breaths I come back to when stress builds up and the body needs rest. I made this small app so you can practise it every day. Free, for everyone.</p>
       <div class="classes"><div class="st"><img src="class-1.jpg" alt=""><img src="class-2.jpg" alt=""><img src="class-3.jpg" alt=""></div><div class="t">From my classes</div></div>
     </div>
-    <div class="sign"><span>Breathe well, sleep well.</span><b>Leo</b></div>
+    <div class="sign"><span>Breathe well.</span><b>Leo</b></div>
     <div class="safety" id="safety">
       <div class="cap">safety</div>
       <p>This app is for relaxation and general wellbeing. It is not medical advice and does not replace your doctor.</p>
@@ -1200,7 +1200,7 @@ function branchRow(n) {
 function branchSVG(total, grow) { const k = total ? ((total - 1) % 7) + 1 : 0; return leafSVG(k, grow ? k - 1 : -1, -1); }
 
 // ---------- the session ----------
-const READY = 3, READY_FIRST = 8;
+const READY = 5, READY_FIRST = 5; // Leo 2026-12-21: ~2 s quiet to settle, then a 3-s 'Get ready'; no long instruction
 let run = null, preRun = 0;
 function startTap() { // Leo 2026-12-21: "How calm do you feel?" before the practice only the very first time
   if (!doneDays().length) { preCalm(); return; }
@@ -1231,7 +1231,7 @@ function tick(now) {
   document.getElementById('pDay').textContent = fmt((run.rounds * R - Math.max(0, T)) * run.K);
   drawPath(document.getElementById('pathSvg'), T, { speed: 20, hi: 70, lo: 190, rounds: run.rounds, from: 0 });
   const pw = document.getElementById('pw'), pn = document.getElementById('pn'), ph = document.getElementById('ph');
-  if (ready) { pw.textContent = 'Get ready'; pn.textContent = Math.ceil((run.readyEnd - now) / 1000); ph.textContent = run.first && run.readyEnd - now > 3000 ? 'In through your nose, hold, then a long breath out through your mouth, or your nose if that feels more comfortable. Just follow the light.' : 'Get comfortable. We start with a breath in.'; }
+  if (ready) { const left = run.readyEnd - now, quiet = left > 3000; pw.textContent = quiet ? '' : 'Get ready'; pn.textContent = quiet ? '' : Math.ceil(left / 1000); ph.textContent = quiet ? '' : 'We start with a breath in.'; }
   else if (T >= run.rounds * R) { finish(); return; }
   else {
     const r = Math.floor(T / R), p = phaseAt(T % R), idx = r * 3 + p.i;
