@@ -656,6 +656,7 @@
   .remind .rlinks { display: flex; flex-wrap: wrap; gap: 4px 16px; } .remind .rlinks .rlink { display: inline; }
   #remind[hidden], .remind [hidden] { display: none !important; }
   .disc a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .isafe a { color: #F7E3B0; text-decoration: underline; text-underline-offset: 3px; }
 </style>
 </head>
 <body class="js">
@@ -1117,7 +1118,7 @@ function openPick(kind) {
   if (kind === 'time') {
     document.getElementById('pickCap').textContent = 'Duration';
     L.innerHTML = DURS.map((d, i) => `<button class="opt${dur() === d ? ' sel' : ''}" onclick="setPref('dur',${i});closeSheets();render()"><span>${d.l}</span><small class="rec${i === 1 ? '' : ' plain'}">${d.d}</small></button>`).join('') +
-      '<p class="isafe">You can start with just a minute or two a day. What matters most is quality, not quantity: a few calm, focused rounds every day. Go gently, and stop if you feel dizzy.</p>';
+      '<p class="isafe">You can start with just a minute or two a day. What matters most is quality, not quantity: a few calm, focused rounds every day (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9277512/" target="_blank" rel="noopener">see the research</a>). Go gently, and stop if you feel dizzy.</p>';
   } else {
     document.getElementById('pickCap').textContent = 'Ambience';
     L.innerHTML = Object.entries(AMBS).map(([v, [l, , d]]) => `<button class="opt${amb() === v ? ' sel' : ''}" onclick="setPref('amb2','${v}');closeSheets();render()"><span>${l}<br><small style="text-transform:none;letter-spacing:0;font-size:12.5px">${d}</small></span></button>`).join('');
