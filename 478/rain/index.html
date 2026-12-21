@@ -678,6 +678,9 @@
   html.sheetopen, html.sheetopen body { overflow: hidden; }
   /* sheets never taller than the VISIBLE screen (iOS Safari: vh ignores the address bar, About's top and close button hid under it) */
   .sheet .in, .sheet .in.aboutin { max-height: 85vh; max-height: 85dvh; }
+  /* fold "What this app does for you" from a cross in its top-right corner (Leo 2026-12-21) */
+  .wid { position: relative; }
+  .widx { position: absolute; top: 10px; right: 10px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(244,241,236,.25); background: rgba(10,16,32,.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #F4F1EC; font-size: 20px; line-height: 1; display: grid; place-items: center; padding: 0; cursor: pointer; }
 </style>
 </head>
 <body class="js">
@@ -722,6 +725,7 @@
   <button class="whybtn" id="whyBtn" onclick="widOpen=1;render()">Why it works ›</button>
   <div class="wid">
     <div class="pic" style="background-image:url(rain/forest.jpg)"><div class="cap">what this app does for you</div></div>
+    <button class="widx" id="widClose" aria-label="Hide" onclick="widOpen=0;render();document.getElementById('whyBtn').scrollIntoView({block:'center',behavior:'smooth'})">×</button>
     <div class="perks" id="perks">
       <div class="perk"><span class="pn">1</span><div class="mini" aria-hidden="true"><svg id="miniWave" viewBox="0 0 140 36"></svg></div><div><b>The light guides you</b><span>The light and the sound guide you through every breath. Just follow along.</span></div></div>
       <div class="perk"><span class="pn">2</span><div class="mini mj" aria-hidden="true"><svg viewBox="0 0 140 36"><path id="miniMind" d="M4 18 L136 18" fill="none" stroke="#DA6A50" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div><b>Your mind gets a rest</b><span>In the hold, the app counts for you. A racing mind gets one simple job, and worries get less room.</span></div></div>
@@ -730,7 +734,6 @@
     </div>
     <div class="pdots" id="pdots"><i class="on"></i><i></i><i></i><i></i></div>
     <div class="res"><div><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9"/></svg><span>Backed by research: a few rounds of 4‑7‑8 calmed the heart rhythm and improved blood pressure. <i>Physiological Reports, 2022</i></span></div></div>
-    <button class="whybtn" id="widClose" onclick="widOpen=0;render();document.getElementById('whyBtn').scrollIntoView({block:'center',behavior:'smooth'})">Hide ‹</button>
   </div>
 
 </section>
