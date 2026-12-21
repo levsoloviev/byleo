@@ -657,6 +657,7 @@
   #remind[hidden], .remind [hidden] { display: none !important; }
   .disc a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .isafe a { color: #F7E3B0; text-decoration: underline; text-underline-offset: 3px; }
+  .bt2 { display: block; margin-top: 6px; font-size: 13px; line-height: 1.45; color: rgba(244,241,236,.6); }
 </style>
 </head>
 <body class="js">
@@ -1094,7 +1095,7 @@ function render() {
     const cal = doneDays().slice(-7).map(x => st.days[x].calm).filter(Boolean), avg = cal.length >= 3 ? cal.reduce((a, b) => a + b, 0) / cal.length : 0;
     back.innerHTML = `<svg class="branch" viewBox="0 0 300 110" aria-label="Your leaves">${leafSVG(k, -1, wait)}</svg>` +
       branchRow(branches) +
-      `<p class="bt">${doneToday ? '<b>Today’s leaf is here.</b> See you tomorrow.' : fullWait ? `<b>Day ${total + 1}</b> · your branch is full. Today a new one begins.` : `<b>Day ${total + 1}</b> · today’s leaf is waiting.`}</p>` +
+      `<p class="bt">${doneToday ? '<b>Today’s leaf is here.</b> See you tomorrow.<span class="bt2">You can still breathe again today, any time and as often as you like. It won’t grow another leaf, but every round helps.</span>' : fullWait ? `<b>Day ${total + 1}</b> · your branch is full. Today a new one begins.` : `<b>Day ${total + 1}</b> · today’s leaf is waiting.`}</p>` +
       (avg ? `<p class="proof">Your calm after breathing: <b>${Math.round(avg)} out of 10</b> on average.</p>` : '') +
       (standalone ? '' : `<button class="keepbar" onclick="openKeep()">Keep your leaves: add to Home Screen ›</button>`);
     back.style.display = '';
