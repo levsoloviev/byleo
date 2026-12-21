@@ -1320,7 +1320,8 @@ function rate(v) {
   const k = today(); if (!st.days[k]) return; st.days[k].calm = v; save();
   [...document.querySelectorAll('#rate button')].forEach((b, i) => b.classList.toggle('sel', i + 1 === v));
   calmNow(true); document.getElementById('calmCard').classList.add('rated');
-  const b = st.days[k].before; document.getElementById('delta').innerHTML = (b ? `Before <b>${b}</b> → now <b>${v}</b>${v > b ? `<span>${v - b} ${v - b === 1 ? 'point' : 'points'} calmer</span>` : ''}` : `Now <b>${v}</b> out of 10`) + ` <button class="rlink" onclick="document.getElementById('calmCard').classList.remove('rated')">Change</button>`;
+  const firstEver = doneDays().length === 1 && (st.days[k].n || 1) === 1, b = firstEver ? st.days[k].before : 0; // Before → now only after the very first practice (Leo 2026-12-21)
+  document.getElementById('delta').innerHTML = (b ? `Before <b>${b}</b> → now <b>${v}</b>${v > b ? `<span>${v - b} ${v - b === 1 ? 'point' : 'points'} calmer</span>` : ''}` : '') + ` <button class="rlink" onclick="document.getElementById('calmCard').classList.remove('rated')">Change</button>`;
 }
 function calmNow(grow) { // the last 7 days you breathed, today's bar in place
   const list = doneDays().slice(-7), cal = list.map(k => st.days[k].calm || 0), box = document.getElementById('calm1');
