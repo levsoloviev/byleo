@@ -1138,7 +1138,7 @@ function render() {
     back.innerHTML = `<svg class="branch" viewBox="0 0 300 110" aria-label="Your leaves">${leafSVG(k, -1, wait)}</svg>` +
       branchRow(branches) +
       `<p class="bt">${doneToday ? '<b>Today’s leaf is here.</b> See you tomorrow.<span class="bt2">You can still breathe again today, any time and as often as you like. It won’t grow another leaf, but every round helps.</span>' : fullWait ? `<b>Day ${total + 1}</b> · your branch is full. Today a new one begins.` : `<b>Day ${total + 1}</b> · today’s leaf is waiting.`}</p>` +
-      (avg ? `<p class="proof">Your calm after breathing: <b>${Math.round(avg)} out of 10</b> on average.</p>` : '') +
+      (avg ? `<p class="proof">After breathing, you feel <b>${Math.round(avg)} out of 10 calm</b> on average.</p>` : '') +
       (standalone ? '' : `<button class="keepbar" onclick="openKeep()">Keep your leaves: add to Home Screen ›</button>`);
     back.style.display = '';
   } else back.style.display = 'none';
