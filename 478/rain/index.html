@@ -674,6 +674,8 @@
   .sheet { overscroll-behavior: contain; }
   .sheet .in { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   html.sheetopen, html.sheetopen body { overflow: hidden; }
+  /* sheets never taller than the VISIBLE screen (iOS Safari: vh ignores the address bar, About's top and close button hid under it) */
+  .sheet .in, .sheet .in.aboutin { max-height: 85vh; max-height: 85dvh; }
 </style>
 </head>
 <body class="js">
@@ -1154,8 +1156,8 @@ function openSafety() { closeSheets(); openAbout(); setTimeout(() => document.ge
 function openAbout() { document.getElementById('about').classList.add('on'); }
 function openInfo() { document.getElementById('info').classList.add('on'); }
 // lock the page while any sheet is open, whichever way it was opened
-function pinClose() { document.querySelectorAll('.sheet.on').forEach(sh => { const i = sh.querySelector('.in'), x = sh.querySelector(':scope > .sx'); if (!i || !x) return; const a = i.getBoundingClientRect(), o = sh.getBoundingClientRect(); x.style.top = (a.top - o.top + 10) + 'px'; x.style.right = (o.right - a.right + 12) + 'px'; }); }
-addEventListener('resize', pinClose);
+function pinClose() { document.querySelectorAll('.sheet.on').forEach(sh => { const i = sh.querySelector('.in'), x = sh.querySelector(':scope > .sx'); if (!i || !x) return; const a = i.getBoundingClientRect(), o = sh.getBoundingClientRect(); x.style.top = Math.max(a.top - o.top + 10, (window.visualViewport ? visualViewport.offsetTop : 0) + 10) + 'px'; x.style.right = (o.right - a.right + 12) + 'px'; }); }
+addEventListener('resize', pinClose); if (window.visualViewport) { visualViewport.addEventListener('resize', pinClose); visualViewport.addEventListener('scroll', pinClose); }
 new MutationObserver(() => { document.documentElement.classList.toggle('sheetopen', !!document.querySelector('.sheet.on')); pinClose(); requestAnimationFrame(pinClose); setTimeout(pinClose, 400); })
   .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
 function closeSheets() { document.querySelectorAll('.sheet').forEach(x => x.classList.remove('on')); }
