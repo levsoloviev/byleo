@@ -1153,8 +1153,9 @@ function leafSVG(k, newIdx, waitIdx) { // k leaves on the branch; newIdx grows i
 function branchRow(n) {
   if (n < 1) return '';
   const trees = Math.floor(n / 4), rest = n % 4;
-  const tree = '<svg viewBox="0 0 24 24" class="tr"><path d="M12 22v-8"/><path d="M12 15c-5 0-7-3-7-6 0-3 3-6 7-6s7 3 7 6c0 3-2 6-7 6z"/></svg>';
-  const br = '<svg viewBox="0 0 24 24" class="bri"><path d="M3 20C9 17 14 12 21 4"/><path d="M8 17c-1-3 0-5 3-6 0 3-1 5-3 6zM13 12c0-3 2-5 5-5-1 3-2 5-5 5z"/></svg>';
+  // icons = variant 3 "Sprig of 3" of _design/icons-10.png (Leo 2026-12-21)
+  const tree = '<svg viewBox="0 0 24 24" class="tr"><path d="M12 22v-6"/><path d="M7 16a4 4 0 0 1-1-7.6A5 5 0 0 1 12 3a5 5 0 0 1 6 5.4A4 4 0 0 1 17 16z"/></svg>';
+  const br = '<svg viewBox="0 0 24 24" class="bri"><path d="M12 22V4"/><path d="M12 17c-4 0-6-2-6-5 3 0 6 2 6 5zM12 12c4 0 6-2 6-5-3 0-6 2-6 5zM12 7c-2.5 0-3.5-1.5-3.5-3.5 2 0 3.5 1.5 3.5 3.5z"/></svg>';
   const label = trees ? `${trees} ${trees === 1 ? 'tree' : 'trees'}${rest ? ` · ${rest} ${rest === 1 ? 'branch' : 'branches'}` : ''}` : `${n} full ${n === 1 ? 'branch' : 'branches'}`;
   return `<div class="brow">${tree.repeat(trees)}${br.repeat(rest)}<span>${label}</span></div>`;
 }
