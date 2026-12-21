@@ -1293,7 +1293,7 @@ function finish() {
   save();
   const total = doneDays().length;
   ping('finish', run.rounds * R * run.K / 60, { f: first ? 1 : 0 }, statKey()); pushDone();
-  document.getElementById('delta').innerHTML = ''; document.getElementById('calmCard').classList.toggle('rated', !!(st.days[today()] && st.days[today()].calm));
+  document.getElementById('delta').innerHTML = ''; document.getElementById('calmCard').classList.remove('rated'); // every practice gets its own rating, even a 2nd one the same day (Leo 2026-12-21)
   const fullBranch = total % 7 === 0;
   document.getElementById('dTitle').textContent = first ? 'Your first leaf.' : 'Beautiful work.';
   document.getElementById('dLead').textContent = first ? 'Every day you breathe, a new leaf grows.' : again ? 'Today’s leaf is already here. Breathe whenever you like.' : fullBranch ? 'Seven leaves: a full branch. Tomorrow a new one begins.' : 'A new leaf for today.';
@@ -1305,7 +1305,7 @@ function finish() {
   document.getElementById('dFactCap').innerHTML = `${leafIco}breath fact · ${fi + 1} of ${FACTS.length}`; document.getElementById('dTip').innerHTML = FACTS[fi];
   renderInstall(); renderRemind();
   setTimeout(() => calmNow(false), 0);
-  document.getElementById('rate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button style="--c:${CALMC(v)}" onclick="rate(${v})" class="${st.days[k].calm === v ? 'sel' : ''}">${v}</button>`).join('');
+  document.getElementById('rate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button style="--c:${CALMC(v)}" onclick="rate(${v})" class="">${v}</button>`).join('');
   show('done');
 }
 function preCalm() {
