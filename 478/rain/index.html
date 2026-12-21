@@ -658,6 +658,11 @@
   .disc a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .isafe a { color: #F7E3B0; text-decoration: underline; text-underline-offset: 3px; }
   .bt2 { display: block; margin-top: 6px; font-size: 13px; line-height: 1.45; color: rgba(244,241,236,.6); }
+  /* returning visitors: no intro above, so the practice card can breathe (Leo 2026-12-21) */
+  body.ret #home .slide { padding: 22px; border-radius: 30px; transition: height .3s; }
+  body.ret #home .slide svg#heroSvg { top: 0; }
+  body.ret #home .slide h3 { font-size: 30px; margin: 8px 0 4px; }
+  body.ret #home .slide .meta { font-size: 15px; }
 </style>
 </head>
 <body class="js">
@@ -1086,6 +1091,8 @@ function render() {
   const night = (hr0 >= 23 || hr0 < 5) && !nightOff;
   document.body.classList.toggle('night', night);
   document.getElementById('intro').style.display = returning ? 'none' : '';
+  document.body.classList.toggle('ret', returning); // returning: bigger practice card (Leo 2026-12-21)
+  requestAnimationFrame(fitSlide);
   document.getElementById('safeLine').style.display = returning ? 'none' : '';
   document.querySelector('.wid').classList.toggle('fold', returning && !widOpen);
   document.getElementById('whyBtn').style.display = returning && !widOpen ? '' : 'none';
@@ -1109,6 +1116,15 @@ function render() {
 let nightOff = 0, widOpen = 0;
 document.querySelectorAll('.sheet').forEach(sh => { sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); const b = document.createElement('button'); b.className = 'sx'; b.setAttribute('aria-label', 'Close'); b.textContent = '×'; b.onclick = closeSheets; sh.querySelector('.in').prepend(b); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
+// returning visitors: grow the practice card into the free space above the tab bar, never pushing Start under it
+function fitSlide() {
+  const sl = document.getElementById('slide'); sl.style.height = '';
+  if (!document.body.classList.contains('ret') || !document.getElementById('home').classList.contains('on')) return;
+  const base = sl.getBoundingClientRect().height, wb = document.getElementById('whyBtn'), last = wb.offsetParent ? wb : document.getElementById('startBtn');
+  const free = document.getElementById('tabs').getBoundingClientRect().top - 12 - (last.getBoundingClientRect().bottom + window.scrollY); // tab bar is fixed; measure content from the page top
+  sl.style.height = Math.round(Math.max(base, Math.min(260, base + free))) + 'px';
+}
+addEventListener('resize', () => requestAnimationFrame(fitSlide));
 function openKeep() { renderInstall('install2'); document.getElementById('keep').classList.add('on'); }
 function openSafety() { closeSheets(); openAbout(); setTimeout(() => document.getElementById('safety').scrollIntoView({ behavior: 'smooth', block: 'start' }), 350); }
 function openAbout() { document.getElementById('about').classList.add('on'); }
