@@ -663,6 +663,8 @@
   body.ret #home .slide svg#heroSvg { top: 0; }
   body.ret #home .slide h3 { font-size: 30px; margin: 8px 0 4px; }
   body.ret #home .slide .meta { font-size: 15px; }
+  /* close button stays in the corner while a long sheet scrolls (About lost it, Leo 2026-12-21) */
+  .sheet .in > .sx { position: sticky; top: 10px; right: auto; margin: -8px -8px -28px auto; z-index: 5; }
 </style>
 </head>
 <body class="js">
@@ -1092,7 +1094,7 @@ function render() {
   document.body.classList.toggle('night', night);
   document.getElementById('intro').style.display = returning ? 'none' : '';
   document.body.classList.toggle('ret', returning); // returning: bigger practice card (Leo 2026-12-21)
-  requestAnimationFrame(fitSlide);
+  requestAnimationFrame(() => { fitSlide(); placeWave(); });
   document.getElementById('safeLine').style.display = returning ? 'none' : '';
   document.querySelector('.wid').classList.toggle('fold', returning && !widOpen);
   document.getElementById('whyBtn').style.display = returning && !widOpen ? '' : 'none';
@@ -1122,9 +1124,20 @@ function fitSlide() {
   if (!document.body.classList.contains('ret') || !document.getElementById('home').classList.contains('on')) return;
   const base = sl.getBoundingClientRect().height, wb = document.getElementById('whyBtn'), last = wb.offsetParent ? wb : document.getElementById('startBtn');
   const free = document.getElementById('tabs').getBoundingClientRect().top - 12 - (last.getBoundingClientRect().bottom + window.scrollY); // tab bar is fixed; measure content from the page top
-  sl.style.height = Math.round(Math.max(base, Math.min(260, base + free))) + 'px';
+  sl.style.height = Math.round(Math.max(base, 168, Math.min(260, base + free))) + 'px';
 }
 addEventListener('resize', () => requestAnimationFrame(fitSlide));
+// keep the hero wave above the "Fully guided" label on any card height / phone width (Leo's iPhone 2026-12-21)
+function placeWave() {
+  const sl = document.getElementById('slide'), cap = sl.querySelector('.cap');
+  if (!sl.offsetParent) return;
+  hero.style.transform = '';
+  const ps = hero.querySelectorAll('path,circle'); if (!ps.length) return;
+  let bottom = -1e9; ps.forEach(p => { if ((p.getAttribute('fill') || '').startsWith('url')) return; const r = p.getBoundingClientRect(); if (r.height || r.width) bottom = Math.max(bottom, r.bottom); });
+  const gap = cap.getBoundingClientRect().top - 10 - bottom;
+  if (gap < 0) hero.style.transform = 'translateY(' + Math.round(gap) + 'px)';
+}
+setInterval(placeWave, 600);
 function openKeep() { renderInstall('install2'); document.getElementById('keep').classList.add('on'); }
 function openSafety() { closeSheets(); openAbout(); setTimeout(() => document.getElementById('safety').scrollIntoView({ behavior: 'smooth', block: 'start' }), 350); }
 function openAbout() { document.getElementById('about').classList.add('on'); }
