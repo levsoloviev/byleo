@@ -8,8 +8,8 @@
 <meta name="description" content="The 4-7-8 breath, fully guided, with rain. Free, by Leo Soloviev.">
 <meta name="theme-color" content="#2A447A">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon478-180.png">
-<link rel="icon" href="icon478-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon478-180.png">
+<link rel="icon" type="image/png" sizes="180x180" href="icon478-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
@@ -926,7 +926,7 @@ const hero = document.getElementById('heroSvg'), miniWave = document.getElementB
 let heroT0 = performance.now();
 function heroTick(now) {
   if (document.getElementById('home').classList.contains('on')) {
-    drawPath(hero, (now - heroT0) / 1000 % (R * 100), { speed: 16, hi: 8, lo: 28, r: 5 });
+    drawPath(hero, (now - heroT0) / 1000 % (R * 100), { speed: 16, hi: 6, lo: 44, r: 5 }); // taller wave so in-hold-out reads (Leo 2026-12-21)
     if (perksIn) { miniMind(now); miniHeart(now); }
     if (perksIn) drawPath(miniWave, (now - heroT0) / 500 % (R * 100), { cx: 70, speed: 5, hi: 7, lo: 31, r: 4, w1: 1.3, w2: 1.8 });
   }
@@ -1094,7 +1094,7 @@ function render() {
   document.body.classList.toggle('night', night);
   document.getElementById('intro').style.display = returning ? 'none' : '';
   document.body.classList.toggle('ret', returning); // returning: bigger practice card (Leo 2026-12-21)
-  requestAnimationFrame(() => { fitSlide(); placeWave(); });
+  requestAnimationFrame(() => { fitSlide(); placeWave(); requestAnimationFrame(placeWave); });
   document.getElementById('safeLine').style.display = returning ? 'none' : '';
   document.querySelector('.wid').classList.toggle('fold', returning && !widOpen);
   document.getElementById('whyBtn').style.display = returning && !widOpen ? '' : 'none';
@@ -1128,13 +1128,16 @@ function fitSlide() {
 }
 addEventListener('resize', () => requestAnimationFrame(fitSlide));
 // keep the hero wave above the "Fully guided" label on any card height / phone width (Leo's iPhone 2026-12-21)
-function placeWave() {
+function placeWave() { // wave sits in the middle between the card's top edge and "Fully guided" (Leo's iPhone 2026-12-21)
   const sl = document.getElementById('slide'), cap = sl.querySelector('.cap');
   if (!sl.offsetParent) return;
   const ps = hero.querySelectorAll('path,circle'); if (!ps.length) return;
-  let bottom = -1e9; ps.forEach(p => { if ((p.getAttribute('fill') || '').startsWith('url')) return; const r = p.getBoundingClientRect(); if (r.height || r.width) bottom = Math.max(bottom, r.bottom); });
-  const gap = cap.getBoundingClientRect().top - 10 - bottom;
-  if (gap < -1) sl.style.height = Math.round(sl.getBoundingClientRect().height - gap) + 'px'; // wave stays put, the text moves down
+  let top = 1e9, bottom = -1e9;
+  ps.forEach(p => { if ((p.getAttribute('fill') || '').startsWith('url')) return; const r = p.getBoundingClientRect(); if (r.height || r.width) { top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); } });
+  const card = sl.getBoundingClientRect(), room = cap.getBoundingClientRect().top - card.top, waveH = bottom - top, need = waveH + 36;
+  if (room < need - 1) { sl.style.height = Math.round(card.height + need - room) + 'px'; return; } // make room first, centre on the next pass
+  const cur = parseFloat((hero.style.transform.match(/-?[\d.]+/) || [0])[0]), shift = card.top + room / 2 - (top + bottom) / 2;
+  if (Math.abs(shift) > 0.5) hero.style.transform = 'translateY(' + Math.round(cur + shift) + 'px)';
 }
 setInterval(placeWave, 600);
 function openKeep() { renderInstall('install2'); document.getElementById('keep').classList.add('on'); }
