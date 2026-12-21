@@ -730,6 +730,7 @@
     </div>
     <div class="pdots" id="pdots"><i class="on"></i><i></i><i></i><i></i></div>
     <div class="res"><div><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9"/></svg><span>Backed by research: a few rounds of 4‑7‑8 calmed the heart rhythm and improved blood pressure. <i>Physiological Reports, 2022</i></span></div></div>
+    <button class="whybtn" id="widClose" onclick="widOpen=0;render();document.getElementById('whyBtn').scrollIntoView({block:'center',behavior:'smooth'})">Hide ‹</button>
   </div>
 
 </section>
@@ -1111,6 +1112,7 @@ function render() {
   document.getElementById('safeLine').style.display = returning ? 'none' : '';
   document.querySelector('.wid').classList.toggle('fold', returning && !widOpen);
   document.getElementById('whyBtn').style.display = returning && !widOpen ? '' : 'none';
+  document.getElementById('widClose').style.display = returning && widOpen ? '' : 'none'; // fold it back (Leo 2026-12-21)
   const back = document.getElementById('back');
   if (returning) {
     const fullWait = !doneToday && total % 7 === 0, k = doneToday ? ((total - 1) % 7) + 1 : fullWait ? 7 : total % 7, wait = doneToday || fullWait ? -1 : k, branches = Math.floor(total / 7); // a full branch on screen counts too (Leo 2026-12-21: day 28 = 1 tree)
@@ -1220,7 +1222,7 @@ function startTap() { // Leo 2026-12-21: "How calm do you feel?" before the prac
   preRun = 0; audioInit(true); go();
 }
 function go() { // called from a tap (audio is already made there)
-  widOpen = 0; document.querySelector('.wid').classList.add('fold'); document.getElementById('whyBtn').style.display = '';
+  widOpen = 0; document.querySelector('.wid').classList.add('fold'); document.getElementById('whyBtn').style.display = ''; document.getElementById('widClose').style.display = 'none';
   audioInit(false);
   const now = performance.now(), a = amb(), first = !doneDays().length, rd = first ? READY_FIRST : READY;
   run = { first, t0: now + rd * 1000, readyEnd: now + rd * 1000, last: -1, done: false, rounds: durRounds(dur()), K: K(), amb: a, paused: 0 };
