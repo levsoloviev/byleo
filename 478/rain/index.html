@@ -895,7 +895,7 @@ const amb = () => AMBS[pref('amb2', 'both')] ? pref('amb2', 'both') : 'both';
 const hasRain = a => a === 'both' || a === 'rain';
 
 // ---------- the 4-7-8 path, as in the live app ----------
-const R = 19, PH = [{ at: 0, s: 4, w: 'Breathe in', h: 'quietly through your nose' }, { at: 4, s: 7, w: 'Hold', h: 'lips closed, no strain' }, { at: 11, s: 8, w: 'Breathe out', h: 'slowly through your mouth' }];
+const R = 19, PH = [{ at: 0, s: 4, w: 'Breathe in', h: 'quietly through your nose' }, { at: 4, s: 7, w: 'Hold', h: 'lips closed, no strain' }, { at: 11, s: 8, w: 'Breathe out', h: 'through your mouth, or your nose if easier' }];
 function pathY(tau, hi, lo, rounds) {
   if (tau < 0 || (rounds && tau >= rounds * R)) return lo;
   const p = tau % R, e = x => 0.5 - 0.5 * Math.cos(Math.PI * x);
@@ -1195,7 +1195,7 @@ function tick(now) {
   document.getElementById('pDay').textContent = fmt((run.rounds * R - Math.max(0, T)) * run.K);
   drawPath(document.getElementById('pathSvg'), T, { speed: 20, hi: 70, lo: 190, rounds: run.rounds, from: 0 });
   const pw = document.getElementById('pw'), pn = document.getElementById('pn'), ph = document.getElementById('ph');
-  if (ready) { pw.textContent = 'Get ready'; pn.textContent = Math.ceil((run.readyEnd - now) / 1000); ph.textContent = run.first && run.readyEnd - now > 3000 ? 'In through your nose, hold, then a long breath out through your mouth. Just follow the light.' : 'Get comfortable. We start with a breath in.'; }
+  if (ready) { pw.textContent = 'Get ready'; pn.textContent = Math.ceil((run.readyEnd - now) / 1000); ph.textContent = run.first && run.readyEnd - now > 3000 ? 'In through your nose, hold, then a long breath out through your mouth, or your nose if that feels more comfortable. Just follow the light.' : 'Get comfortable. We start with a breath in.'; }
   else if (T >= run.rounds * R) { finish(); return; }
   else {
     const r = Math.floor(T / R), p = phaseAt(T % R), idx = r * 3 + p.i;
