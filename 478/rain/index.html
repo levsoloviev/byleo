@@ -468,6 +468,8 @@
   .course .cap { margin-right: 96px; }
   .nightmore { display: none; margin: -4px auto 10px; font-size: 13px; color: rgba(244,241,236,.7); text-decoration: underline; text-underline-offset: 3px; }
   body.night .nightmore { display: block; }
+  /* Leo 2026-12-21: these two read as their own small buttons, set apart from Start */
+  .nightmore, .whybtn { margin: 18px auto 14px !important; padding: 9px 18px !important; border-radius: 999px !important; border: 1px solid rgba(247,227,176,.35) !important; background: rgba(255,255,255,.05) !important; color: #F7E3B0 !important; font-size: 13.5px !important; text-decoration: none !important; width: auto !important; }
   body.night #homeFact, body.night .wid, body.night .whybtn { display: none !important; }
   .back { margin: 0 0 14px; padding: 6px 14px 14px; border-radius: 26px; background: radial-gradient(90% 80% at 50% 40%, rgba(169,216,166,.09), rgba(255,255,255,.04) 75%); border: 1px solid rgba(169,216,166,.18); }
   .back .bt { margin: 0; text-align: center; font-size: 15px; color: rgba(244,241,236,.85); }
@@ -714,7 +716,7 @@
 
   <button class="start" id="startBtn" onclick="startTap()">Start</button>
   <p class="safeline" id="safeLine">Breath holds can make you light-headed. <button onclick="openSafety()">Safety ›</button></p>
-  <button class="nightmore" onclick="nightOff=1;render()">More about 4-7-8 ›</button>
+  <button class="nightmore" onclick="nightOff=1;render()">Why it works ›</button>
 
 
   <button class="whybtn" id="whyBtn" onclick="widOpen=1;render()">Why it works ›</button>
@@ -1096,7 +1098,7 @@ function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); scrollTo(0, 0);
   if (id === 'home' && !lessMotion) cardRain.play(); else cardRain.stop();
 }
-function home() { render(); show('home'); }
+function home() { widOpen = 0; render(); show('home'); } // 'What this app does for you' folds again on every return home (Leo 2026-12-21)
 function render() {
   document.getElementById('tTime').textContent = dur().t;
   document.getElementById('startBtn').textContent = 'Start · ' + durTime(dur());
@@ -1218,6 +1220,7 @@ function startTap() { // Leo 2026-12-21: "How calm do you feel?" before the prac
   preRun = 0; audioInit(true); go();
 }
 function go() { // called from a tap (audio is already made there)
+  widOpen = 0; document.querySelector('.wid').classList.add('fold'); document.getElementById('whyBtn').style.display = '';
   audioInit(false);
   const now = performance.now(), a = amb(), first = !doneDays().length, rd = first ? READY_FIRST : READY;
   run = { first, t0: now + rd * 1000, readyEnd: now + rd * 1000, last: -1, done: false, rounds: durRounds(dur()), K: K(), amb: a, paused: 0 };
