@@ -1131,11 +1131,10 @@ addEventListener('resize', () => requestAnimationFrame(fitSlide));
 function placeWave() {
   const sl = document.getElementById('slide'), cap = sl.querySelector('.cap');
   if (!sl.offsetParent) return;
-  hero.style.transform = '';
   const ps = hero.querySelectorAll('path,circle'); if (!ps.length) return;
   let bottom = -1e9; ps.forEach(p => { if ((p.getAttribute('fill') || '').startsWith('url')) return; const r = p.getBoundingClientRect(); if (r.height || r.width) bottom = Math.max(bottom, r.bottom); });
   const gap = cap.getBoundingClientRect().top - 10 - bottom;
-  if (gap < 0) hero.style.transform = 'translateY(' + Math.round(gap) + 'px)';
+  if (gap < -1) sl.style.height = Math.round(sl.getBoundingClientRect().height - gap) + 'px'; // wave stays put, the text moves down
 }
 setInterval(placeWave, 600);
 function openKeep() { renderInstall('install2'); document.getElementById('keep').classList.add('on'); }
