@@ -670,6 +670,10 @@
   body.ret #home .slide .meta { font-size: 15px; }
   /* close button stays in the corner while a long sheet scrolls (About lost it, Leo 2026-12-21) */
   .sheet .in > .sx { position: sticky; top: 10px; right: auto; margin: -8px -8px -28px auto; z-index: 5; }
+  /* sheets: scroll stays inside the sheet, the page behind is locked (Leo's iPhone, About 2026-12-21) */
+  .sheet { overscroll-behavior: contain; }
+  .sheet .in { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  html.sheetopen, html.sheetopen body { overflow: hidden; }
 </style>
 </head>
 <body class="js">
@@ -1149,6 +1153,9 @@ function openKeep() { renderInstall('install2'); document.getElementById('keep')
 function openSafety() { closeSheets(); openAbout(); setTimeout(() => document.getElementById('safety').scrollIntoView({ behavior: 'smooth', block: 'start' }), 350); }
 function openAbout() { document.getElementById('about').classList.add('on'); }
 function openInfo() { document.getElementById('info').classList.add('on'); }
+// lock the page while any sheet is open, whichever way it was opened
+new MutationObserver(() => document.documentElement.classList.toggle('sheetopen', !!document.querySelector('.sheet.on')))
+  .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
 function closeSheets() { document.querySelectorAll('.sheet').forEach(x => x.classList.remove('on')); }
 function openPick(kind) {
   const L = document.getElementById('pickList');
