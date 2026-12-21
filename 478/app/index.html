@@ -3,12 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>4-7-8 · 7 days</title>
-<meta name="description" content="Dr Andrew Weil's 4-7-8 breath, guided, with a simple 7-day tracker. Free, by Leo Soloviev.">
+<title>4-7-8 Breath App</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="The 4-7-8 breath, fully guided, with rain. Free, by Leo Soloviev.">
 <meta name="theme-color" content="#2A447A">
+<meta property="og:title" content="4-7-8 Breath App">
+<meta property="og:description" content="The 4-7-8 breath, fully guided. Free, by Leo Soloviev.">
+<meta property="og:image" content="https://byleo.org/478/app/icon478-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon478-180.png">
-<link rel="icon" href="icon478-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon478-180.png">
+<link rel="icon" type="image/png" sizes="180x180" href="icon478-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
@@ -252,7 +258,7 @@
   .sdesc .pts svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .sdesc .pts p { margin: 0; font-size: 13.5px; line-height: 1.45; color: rgba(244,241,236,.68); }
   .sdesc .pts b { display: block; font-size: 15px; line-height: 1.35; font-weight: 500; margin: 6px 0 2px; }
-  .howsec .how li:last-child { border-bottom: 0; }
+  .how li:last-child { border-bottom: 0; } /* no line under the last step (Leo 2026-12-21) */
   .cap.own { margin: 16px 0 8px; }
   .owngrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .owngrid button { padding: 12px 0 10px; border-radius: 14px; border: 1px solid var(--faint); font-size: 18px; }
@@ -351,136 +357,472 @@
   .rate button { transition: background .25s ease, box-shadow .25s ease, color .25s ease, transform .25s ease; }
   .rate button.sel { transform: scale(1.08); background: var(--c, var(--lilac2)); color: #0E1D3C; border-color: transparent !important; box-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent); }
   .isafe .src { display: block; margin-top: 4px; font-size: 10.5px; opacity: .75; }
+
+
+  /* ===== TEST rain v2 (Leo 2026-12-21, 2nd round): no day program, landing intro, Ambience tile, leaves, a breath fact a day ===== */
+  /* intro: the strongest lines of the landing */
+  .intro h2.lsub { font-size: 21px; line-height: 1.35; font-weight: 300; margin: 6px 0 4px; letter-spacing: 0; }
+  .intro h2.lsub b { font-weight: 600; color: #fff; }
+  .intro .ul { position: relative; white-space: nowrap; }
+  .intro .ul svg { position: absolute; left: -2%; width: 104%; bottom: -8px; height: 11px; overflow: visible; }
+  .intro .ul path { fill: none; stroke: #F7E3B0; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: 220; animation: uldraw 1.1s cubic-bezier(.6,.1,.3,1) .9s forwards; vector-effect: non-scaling-stroke; }
+  @keyframes uldraw { to { stroke-dashoffset: 0; } }
+  .dq { position: relative; clear: both; margin: 26px 0 4px; padding: 20px 16px 14px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid var(--faint); text-align: center; }
+  .dq i { position: absolute; left: 50%; top: -19px; transform: translateX(-50%); font-family: Georgia, serif; font-style: normal; font-size: 50px; line-height: 1; color: #F7E3B0; }
+  .dq span { display: block; font-size: 13px; line-height: 1.5; color: rgba(244,241,236,.68); }
+  .dq b { display: block; margin-top: 4px; font-size: 17px; line-height: 1.35; font-weight: 400; color: #F7E3B0; }
+  /* practice card with the rain behind it */
+  .slide .vid { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .8s; z-index: 0; }
+  .slide.rain .vid { opacity: 1; }
+  .slide .vid::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(14,29,60,.35) 0%, rgba(14,29,60,.25) 40%, rgba(14,29,60,.88) 100%); }
+  .rainbox { isolation: isolate; }
+  .rainbox video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slide.rain { background: #1E3A6E; }
+  .tiles .ti.leaf { stroke: #A9D8A6; }
+  /* practice: rain video full screen */
+  #rainBg { position: fixed; inset: 0; z-index: 0; opacity: 0; transition: opacity 1.6s ease; pointer-events: none; background: #0B1530; }
+  #rainBg.on { opacity: 1; }
+  #rainBg::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(8,14,32,.55) 0%, rgba(8,14,32,.45) 35%, rgba(8,14,32,.72) 75%, rgba(8,14,32,.86) 100%); }
+  #practice.rain::before { background: rgba(6,10,24,0); }
+  #practice.rain .word .h, #practice.rain .ptop button { color: rgba(244,241,236,.8); }
+  #practice.rain .ptop button { border-color: rgba(244,241,236,.3); background: rgba(8,14,32,.25); }
+  .silenthint { text-align: center; font-size: 12px; color: rgba(244,241,236,.55); margin-top: 14px; min-height: 16px; transition: opacity .6s; }
+  .pausebox { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; background: rgba(8,14,32,.94); }
+  .pausebox.on { display: flex; }
+  .pausebox > div { text-align: center; padding: 0 30px; }
+  .pausebox h2 { font-size: 26px; font-weight: 300; margin: 6px 0 8px; }
+  .pausebox p { margin: 0 0 22px; font-size: 14px; color: var(--mute); line-height: 1.5; }
+  .pausebox .start { margin: 0 0 8px; min-width: 220px; }
+  .pausebox .ghost { border-color: transparent; color: var(--mute); }
+  /* a breath fact a day (James Nestor, Breath) */
+  .fact { margin: 4px 0 18px; padding: 16px 18px 15px; border-radius: 22px; background: radial-gradient(120% 140% at 0% 0%, rgba(169,216,166,.13) 0%, rgba(169,216,166,.03) 50%, rgba(255,255,255,.03) 100%); border: 1px solid rgba(169,216,166,.2); }
+  .fact .cap { display: flex; align-items: center; gap: 7px; color: #A9D8A6; }
+  .fact .cap svg { width: 14px; height: 14px; fill: none; stroke: #A9D8A6; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .fact p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.5; }
+  .fact cite { display: block; margin-top: 9px; font-style: normal; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  /* What it does: 4 cards with small live previews, as on the landing */
+  .wid { margin: 0 0 14px; border-radius: 22px; overflow: hidden; background: var(--card); border: 1px solid var(--faint); }
+  .wid .pic { position: relative; height: 150px; background: #12301f center/cover no-repeat; }
+  .wid .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,35,63,0) 30%, rgba(28,45,82,.97) 100%); }
+  .wid .pic .cap { position: absolute; left: 18px; bottom: 8px; z-index: 1; color: var(--fg); }
+  .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 4px 12px 12px; }
+  .perk { display: flex; flex-direction: column; gap: 8px; padding: 12px 12px 13px; border-radius: 15px; background: rgba(255,255,255,.05); border: 1px solid var(--faint); }
+  .perk b { display: block; font-size: 14px; font-weight: 500; line-height: 1.25; }
+  .perk span { display: block; margin-top: 3px; font-size: 12px; line-height: 1.38; color: rgba(244,241,236,.72); }
+  .mini { height: 36px; position: relative; display: flex; align-items: center; }
+  .mini svg { width: 100%; height: 36px; overflow: visible; display: block; }
+  .mj .jag { animation: jagOut 7s ease-in-out infinite; } .mj .smo { animation: smoIn 7s ease-in-out infinite; }
+  @keyframes jagOut { 0%, 20% { opacity: 1; } 45%, 85% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes smoIn { 0%, 20% { opacity: 0; } 45%, 85% { opacity: 1; } 100% { opacity: 0; } }
+  .mh .hrt { transform-box: fill-box; transform-origin: center; }
+  @keyframes beat { 0%, 8%, 16%, 24%, 36%, 52%, 72%, 100% { transform: scale(1); } 4%, 12%, 20%, 30%, 44%, 62% { transform: scale(1.18); } }
+  .mh .ln { stroke-dasharray: 4 5; animation: hlslow 9s linear infinite; }
+  @keyframes hlslow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -90; } }
+  .ml .lf { transform-box: fill-box; transform-origin: 0% 100%; opacity: 0; animation: grow1 8s cubic-bezier(.3,1.4,.5,1) infinite; }
+  .ml .lf:nth-of-type(3) { animation-name: grow2; } .ml .lf:nth-of-type(4) { animation-name: grow3; }
+  @keyframes grow1 { 0% { opacity: 0; transform: scale(.1) rotate(-20deg); } 10%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+  @keyframes grow2 { 0%, 25% { opacity: 0; transform: scale(.1) rotate(-20deg); } 35%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+  @keyframes grow3 { 0%, 50% { opacity: 0; transform: scale(.1) rotate(-20deg); } 60%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .ml .lf { opacity: 1; } }
+  @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+  .js .perks:not(.in) .mini * { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .mini * { animation: none !important; } }
+  .wid .res { margin: 2px 12px 14px; }
+  /* leaves instead of stars: one leaf for every day you breathe (Leo 2026-12-21: more about calm) */
+  .branch { display: block; width: 100%; height: auto; }
+  .branch .lfn { animation: leafIn 1.6s cubic-bezier(.2,.8,.2,1) .4s both; }
+  @keyframes leafIn { from { opacity: 0; transform: scale(.15); } to { opacity: 1; transform: none; } }
+  .leafnote { text-align: center; font-size: 13px; color: var(--mute); margin: 2px 0 0; }
+  .leafnote b { color: #A9D8A6; font-weight: 500; }
+  #done .leafcard { background: radial-gradient(90% 80% at 50% 50%, rgba(169,216,166,.08), rgba(255,255,255,0) 70%); border-color: transparent; padding: 4px 0 8px; margin: 0 -10px 10px; }
+  .tipcard p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: rgba(244,241,236,.9); }
+  .tipcard cite { display: block; margin-top: 8px; font-style: normal; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  .tipcard .cap { color: #A9D8A6; }
+  #done .install { margin: 0 0 18px; }
+  .course { position: relative; margin: 8px 0 6px; padding: 16px 18px; border-radius: 22px; background: rgba(255,255,255,.04); border: 1px solid var(--faint); }
+  .course b { display: block; font-size: 16px; font-weight: 500; margin: 6px 0 4px; }
+  .course p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: rgba(244,241,236,.72); }
+  .course a { display: inline-block; font-size: 13.5px; font-weight: 500; color: #F7E3B0; text-decoration: none; }
+  .course .ph { position: absolute; right: 12px; top: 12px; font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #F2C76B; border: 1px dashed rgba(242,199,107,.7); border-radius: 6px; padding: 2px 6px; } /* TEST ONLY: remove when the real course link is in */
+  .days span.done { color: #A9D8A6; } .days span.done::after { background: #A9D8A6; }
+  /* ===== TEST rain v3 (Leo 2026-12-21, 3rd round) ===== */
+  .intro p.hiline.on { max-height: 220px; margin-top: 18px; }
+  .tiles { position: relative; }
+  .coach { position: absolute; bottom: calc(100% + 12px); z-index: 5; width: 230px; padding: 12px 14px 10px; border-radius: 14px; background: #F7E3B0; color: #1B2A4A; font-size: 13px; line-height: 1.4; box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .4s, transform .4s; }
+  .coach.on { opacity: 1; transform: none; pointer-events: auto; }
+  .coach b { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 2px; }
+  .coach small { display: block; margin-top: 7px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: rgba(27,42,74,.6); }
+  .coach::after { content: ""; position: absolute; top: 100%; border: 8px solid transparent; border-top-color: #F7E3B0; }
+  .coach.c0 { left: 0; } .coach.c0::after { left: calc(16.6% - 8px); }
+  .coach.c1 { left: 50%; margin-left: -115px; } .coach.c1::after { left: calc(50% - 8px); }
+  .coach.c2 { right: 0; } .coach.c2::after { right: calc(16.6% - 8px); }
+  .safe { margin: 4px 0 6px; padding: 18px 18px 8px; border-radius: 22px; background: rgba(255,255,255,.04); border: 1px solid rgba(242,199,107,.28); }
+  .safe .cap { color: #F2C76B; }
+  .safe p { margin: 8px 0 10px; font-size: 13.5px; line-height: 1.55; color: rgba(244,241,236,.82); }
+  /* ===== TEST rain v4 (Leo 2026-12-21: the home-screen review, all 10 + reminder + night mode) ===== */
+  .tq { margin: 12px 0 2px; padding-top: 12px; border-top: 1px solid var(--faint); font-size: 14px; line-height: 1.45; color: #F7E3B0; }
+  .intro .phm.in img, .intro .phm.in .rg, .intro .phm.in .orb { animation-iteration-count: 1; }
+  .slide { height: 190px; }
+  .slide h3 { padding-right: 0; }
+  .slide svg#heroSvg { top: -22px; }
+  .course .cap { margin-right: 96px; }
+  .nightmore { display: none; margin: -4px auto 10px; font-size: 13px; color: rgba(244,241,236,.7); text-decoration: underline; text-underline-offset: 3px; }
+  body.night .nightmore { display: block; }
+  /* Leo 2026-12-21: these two read as their own small buttons, set apart from Start */
+  .nightmore, .whybtn { margin: 18px auto 14px !important; padding: 9px 18px !important; border-radius: 999px !important; border: 1px solid rgba(247,227,176,.35) !important; background: rgba(255,255,255,.05) !important; color: #F7E3B0 !important; font-size: 13.5px !important; text-decoration: none !important; width: auto !important; }
+  body.night #homeFact, body.night .wid, body.night .whybtn { display: none !important; }
+  .back { margin: 0 0 14px; padding: 6px 14px 14px; border-radius: 26px; background: radial-gradient(90% 80% at 50% 40%, rgba(169,216,166,.09), rgba(255,255,255,.04) 75%); border: 1px solid rgba(169,216,166,.18); }
+  .back .bt { margin: 0; text-align: center; font-size: 15px; color: rgba(244,241,236,.85); }
+  .back .bt b { color: #A9D8A6; font-weight: 500; }
+  .back .proof { margin: 8px 0 0; text-align: center; font-size: 13.5px; color: rgba(244,241,236,.75); }
+  .back .proof b { color: #F7E3B0; font-weight: 500; }
+  .keepbar { display: block; width: 100%; margin-top: 12px; padding: 11px 12px; border-radius: 14px; background: rgba(247,227,176,.1); border: 1px solid rgba(247,227,176,.25); color: #F7E3B0; font-size: 13.5px; font-weight: 500; }
+  .branch .lfw { animation: lfw 2.6s ease-in-out infinite; }
+  @keyframes lfw { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+  .coach { pointer-events: auto; }
+  .coach .cr { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .coach .cr small { margin: 0; }
+  .coach .cr button { min-height: 40px; padding: 0 18px; border-radius: 20px; background: #1B2A4A; color: #F7E3B0; font-size: 13.5px; font-weight: 600; }
+  .presafe { margin: 26px 0 0; font-size: 13px; line-height: 1.5; color: rgba(244,241,236,.7); text-align: center; }
+  .remind .rt { margin: 6px 0 10px; font-size: 14.5px; line-height: 1.5; color: rgba(244,241,236,.88); }
+  .remind .rt b { color: #F7E3B0; font-weight: 500; }
+  .remind .rrow { display: flex; gap: 8px; }
+  .remind input[type=time] { flex: none; width: 112px; min-height: 46px; padding: 0 10px; border-radius: 14px; border: 1px solid rgba(244,241,236,.3); background: rgba(255,255,255,.06); color: var(--fg); font: inherit; font-size: 16px; color-scheme: dark; }
+  .remind .rb { flex: 1; min-height: 46px; border-radius: 23px; background: #F7E3B0; color: #0A1020; font-size: 14.5px; font-weight: 600; }
+  .remind .rlink { display: block; margin: 10px 0 2px; font-size: 12.5px; color: rgba(244,241,236,.65); text-decoration: underline; text-underline-offset: 3px; }
+  #keep .install { margin: 0; }
+  /* bigger, brighter small text for tired eyes */
+  .cap { font-size: 12px; }
+  .days span { font-size: 12px; color: rgba(244,241,236,.72); }
+  .tiles span { font-size: 12px; color: rgba(244,241,236,.85); }
+  .slide .meta { font-size: 14px; color: rgba(244,241,236,.85); }
+  .perk span { font-size: 13px; color: rgba(244,241,236,.85); }
+  .res div { font-size: 13.5px; } .res b { font-size: 11px; }
+  .safe p { font-size: 14px; color: rgba(244,241,236,.88); }
+  .install, .install .how { font-size: 13.5px; }
+  @media (prefers-reduced-motion: reduce) {
+    .intro .phm *, .intro .ul path, .branch *, .coach { animation: none !important; transition: none !important; }
+    .intro .ul path { stroke-dashoffset: 0; }
+  }
+  /* ===== TEST rain v5 (Leo 2026-12-21: second review) ===== */
+  .tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; gap: 4px; padding: 6px; border-radius: 40px; background: rgba(10,16,32,.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(244,241,236,.08); z-index: 10; }
+  .tabs button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 76px; font-size: 11px; font-weight: 500; padding: 8px 14px 6px; border-radius: 26px; color: rgba(244,241,236,.7); }
+  .tabs button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  .tabs button img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; opacity: .75; border: 1.5px solid transparent; }
+  .tabs button.on { background: rgba(255,255,255,.12); color: var(--fg); }
+  .tabs button.on svg { stroke: #F7E3B0; } .tabs button.on svg circle[fill] { fill: #F7E3B0; }
+  #home, #done { padding-bottom: calc(env(safe-area-inset-bottom) + 110px); }
+  #home .start { position: static; box-shadow: none; margin: 12px 0 8px; }
+  .slide { height: 150px; }
+  .slide svg#heroSvg { top: -40px; }
+  .coach { position: absolute; left: 0 !important; bottom: calc(100% + 9px); width: auto; max-width: 100%; margin: 0; padding: 7px 34px 7px 12px; display: none; transform: none; border-radius: 12px; font-size: 13px; line-height: 1.3; white-space: nowrap; }
+  .coach.on { display: block; }
+  .coach b { display: inline; margin: 0; font-size: 13px; }
+  .coach i { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; display: grid; place-items: center; font-style: normal; font-size: 18px; color: rgba(27,42,74,.6); }
+  .coach::after { left: calc(16.6% - 8px); border-width: 7px; }
+  .tiles button.hint { border-color: rgba(247,227,176,.8); animation: hintp 2.2s ease-in-out infinite; }
+  @keyframes hintp { 0%, 100% { box-shadow: 0 0 0 0 rgba(247,227,176,0); } 50% { box-shadow: 0 0 0 5px rgba(247,227,176,.18); } }
+  .slide svg#heroSvg { top: 0; }
+  #home .hello h1 { margin-bottom: 0; }
+  #home { padding-top: calc(env(safe-area-inset-top) + 12px); }
+  #home .intro { margin-bottom: 10px; }
+  #home .tq { margin-top: 8px; padding-top: 8px; }
+  #home .slide { height: 136px; }
+  .safeline { margin: 2px 0 14px; text-align: center; font-size: 12.5px; color: rgba(244,241,236,.65); }
+  .safeline button, .presafe button { font-size: inherit; color: #F7E3B0; text-decoration: underline; text-underline-offset: 3px; }
+  .leafline { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; font-size: 14px; color: #A9D8A6; }
+  .leafline svg { width: 16px; height: 16px; flex: none; fill: none; stroke: #A9D8A6; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .safety { margin-top: 16px; padding: 14px 16px 6px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(242,199,107,.25); scroll-margin-top: 16px; }
+  .safety .cap { color: #F2C76B; }
+  .safety p { margin: 8px 0 10px; font-size: 13.5px; line-height: 1.55; color: rgba(244,241,236,.85); }
+  .wid.fold { display: none; }
+  .whybtn { display: block; width: 100%; margin: 0 0 14px; padding: 14px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--faint); color: rgba(244,241,236,.85); font-size: 14px; }
+  /* ===== TEST rain v6 (Leo 2026-12-21) ===== */
+  #home .tq { font-size: 15.5px; line-height: 1.4; color: #F7E3B0; font-weight: 400; }
+  .pace { position: absolute; top: 12px; right: 12px; z-index: 3; display: flex; padding: 3px; border-radius: 20px; background: rgba(8,14,32,.55); border: 1px solid rgba(244,241,236,.18); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .pace button { min-height: 30px; padding: 0 12px; border-radius: 16px; font-size: 12.5px; font-weight: 500; color: rgba(244,241,236,.75); }
+  .pace button.on { background: #F7E3B0; color: #0A1020; }
+  #home .intro h2.lsub { font-size: 20px; margin-top: 4px; }
+  #home .intro p.hiline { font-size: 13.5px; line-height: 1.42; }
+  #home .intro p.hiline.on { margin-top: 14px; }
+  #home .tiles button { min-height: 58px; padding: 9px 6px 8px; }
+  #home .hello h1 { font-size: 26px; }
+  .itip b.in { display: inline; font-size: inherit; letter-spacing: 0; text-transform: none; color: #F7E3B0; }
+  /* ===== TEST rain v7 (Leo 2026-12-21) ===== */
+  .perks { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 14px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .perks::-webkit-scrollbar { display: none; }
+  .perk { flex: none; width: 74%; min-height: 168px; scroll-snap-align: center; padding: 16px 16px 15px; border-radius: 20px; justify-content: space-between; }
+  .perk b { font-size: 17px; font-weight: 400; }
+  .perk span { font-size: 13.5px; line-height: 1.45; }
+  .perk .mini { height: 40px; }
+  .pdots { display: flex; justify-content: center; gap: 6px; margin: 6px 0 14px; }
+  .pdots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(244,241,236,.3); transition: width .3s, background .3s; }
+  .pdots i.on { width: 18px; background: #F7E3B0; }
+  .wid .res { margin: 0 14px 18px; }
+  .wid .res div { background: #F4EDE0; color: #2A2F3A; border: none; border-radius: 18px; box-shadow: 0 10px 24px rgba(0,0,0,.3); font-size: 14px; line-height: 1.5; padding: 15px 16px 16px; }
+  .wid .res b { color: #8A6A2E; font-size: 11px; }
+  .wid .res b svg { stroke: #8A6A2E; }
+  .wid .res u { text-decoration: none; background: linear-gradient(180deg, transparent 55%, rgba(242,199,107,.55) 55%); font-weight: 500; }
+  .easysw { display: block; margin: 18px auto 0; padding: 8px 14px; border-radius: 18px; font-size: 13px; color: rgba(244,241,236,.75); background: rgba(8,14,32,.35); border: 1px solid rgba(244,241,236,.15); }
+  .easysw b { color: #F7E3B0; font-weight: 500; }
+  #pickCap { display: block; margin-bottom: 12px; }
+  .opt small.rec { max-width: 48%; text-align: right; line-height: 1.4; color: #F7E3B0; }
+  .opt small.rec.plain { color: var(--mute); }
+  .tiles span { margin-bottom: 5px; }
+  .tipcard .cap { display: flex; align-items: center; gap: 7px; }
+  .tipcard .cap svg { width: 14px; height: 14px; fill: none; stroke: #A9D8A6; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .perk { position: relative; }
+  .perk .pn { position: absolute; top: 14px; left: 14px; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid rgba(247,227,176,.7); display: grid; place-items: center; font-size: 13px; font-weight: 600; color: #F7E3B0; }
+  .perk .mini { margin-left: 34px; width: calc(100% - 34px); }
+  .wid .pic { height: 92px; background-position: center 35%; }
+  .wid .pic::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(214,226,240,.34) 0%, rgba(170,190,220,.18) 55%, rgba(170,190,220,0) 100%); }
+  .wid .pic { filter: saturate(.8); }
+
+  /* research = quiet footnote (Leo 2026-12-21, variant 8) */
+  .wid .res div { display: flex; gap: 10px; align-items: flex-start; background: none; border: 0; box-shadow: none; border-radius: 0; padding: 2px 6px; color: rgba(244,241,236,.72); font-size: 13px; line-height: 1.5; }
+  .wid .res div > svg { flex: none; width: 16px; height: 16px; margin-top: 2px; fill: none; stroke: #F7E3B0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .wid .res i { font-style: normal; color: #F7E3B0; }
+  /* v8 (Leo 2026-12-21, review round 3) */
+  #home .coach { left: 8px !important; bottom: auto; top: -11px; padding: 3px 9px; cursor: pointer; border-radius: 10px; font-size: 11.5px; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+  #home .coach b { font-size: 11.5px; } #home .coach::after { display: none; }
+  #home .coach i { right: 1px; width: 24px; height: 24px; font-size: 15px; }
+  .whybtn { width: auto; margin: -4px auto 14px; padding: 10px 14px; border: 0; background: none; color: #F7E3B0; font-size: 14px; }
+  .brow { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 2px 0 8px; }
+  .brow svg { width: 20px; height: 20px; fill: none; stroke: #A9D8A6; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .brow svg.tr { width: 22px; height: 22px; stroke: #F7E3B0; }
+  .brow span { margin-left: 6px; font-size: 12.5px; color: rgba(244,241,236,.72); }
+  .leafnote .brow { margin-top: 8px; }
+  .sheet .in { position: relative; }
+  .sheet .sx { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; line-height: 1; color: rgba(244,241,236,.7); background: rgba(255,255,255,.06); z-index: 2; }
+  #home .slide { height: 122px; margin-bottom: 10px; } #home .tiles button { min-height: 52px; } #home .start { margin-top: 8px; } #home .safeline { margin-top: 0; }
+  /* v8b: the before-practice screen sits in the practice world (rain video) and looks like the home cards */
+  #pre .precard { padding: 22px 18px 16px; border-radius: 26px; background: rgba(14,24,46,.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(201,214,242,.18); box-shadow: 0 20px 50px rgba(0,0,0,.35); margin-bottom: 6vh; }
+  #pre .precard > .cap { color: #F7E3B0; letter-spacing: .16em; }
+  #pre h2 { font-size: 27px; font-weight: 400; margin: 10px 0 6px; }
+  #pre .presub { margin: 0 0 6px; font-size: 14px; line-height: 1.45; color: rgba(244,241,236,.75); }
+  #pre .ghost { display: block; margin: 14px auto 0; color: rgba(244,241,236,.7); }
+  #pre .presafe { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(244,241,236,.12); font-size: 12.5px; color: rgba(244,241,236,.65); }
+  #pre .rate button { background: rgba(8,14,32,.35); }
+  .easysw { display: flex; align-items: center; gap: 10px; margin: 16px auto 0; padding: 4px; border: 0; background: none; font-size: 13px; color: rgba(244,241,236,.5); }
+  .easysw b { padding: 5px 12px; border-radius: 14px; border: 1px solid rgba(247,227,176,.45); color: rgba(247,227,176,.9); font-weight: 400; font-size: 12.5px; }
+  /* About in the home look: leaves header, glass cards (Leo 2026-12-21) */
+  .aboutin { max-height: 92vh; padding-top: 0 !important; background: linear-gradient(180deg, #1D3460 0%, #15233F 55%) !important; border: 1px solid rgba(201,214,242,.16) !important; border-bottom: 0 !important; }
+  .aboutin .ahero { height: 170px; margin: 0 -24px; background: url(rain/forest.jpg) center 35%/cover no-repeat; position: relative; border-radius: 30px 30px 0 0; }
+  .aboutin .ahero::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(214,226,240,.28) 0%, rgba(170,190,220,.08) 45%, rgba(29,52,96,.85) 85%, #1D3460 100%); }
+  .aboutin .who { position: relative; margin-top: -54px; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .aboutin .who img { width: 88px; height: 88px; border: 2px solid rgba(247,227,176,.75); box-shadow: 0 0 0 6px rgba(247,227,176,.12), 0 10px 30px rgba(0,0,0,.4); }
+  .aboutin .who b { font-size: 22px; font-weight: 400; }
+  .aboutin .who span { font-size: 13px; color: #F7E3B0; opacity: .85; }
+  .aboutin .acard { margin-top: 16px; padding: 16px 16px 6px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(201,214,242,.14); }
+  .aboutin .classes { padding-bottom: 10px; }
+  .aboutin .sign { border-top: 0; padding-top: 4px; }
+  .aboutin .sign b { font-size: 18px; }
+  .aboutin .safety { background: rgba(255,255,255,.04); border-radius: 22px; }
+  #about .sx { background: rgba(8,14,32,.45); color: #fff; }
+
+  /* About = variant 2: the leaves photo behind the whole page (Leo 2026-12-21) */
+  .aboutin { background: linear-gradient(180deg, rgba(21,35,63,.35) 0%, rgba(21,35,63,.82) 40%, #15233F 75%), url(rain/forest.jpg) center top/auto 520px no-repeat, #15233F !important; }
+  .aboutin .ahero { background: none; } .aboutin .ahero::before { display: none; }
+  /* Practice done in the home / About look (Leo 2026-12-21) */
+  body.ondone::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(21,35,63,.3) 0%, rgba(21,35,63,.8) 330px, #15233F 560px), url(rain/forest.jpg) center top/auto 560px no-repeat, #15233F; }
+  #done .card:not(.leafcard), #done .install { background: rgba(255,255,255,.06); border: 1px solid rgba(201,214,242,.16); border-radius: 22px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  #done .leafcard { background: rgba(10,18,40,.25); border: 1px solid rgba(201,214,242,.12); border-radius: 22px; margin: 0 0 12px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  #done .cap { color: #F7E3B0; }
+  #done .install, #keep .install { display: block; padding: 16px; margin: 0 0 14px; }
+  #done .install .ihead, #keep .install .ihead { display: flex; gap: 12px; align-items: flex-start; }
+  #done .install .ihead b, #keep .install .ihead b { display: block; font-size: 16px; font-weight: 500; }
+  #done .install .ihead span, #keep .install .ihead span { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.45; color: rgba(244,241,236,.8); }
+  .ios-tabs { display: flex; gap: 6px; margin: 12px 0 8px; } .ios-tabs button { flex: 1; padding: 8px; border-radius: 12px; font-size: 13px; color: rgba(244,241,236,.7); border: 1px solid rgba(244,241,236,.16); }
+  .ios-tabs button.on { color: #1B2A4A; background: #F7E3B0; border-color: transparent; font-weight: 600; }
+  #done .install .how, #keep .install .how { margin: 0; font-size: 13.5px; line-height: 1.6; }
+  .calmcard.rated .rate, .calmcard.rated .ratelbl { display: none; }
+  .calmcard .delta { margin: 0; font-size: 18px; } .calmcard .delta b { color: #F7E3B0; font-weight: 500; font-size: 22px; } .calmcard .delta span { display: block; margin-top: 2px; font-size: 13px; color: #A9D8A6; }
+  .calmcard .delta .rlink { display: inline; margin-left: 8px; font-size: 12px; }
+  .calmcard:not(.rated) .delta { display: none; }
+  .calmcard .calmnow { margin-top: 12px; }
+  #done .tipcard p { font-size: 15.5px; line-height: 1.6; color: rgba(244,241,236,.78); } #done .tipcard p b { color: #F7E3B0; font-weight: 500; }
+  #done .tipcard { border-left: 3px solid rgba(169,216,166,.7) !important; }
+  #info .in, #pick .in, #keep .in { background: linear-gradient(180deg, rgba(21,35,63,.35) 0%, rgba(21,35,63,.85) 45%, #15233F 80%), url(rain/forest.jpg) center top/auto 420px no-repeat, #15233F !important; border: 1px solid rgba(201,214,242,.16); border-bottom: 0; padding-top: 44px; }
+  #keep .install { background: rgba(255,255,255,.07); border: 1px solid rgba(201,214,242,.18); border-radius: 22px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  #keep .sx, #info .sx, #pick .sx { background: rgba(8,14,32,.45); color: #fff; }
+  #info .in, #pick .in { padding-top: 40px; }
+  #pick .cap, #info .cap { color: #F7E3B0 !important; }
+  #pick .opt { margin: 0 0 8px; padding: 14px 16px; border: 1px solid rgba(201,214,242,.14); border-radius: 16px; background: rgba(255,255,255,.06); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  #pick .opt.sel { border-color: rgba(247,227,176,.55); background: rgba(247,227,176,.1); }
+  #pick .isafe { margin-top: 12px; }
+  #info .how { padding: 8px 14px 4px; border-radius: 20px; background: rgba(255,255,255,.06); border: 1px solid rgba(201,214,242,.14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  #info .how li { border-color: rgba(244,241,236,.1); }
+  #info .how li::before { border-color: #F7E3B0; color: #F7E3B0; }
+  .install .how b, .install .how svg { display: inline !important; margin: 0 !important; font-size: inherit !important; }
+  #home #back { background: rgba(10,18,40,.28) !important; border: 1px solid rgba(201,214,242,.14) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  #home .keepbar { background: rgba(255,255,255,.06); border-color: rgba(247,227,176,.35); }
+  #home .intro { background: rgba(10,18,40,.3) !important; border: 1px solid rgba(201,214,242,.14) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .remind .rh { display: block; margin-top: 6px; font-size: 17px; font-weight: 500; }
+  .remind .rt { margin-top: 4px; }
+  .remind .rno { padding: 0 14px; min-height: 46px; font-size: 14px; color: rgba(244,241,236,.7); }
+  .remind .rlinks { display: flex; flex-wrap: wrap; gap: 4px 16px; } .remind .rlinks .rlink { display: inline; }
+  #remind[hidden], .remind [hidden] { display: none !important; }
+  .disc a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .isafe a { color: #F7E3B0; text-decoration: underline; text-underline-offset: 3px; }
+  .bt2 { display: block; margin-top: 6px; font-size: 13px; line-height: 1.45; color: rgba(244,241,236,.6); }
+  /* returning visitors: no intro above, so the practice card can breathe (Leo 2026-12-21) */
+  body.ret #home .slide { padding: 22px; border-radius: 30px; transition: height .3s; }
+  body.ret #home .slide svg#heroSvg { top: 0; }
+  body.ret #home .slide h3 { font-size: 30px; margin: 8px 0 4px; }
+  body.ret #home .slide .meta { font-size: 15px; }
+  /* close button stays in the corner while a long sheet scrolls (About lost it, Leo 2026-12-21) */
+  .sheet > .sx { position: absolute; z-index: 40; } /* close button lives on the sheet, pinned to the card's top-right corner, never scrolls (Leo 2026-12-21) */
+  /* sheets: scroll stays inside the sheet, the page behind is locked (Leo's iPhone, About 2026-12-21) */
+  .sheet { overscroll-behavior: contain; }
+  .sheet .in { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  html.sheetopen, html.sheetopen body { overflow: hidden; }
+  /* sheets never taller than the VISIBLE screen (iOS Safari: vh ignores the address bar, About's top and close button hid under it) */
+  .sheet .in, .sheet .in.aboutin { max-height: 85vh; max-height: 85dvh; }
+  /* fold "What this app does for you" from a cross in its top-right corner (Leo 2026-12-21) */
+  .wid { position: relative; }
+  .widx { position: absolute; top: 10px; right: 10px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(244,241,236,.25); background: rgba(10,16,32,.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #F4F1EC; font-size: 20px; line-height: 1; display: grid; place-items: center; padding: 0; cursor: pointer; }
+  /* one-time note from Leo for people who used the app before the update (Leo 2026-12-21) */
+  .upd { position: relative; margin: 0 0 14px; padding: 16px 16px 14px; border-radius: 22px; background: rgba(30,48,88,.72); border: 1px solid rgba(247,227,176,.35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(6,10,24,.35); }
+  .upd[hidden] { display: none; }
+  .upd .uh { display: flex; align-items: center; gap: 12px; padding-right: 36px; }
+  .upd .uh img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1.5px solid rgba(247,227,176,.6); }
+  .upd .uh b { font-size: 18px; font-weight: 500; }
+  .upd p { margin: 10px 0 6px; font-size: 14.5px; line-height: 1.5; color: rgba(244,241,236,.9); }
+  .upd .us { font-size: 14px; color: #F7E3B0; }
+  .upd .widx { top: 12px; right: 12px; }
 </style>
 </head>
-<body>
+<body class="js">
 <svg id="sky" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:none"></svg>
 <div class="glow"></div>
+<div id="rainBg" class="rainbox" aria-hidden="true"></div>
 
-<!-- HOME (Leo 2026-12-16 v2: compact — hello + why, pattern, picture, how / duration / sound, Start, progress, quote, About) -->
+<!-- HOME -->
 <section class="screen on" id="home">
-  <!-- v3 (Leo 2026-12-16): like Sleep Switch — greeting + week, title card (Leo's hello fades), the practice card in the Coherent colours with our wave, choices, Start, stars, quote, what it does, how to do it, About -->
+  <div class="upd" id="upd" hidden>
+    <button class="widx" aria-label="Close" onclick="closeUpd()">×</button>
+    <div class="uh"><img src="leo.jpg" alt="" width="44" height="44"><b>The app has grown 🌿</b></div>
+    <p>I've made it much better. You can now breathe with rain and forest sounds. Your stars have turned into leaves: one for every day you breathe, so you can watch your branch grow. All your days are still here.</p>
+    <span class="us">— Leo</span>
+  </div>
   <div class="hello"><h1 id="hello">Good evening</h1></div>
   <div class="days" id="days"></div>
+  <div class="back" id="back"></div>
   <div class="intro" id="intro">
-    <button class="phm" id="introPh" onclick="hiShow(true)" aria-label="Hi, I'm Leo"><img src="leo.jpg" alt=""><svg width="68" height="68" viewBox="0 0 68 68"><circle class="rg" cx="34" cy="34" r="32" fill="none" stroke="rgba(247,227,176,.55)" stroke-width="1.5"/><g class="orb"><circle cx="34" cy="2" r="6" fill="#F7E3B0" opacity=".18"/><circle cx="34" cy="2" r="3" fill="#F7E3B0"/></g></svg></button>
-    <div class="cap">4-7-8 · 7 days</div>
-    <h2><span class="n">7</span> days to a calmer mind</h2>
-    <p class="hiline" id="hiline"><b>Hi, I'm Leo.</b> Breathwork since 2013, teaching since 2017. When anxiety hits or sleep won't come, this is one of the breaths that really help.</p>
-    <p class="lead">One powerful breath, <b>about a minute a&nbsp;day</b>.</p>
-    <p class="why" id="why">One of the most recommended breaths for stress, anxiety and sleep. Dr Andrew Weil calls it “a natural tranquilizer for the nervous system”.</p>
+    <button class="phm in" id="introPh" onclick="openAbout()" aria-label="About Leo"><img src="leo.jpg" alt=""><svg width="68" height="68" viewBox="0 0 68 68"><circle class="rg" cx="34" cy="34" r="32" fill="none" stroke="rgba(247,227,176,.55)" stroke-width="1.5"/><g class="orb"><circle cx="34" cy="2" r="6" fill="#F7E3B0" opacity=".18"/><circle cx="34" cy="2" r="3" fill="#F7E3B0"/></g></svg></button>
+    <div class="cap">4-7-8 Breath App</div>
+    <h2 class="lsub">One powerful breathing technique for <b>stress, anxiety and sleep</b>. <span class="ul">Start with a minute or two a&nbsp;day<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5 C 40 4.5, 95 3.5, 140 5.5 S 188 9, 197 6"/></svg></span>.</h2>
+    <p class="hiline on" id="hiline"><b>Hi, I'm Leo.</b> I've been practising breathwork since 2013 and teaching since 2017. When anxiety hits or sleep won't come, this is one of the breaths that really help. The secret is to do it regularly.</p>
+    <p class="tq">Often called “a natural tranquilizer for the nervous system.”</p>
+    <p class="leafline"><svg viewBox="0 0 24 24"><path d="M6 19c0-8 5-13 13-13 0 8-5 13-13 13zM6 19l7-7"/></svg>A new leaf grows for every day you breathe.</p>
   </div>
 
-  <div class="slide" onclick="preCalm()">
+  <div class="slide" id="slide" onclick="startTap()">
+    <div class="vid rainbox" id="cardRain"></div>
     <svg id="heroSvg" viewBox="0 0 400 230" aria-hidden="true"></svg>
-    <div class="cap" style="color:rgba(244,241,236,.75)">7-day practice</div>
+    <div class="cap" style="color:rgba(244,241,236,.8)">Fully guided</div>
     <h3>4-7-8 Breathing</h3>
-    <div class="meta" id="cardMeta">in 4 · hold 7 · out 8</div>
-    <div class="play"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="#F4F1EC"/></svg></div>
+    <div class="meta" id="slideMeta">in 4 · hold 7 · out 8</div>
   </div>
 
-  <div class="tiles">
-    <button onclick="openInfo()"><span><svg class="ti" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="18" r="1.3"/></svg>How to do it</span><b>4 · 7 · 8</b></button>
-    <button onclick="openPick('time')"><span><svg class="ti" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Duration</span><b id="tTime"></b></button>
-    <button onclick="openPick('sound')"><span><svg class="ti" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Sound</span><b id="tSound"></b></button>
+  <div class="tiles" id="tiles">
+    <div class="coach" id="coach" onclick="coachNext(event);openInfo()"></div>
+    <button onclick="coachTap(0);openInfo()"><span><svg class="ti" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="18" r="1.3"/></svg>How to do it</span><b>4 · 7 · 8</b></button>
+    <button onclick="coachTap(1);openPick('time')"><span><svg class="ti" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Duration</span><b id="tTime"></b></button>
+    <button onclick="coachTap(2);openPick('amb')"><span><svg class="ti leaf" viewBox="0 0 24 24"><path d="M6 19c0-8 5-13 13-13 0 8-5 13-13 13zM6 19l7-7"/></svg>Ambience</span><b id="tAmb"></b></button>
   </div>
 
-  <button class="start" onclick="preCalm()">Start</button><!-- DR-1: sticky Start -->
-  <div class="install" id="install"></div><!-- Leo 2026-12-16: above the stars -->
-  <!-- DR-3: the constellation moved up, right under Start; the install card now follows it -->
-  <div class="prog">
-    <svg class="sky7" id="track" viewBox="0 0 300 120" aria-label="Your 7-day constellation"></svg>
-    <p class="note" id="trackNote"></p>
-    <div class="everyday"><b>Why every day?</b> A little every day does more than a lot now and then. That's how the brain builds a habit, like brushing your teeth: two minutes every day, not thirty at the weekend. I suggest trying 7 days and seeing what changes.</div>
-  </div>
+  <button class="start" id="startBtn" onclick="startTap()">Start</button>
+  <p class="safeline" id="safeLine">Breath holds can make you light-headed. <button onclick="openSafety()">Safety ›</button></p>
+  <button class="nightmore" onclick="nightOff=1;render()">Why it works ›</button>
 
 
-  <div class="quote" id="homeQuote"></div>
-
-  <div class="sdesc">
-    <div class="pic" style="background-image:url(morning-lake.jpg)"><div class="cap">what it does</div></div>
-    <div class="pts">
-      <div><i><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/></svg></i><div><b>In 4, hold 7, out 8</b><p>In through your nose, out slowly through your mouth. The hold gives a busy mind one simple thing to do: count.</p></div></div>
-      <div><i><svg viewBox="0 0 24 24"><path d="M4 5h16v10.5H9.5L5 19v-3.5H4z"/></svg></i><div><b>When stress or anxiety hits</b><p>Before an exam, a hard call or a big meeting. Start with 4 rounds, about a minute.</p></div></div>
-      <div><i><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg></i><div><b>When you can’t fall asleep</b><p>The hold and the long breath out slow your heartbeat, so the body can settle into sleep.</p></div></div>
-      <div><i><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg></i><div><b>From an old yoga breath</b><p>Shaped into 4‑7‑8 by Dr Andrew Weil from pranayama, the ancient yogic science of breath.</p></div></div>
+  <button class="whybtn" id="whyBtn" onclick="widOpen=1;render()">Why it works ›</button>
+  <div class="wid">
+    <div class="pic" style="background-image:url(rain/forest.jpg)"><div class="cap">what this app does for you</div></div>
+    <button class="widx" id="widClose" aria-label="Hide" onclick="widOpen=0;render();document.getElementById('whyBtn').scrollIntoView({block:'center',behavior:'smooth'})">×</button>
+    <div class="perks" id="perks">
+      <div class="perk"><span class="pn">1</span><div class="mini" aria-hidden="true"><svg id="miniWave" viewBox="0 0 140 36"></svg></div><div><b>The light guides you</b><span>The light and the sound guide you through every breath. Just follow along.</span></div></div>
+      <div class="perk"><span class="pn">2</span><div class="mini mj" aria-hidden="true"><svg viewBox="0 0 140 36"><path id="miniMind" d="M4 18 L136 18" fill="none" stroke="#DA6A50" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div><b>Your mind gets a rest</b><span>In the hold, the app counts for you. A racing mind gets one simple job, and worries get less room.</span></div></div>
+      <div class="perk"><span class="pn">3</span><div class="mini mh" aria-hidden="true"><svg viewBox="0 0 140 36"><path id="miniPulse" d="M36 18 L136 18" fill="none" stroke="rgba(244,241,236,.55)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path id="miniHeart" class="hrt" d="M18 29s-12-7.4-12-16.3A6.6 6.6 0 0 1 18 8.9a6.6 6.6 0 0 1 12 3.8C30 21.6 18 29 18 29z" fill="#F7E3B0" fill-opacity=".9"/></svg></div><div><b>Your heart slows down</b><span>The long, slow breath out slows your heartbeat and tells your body it can rest.</span></div></div>
+      <div class="perk"><span class="pn">4</span><div class="mini ml" aria-hidden="true"><svg viewBox="0 0 140 36"><path d="M8 34 C 40 30, 70 24, 132 6" fill="none" stroke="rgba(169,216,166,.55)" stroke-width="1.4" stroke-linecap="round"/><path class="lf" d="M40 29 C 38 20, 44 13, 54 11 C 55 21, 49 27, 40 29 Z" fill="#A9D8A6" fill-opacity=".85"/><path class="lf lf2" d="M78 21 C 80 12, 88 7, 98 8 C 96 17, 88 21, 78 21 Z" fill="#A9D8A6" fill-opacity=".7"/><path class="lf" d="M108 14 C 108 7, 114 3, 121 2 C 121 9, 116 13, 108 14 Z" fill="#A9D8A6" fill-opacity=".55"/></svg></div><div><b>A leaf for every day</b><span>Come back tomorrow and a new leaf grows. Day by day, the calm comes faster.</span></div></div>
     </div>
-    <div class="res"><div><b><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9"/></svg>Research · Physiological Reports, 2022</b>In healthy young adults, a few rounds of 4‑7‑8 brought the heart into a calmer rhythm and improved blood pressure: signs the body is relaxing.</div></div>
+    <div class="pdots" id="pdots"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="res"><div><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9"/></svg><span>Backed by research: a few rounds of 4‑7‑8 calmed the heart rhythm and improved blood pressure. <i>Physiological Reports, 2022</i></span></div></div>
   </div>
 
-  <div class="foot"><button onclick="openAbout()">About</button> · byleo.org</div>
 </section>
+
+<nav class="tabs" id="tabs"><button class="on" onclick="home()"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg>Home</button><button onclick="startTap()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="2.2" fill="currentColor" stroke="none"/></svg>Breathe</button><button onclick="openAbout()"><img src="leo.jpg" alt="">About</button></nav>
 
 <!-- PRACTICE -->
 <section class="screen" id="practice">
-  <div class="ptop"><button onclick="stopNow()">End</button><span class="ptime" id="pDay"></span><!-- time left, counting down (Leo 2026-12-16: the mind needs the total time); no "Day N of 7" --><button id="sndBtn" onclick="toggleSound()">Sound on</button></div>
+  <div class="ptop"><button onclick="stopNow()">End</button><span class="ptime" id="pDay"></span><button id="sndBtn" onclick="toggleSound()">Sound on</button></div>
   <div id="pathBox"><svg id="pathSvg" viewBox="0 0 400 260" aria-hidden="true"></svg></div>
   <div class="word"><div class="w" id="pw"></div><div class="n" id="pn"></div><div class="h" id="ph"></div></div>
   <div class="rounds" id="rounds"></div>
+  <button class="easysw" id="easySw" onclick="togglePaceRun()"></button>
+  <div class="silenthint" id="silentHint"></div>
 </section>
+<div class="pausebox" id="pauseBox"><div>
+  <div class="cap">paused</div>
+  <h2>Ready to go on?</h2>
+  <p>We'll start again from the breath in, with 3 seconds to get ready.</p>
+  <button class="start" onclick="resumeRun()">Continue</button>
+  <button class="ghost" onclick="stopNow()">End</button>
+</div></div>
 
-<!-- BEFORE: one tap, so the change shows afterwards (Leo 2026-12-16) -->
+<!-- BEFORE: only before the very first practice (Leo 2026-12-21) -->
 <section class="screen" id="pre">
   <div class="precard">
-    <div class="cap">before you start</div>
+    <div class="cap">before your first practice</div>
     <h2>How calm do you feel right now?</h2>
+    <p class="presub">Tap a number. After the practice I’ll ask again, so you can feel the difference.</p>
     <div class="rate" id="preRate"></div>
     <div class="ratelbl"><span>tense</span><span>very calm</span></div>
-    <button class="ghost" onclick="go()">Skip</button>
+    <button class="ghost" onclick="audioInit(true);go()">Skip</button>
+    <p class="presafe">The hold can make you light-headed. If you feel dizzy, stop and breathe normally. Not medical advice. <button onclick="openSafety()">Safety ›</button></p>
   </div>
 </section>
 
 <!-- DONE -->
 <section class="screen" id="done">
-  <div class="cap" id="dCap">Day 1 of 7 · done</div>
+  <div class="cap" id="dCap">Practice done</div>
   <h1 id="dTitle">Beautiful work.</h1>
-  <p class="lead" id="dLead">See you tomorrow for day 2.</p>
-  <div class="card"><svg class="sky7" id="dSky" viewBox="0 0 300 120"></svg></div>
-  <div class="card">
+  <p class="lead" id="dLead"></p>
+  <div class="card leafcard"><svg class="branch" id="dBranch" viewBox="0 0 300 110" aria-label="Your leaves"></svg><p class="leafnote" id="dLeafNote"></p></div>
+  <div class="install" id="install"></div>
+  <div class="card remind" id="remind"></div>
+  <div class="card calmcard" id="calmCard">
     <div class="cap">How calm do you feel now?</div>
-    <div class="delta" id="delta"></div>
     <div class="rate" id="rate"></div>
     <div class="ratelbl"><span>tense</span><span>very calm</span></div>
-    <div class="calmnow" id="calmNow"><div class="cap">Your calm, day by day</div><div id="calm1"></div></div>
+    <div class="delta" id="delta"></div>
+    <div class="calmnow" id="calmNow"><div class="cap">How calm you felt after breathing · last 7 practices</div><div id="calm1"></div></div>
   </div>
-  <div class="card remind" id="remind">
-    <div class="cap">a reminder for tomorrow</div>
-    <p>When suits you tomorrow? It's easier if you link it to something you already do.</p>
-    <div class="when" id="when"></div>
-    <div class="rrow"><input type="time" id="rTime" value="22:30"><button class="rbtn" onclick="addReminder()">Add to my calendar</button></div>
-    <small>A daily reminder for the rest of your 7 days, in your phone's calendar.</small>
-  </div>
-  <div class="quote" id="doneQuote"></div>
+  <div class="card tipcard"><div class="cap" id="dFactCap">breath fact</div><p id="dTip"></p></div>
+  <!-- the paid course card comes back here later (Leo 2026-12-21) -->
   <button class="ghost" onclick="home()">Back</button>
 </section>
 
-<!-- FINISHED 7 DAYS -->
-<section class="screen" id="finished">
-  <div class="finish" style="margin-top:8vh">
-    <div class="cap">Challenge complete</div>
-    <h1>7 stars. Your constellation is complete.</h1>
-    <p class="lead">You kept a promise to yourself for a whole week. The breath is yours now. Use it whenever you need it.</p>
-  </div>
-  <div class="card"><svg class="sky7" id="fSky" viewBox="0 0 300 120"></svg></div>
-  <div class="card">
-    <div class="cap">How calm you felt, day by day</div>
-    <div id="calm2"></div>
-  </div>
-  <button class="ghost" onclick="restartChallenge()">Start another 7 days</button>
-  <button class="ghost" onclick="home()">Back</button>
-</section>
-
-<!-- ABOUT: a sheet from the bottom with Leo's photo and short story -->
+<!-- ABOUT -->
 <div class="sheet" id="about" onclick="if(event.target===this)closeSheets()">
   <div class="in leocard aboutin">
-    <div class="who"><img src="leo.jpg" alt="Leo Soloviev" width="64" height="64"><div><b>Leo Soloviev</b><span>Breathwork coach · ex-corporate lawyer in New York, London and Moscow</span></div></div>
-    <div class="story">
-      <p>For years I worked as a corporate lawyer. Constant stress, long days, and almost no real recovery: I didn't know how to switch off. In 2013 I found breathwork and meditation, and with them a way to reset in a few minutes.</p>
-      <p>I trained with teachers from the UK, US and India and have been coaching since 2017. 4‑7‑8 is one of the breaths I come back to when stress builds up and the body needs a reset. I made this small app so you can practise it every day. Free, for everyone.</p>
+    <div class="ahero" aria-hidden="true"></div>
+    <div class="who"><img src="leo.jpg" alt="Leo Soloviev" width="64" height="64"><div><b>Leo Soloviev</b><span>Breathwork since 2013 · teaching since 2017</span></div></div>
+    <div class="story acard">
+      <p>Years ago I worked as a corporate lawyer. Long days, constant stress and almost no real rest: I didn't know how to switch off. In 2013 I found breathwork and meditation, and with them a way to reset in a few minutes.</p>
+      <p>After that I trained with teachers from the UK, US and in India, and I’ve been teaching since 2017. 4‑7‑8 is one of the breaths I come back to when stress builds up and the body needs rest. I made this small app so you can practise it every day. Free, for everyone.</p>
       <div class="classes"><div class="st"><img src="class-1.jpg" alt=""><img src="class-2.jpg" alt=""><img src="class-3.jpg" alt=""></div><div class="t">From my classes</div></div>
     </div>
     <div class="sign"><span>Breathe well.</span><b>Leo</b></div>
-    <p class="disc">For relaxation and general wellbeing; not medical advice. Stop and breathe normally if you feel dizzy. Pregnant, or a heart, lung or blood pressure condition? Ask your doctor before breath holds. Your progress stays on this phone.</p>
+    <div class="safety" id="safety">
+      <div class="cap">safety</div>
+      <p>This app is for relaxation and general wellbeing. It is not medical advice and does not replace your doctor.</p>
+      <p>Practise at your own pace and at your own risk. The breath hold can make you light-headed: if you feel dizzy, stop and breathe normally.</p>
+      <p>If you are pregnant or have a heart, lung or blood pressure condition, ask your doctor before practising breath holds. Never practise while driving, in water, or anywhere it isn't safe to feel light-headed.</p>
+    </div>
+    <p class="disc"><a href="https://byleo.org/478/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
   </div>
 </div>
 
@@ -490,157 +832,214 @@
       <li>Sit or lie comfortably.</li>
       <li>Breathe in quietly through your nose for <b>4</b>.</li>
       <li>Hold for <b>7</b>, without strain.</li>
-      <li>Breathe out slowly through your mouth for <b>8</b>, with a soft whoosh.</li>
-      <li>Follow the light for the first rounds. Once you know the rhythm, close your eyes and follow the sound.</li>
+      <li>Breathe out slowly for <b>8</b>: through your mouth with a soft whoosh (the traditional way), or through your nose if that feels more comfortable.</li>
+      <li>Follow the light for the first rounds. Once you know the rhythm, you can close your eyes and just follow the sound.</li>
     </ol>
-    
-    <p class="isafe">Feel dizzy or light-headed? Stop and breathe normally. This app doesn't replace your doctor.</p>
     <button class="start" onclick="closeSheets()">Got it</button></div>
+</div>
+<div class="sheet" id="keep" onclick="if(event.target===this)closeSheets()">
+  <div class="in"><div class="install" id="install2"></div><button class="start" onclick="closeSheets()">Got it</button></div>
 </div>
 <div class="sheet" id="pick" onclick="if(event.target===this)closeSheets()">
   <div class="in"><div class="cap" id="pickCap"></div><div id="pickList"></div></div>
 </div>
 
 <script>
-// ---------- storage (this phone only) ----------
-const KEY = 's478';
+// ===== 4-7-8 TEST with rain, v2 (Leo 2026-12-21, 2nd round). Copy of the live app (byleo.org/478/app/), kept apart:
+// own storage key, own stats keys, own path. The live app is not touched.
+const KEY = 's478'; // live key: every user's days (stars) come over as leaves
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const st = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
-st.days = st.days || {}; if (st.scale !== 10) { Object.values(st.days).forEach(d => { if (d.calm) d.calm *= 2; }); st.scale = 10; } // calm was 1-5 until 2026-12-16, now 1-10 { 'YYYY-MM-DD': { n: sessions, calm: 1..5 } }
+st.days = st.days || {}; // { 'YYYY-MM-DD': { n: practices that day, calm: 1..10, before: 1..10 } }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} keepUrl(); };
-// Leo 2026-12-16: carry the stars into the home-screen app. On iPhone, Safari and the icon keep separate memory,
-// so the page address holds a tiny copy of the stars (?s=…); "Add to Home Screen" saves that address and the icon reads it once.
-function packStars() { const d = Object.entries(st.days || {}).sort().map(([k, v]) => k.replace(/-/g, '') + '.' + (v.calm || 0) + '.' + (v.before || 0)).join('_'); return d ? 's=' + d + (st.since ? '&f=' + st.since.replace(/-/g, '') : '') : ''; }
-function keepUrl() { try { const p = packStars(), u = location.pathname + (p ? '?' + p : ''); if (u !== location.pathname + location.search) history.replaceState(null, '', u); } catch (e) {} }
+// the page address keeps a tiny copy of the days, so "Add to Home Screen" carries the leaves over (as in the live app)
+function packStars() { const d = Object.entries(st.days || {}).sort().map(([k, v]) => k.replace(/-/g, '') + '.' + (v.calm || 0) + '.' + (v.before || 0)).join('_'); return d ? 's=' + d : ''; }
+/* u=1 in the address: the update note was already seen, carried to the Home Screen app (own storage on iPhone) */
+function keepUrl() { try { let seenU = null; try { seenU = localStorage.getItem(KEY + '.upd2'); } catch (e) {} const p = packStars(), keep = new URLSearchParams(location.search).get('out'), u = location.pathname + (p || keep || seenU ? '?' + [p, keep ? 'out=' + keep : '', seenU ? 'u=1' : ''].filter(Boolean).join('&') : ''); if (u !== location.pathname + location.search) history.replaceState(null, '', u); } catch (e) {} }
 (() => { try {
   const q = new URLSearchParams(location.search), d = q.get('s'), k8 = x => x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6, 8);
+  if (q.get('u') === '1') { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} } // update note already seen (carried in the address)
   if (d) d.split('_').forEach(x => { const [k, c, b] = x.split('.'); if (/^\d{8}$/.test(k) && !st.days[k8(k)]) st.days[k8(k)] = { n: 1, calm: +c || 0, before: +b || 0 }; });
-  const f = q.get('f'); if (f && /^\d{8}$/.test(f) && !st.since) st.since = k8(f);
 } catch (e) {} })();
 const dayKey = d => { const z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
-const addDays = (k, n) => { const d = new Date(k + 'T12:00:00'); d.setDate(d.getDate() + n); return dayKey(d); };
-const today = () => dayKey(new Date(Date.now() - 4 * 3600e3)); // a day ends at 4 a.m., so a breath at 00:20 still counts for the night before
-st.firstOpen = st.firstOpen || Object.keys(st.days).sort()[0] || today(); save(); // Leo 2026-12-16: day 1 = the day the app is first opened
+const today = () => dayKey(new Date(Date.now() - 4 * 3600e3)); // a day ends at 4 a.m.
+const doneDays = () => Object.keys(st.days).sort();
+save();
 
-// the current run of days in a row (ends today or yesterday); a missed day breaks it
-function streak() {
-  if (st.since && st.since > today()) st.since = null;
-  // Leo 2026-12-16: one missed day ("a cloudy night") per run is forgiven; a second one starts a new sky
-  const first = Object.keys(st.days).sort()[0];
-  let k = st.days[today()] ? today() : addDays(today(), -1), list = [], cloud = null;
-  while (first && k >= first && (!st.since || k >= st.since)) {
-    if (st.days[k]) list.unshift(k); else if (cloud) break; else cloud = k;
-    k = addDays(k, -1);
-  }
-  if (cloud && (!list.length || cloud < list[0])) cloud = null; // only a gap between practised days counts
-  streak.cloud = cloud;
-  return list.slice(-7);
-}
-const lastDone = () => Object.keys(st.days).sort().pop();
-
-// ---------- quotes: breath only, the ones Leo ticked in the doc "4-7-8 · 7 days: цитаты на одобрение" (2026-12-16) ----------
-const QUOTES = [
-  ["The 4-7-8 breath technique is the most effective anti-anxiety, anti-stress measure I've ever found.", 'Dr Andrew Weil'],
-  ['A natural tranquilizer for the nervous system.', 'Dr Andrew Weil'],
-  ['Feelings come and go like clouds in a windy sky. Conscious breathing is my anchor.', 'Thich Nhat Hanh'],
-  ['Breath is the link between the mind and the body.', 'Dan Brulé'],
-  ['When the breath wanders, the mind is unsteady. When the breath is still, the mind is still.', 'Hatha Yoga Pradipika'],
-  ["If you want to conquer the anxiety of life, live in the moment, live in the breath.", 'Amit Ray'],
-  ['Breathing in, I calm my body. Breathing out, I smile.', 'Thich Nhat Hanh'],
-  ['You cannot breathe deeply and worry at the same time.', ''],
-  ['The mind is the master of the senses, and the breath is the master of the mind.', 'Hatha Yoga Pradipika'],
-  ["No matter what we eat or how much we exercise, none of it will matter unless we're breathing correctly.", 'James Nestor'],
-  ['As long as you are breathing, there is more right with you than wrong with you.', 'Jon Kabat-Zinn'],
-  ['Whenever you feel a rush of anger or anxiety, that is the perfect moment to breathe from your abdomen.', 'Shunmyo Masuno'],
-  ['Being aware of your breath forces you into the present moment.', 'Eckhart Tolle'],
-  ['A healthy mind has an easy breath.', ''],
-  ['Breathing is the missing pillar of health.', 'James Nestor'],
-  ['From time to time, take a breath and notice the silence between sounds.', 'Haemin Sunim'],
-  ['Breathing in, I know I am breathing in. Breathing out, I know I am breathing out.', 'Thich Nhat Hanh'],
-  ["Train the breath to work for you, rather than let it run amok with a 'mind' of its own.", 'Anu Lull'],
-  ['Smile, breathe and go slowly.', 'Thich Nhat Hanh'],
-  ['The most incredible thing about breathwork is that it truly allows you to become your own healer.', 'Eryn Johnson'],
-  ['The mind grows calm by breathing out slowly and resting in the pause.', 'Yoga Sutras of Patanjali'],
-  ['Through repetition we create a pathway back to deep rest.', 'Christabel, Breath Bliss Academy'],
-  ['Breath is the life of all beings.', 'Taittiriya Upanishad'],
-  ['Can you make your breath soft and supple, like a newborn child?', 'Lao Tzu'],
-  ['As long as breath remains in this body, so long is there life.', 'Kaushitaki Upanishad'],
-  ['Breathing in long, know that you breathe in long. Breathing out long, know that you breathe out long.', 'The Buddha'],
-  ['If I had to limit my advice on healthier living to just one tip, it would be simply to learn how to breathe correctly.', 'Dr Andrew Weil'],
-  ['Everything begins and ends with the breath.', 'Gabatte Basdeo'],
-  ['Sometimes the most important thing in a whole day is the rest we take between two deep breaths.', 'Etty Hillesum'],
+// ---------- a breath fact a day (home) and a tip of the day (after the practice). Leo 2026-12-21, 3rd round:
+// no source line on the card, and every fact also says how this practice helps. Numbers mostly from James Nestor's
+// "Breath" (2020) (research/nestor-breath/facts-50.md); credited once in About. No Dr Weil on screen (Leo).
+const FACTS = [ // Leo 2026-12-21: 8, in this order (tongue = 2nd) (a small course), checked by an independent reviewer; no sources, no prayers/mantras
+  'A habit sticks best at <b>the same time every day</b>, or tied to something you already do, like waking up or bedtime. You can also breathe whenever you need calm. Don’t push it: <b>a little every day beats a lot once</b>. Your leaves show it growing.',
+  'In the original 4-7-8, <b>the tip of your tongue rests on the ridge just behind your upper front teeth</b>, and it stays there the whole time. <b>Keep it there even on the breath out</b>, and let the air flow out around it.',
+  'When you’re stressed, your breath gets fast and shallow, and that keeps your body on alert. <b>Slow breathing tells it the opposite: you’re safe.</b> The light does the pacing, so you just follow it.',
+  'Most adults at rest take <b>12 to 20 breaths a minute</b>. At the normal pace, 4-7-8 slows you to <b>about 3</b>, and on Easy to about 6. The app keeps that rhythm for you, so you never have to watch a clock.',
+  '<b>Your heart slows a little on every breath out</b> and speeds up a little on the breath in. That’s why the breath out is the longest part: <b>a full 8 counts</b>. Let the light fall slowly, and don’t rush it.',
+  'A busy mind settles more easily with <b>one simple job</b>. In the hold, that job is counting, and <b>the app counts for you</b>. Just watch the numbers and let your worries wait.',
+  'Breathing in through your nose warms and filters the air, and carries <b>nitric oxide</b> from your sinuses into your lungs, which helps them take up oxygen. That’s why every breath in here goes <b>quietly through your nose</b>.',
+  'You can use 4-7-8 anywhere: in bed when sleep won’t come, before a hard conversation, on a plane. <b>No one needs to notice.</b> Once the rhythm feels familiar, <b>a few rounds are often enough</b> to settle you.',
 ];
-const qHTML = q => `<span class="mark">“</span>${q[0]}${q[1] ? `<cite>${q[1]}</cite>` : ''}`;
-const dayNo = () => Math.floor(new Date(today() + 'T12:00:00').getTime() / 864e5); // a new quote every day
+const TIPS = [
+  'In a moment of panic, a big deep breath often doesn’t help. Breathe slower and softer instead, with a long breath out, like the 8 here.',
+  'Nervous before a talk or a hard call? Don’t hold your breath and rush in. Do one minute of 4-7-8 first.',
+  'If 7 feels too long, count a little faster. Keep the 4-7-8 proportions; the speed is up to you.',
+  'Rest the tip of your tongue just behind your upper front teeth, and keep it there for the whole practice.',
+  'Same time every day makes it easier: in bed before sleep, or with your morning coffee.',
+  'Slow doesn’t mean big. Keep each breath light and quiet; you need less air than you think.',
+  'Shoulders creeping up? Let them drop a little on every breath out.',
+  'During the day, try to breathe through your nose, at rest and on walks.',
+  'One nostril blocked in bed? Turn onto the other side. The nostril farther from the pillow usually opens.',
+  'Hum any tune for a minute. Humming can raise nitric oxide in the nose about fifteen times.',
+  'Once you know the rhythm, close your eyes and follow the sound. The screen can rest too.',
+];
+const dayNo = () => Math.floor(new Date(today() + 'T12:00:00').getTime() / 864e5);
+const leafIco = '<svg viewBox="0 0 24 24"><path d="M6 19c0-8 5-13 13-13 0 8-5 13-13 13zM6 19l7-7"/></svg>';
 
-// ---------- anonymous counter (same byleo-stats worker as Sleep Switch, practice key "s478") ----------
+// ---------- anonymous counter: same byleo-stats worker, live key s478 ----------
+// all events count under s478 (moved live 2026-12-21)
 const STATS = 'https://byleo-stats.leo-daf.workers.dev/e';
-function ping(e, m, extra) {
+function ping(e, m, extra, p) {
   try {
     const a = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone ? 1 : 0;
-    const body = JSON.stringify(Object.assign({ e, p: 's478', m: Math.round((m || 0) * 10) / 10, f: Object.keys(st.days).length ? 0 : 1, a }, extra || {}));
+    const body = JSON.stringify(Object.assign({ e, p: p || 's478', m: Math.round((m || 0) * 10) / 10, f: Object.keys(st.days).length ? 0 : 1, a }, extra || {}));
     if (!(navigator.sendBeacon && navigator.sendBeacon(STATS, new Blob([body], { type: 'text/plain' })))) fetch(STATS, { method: 'POST', body, keepalive: true, mode: 'no-cors' }).catch(() => {});
   } catch (e) {}
 }
+const statKey = () => 's478'; // live counter key (byleo-stats allow-list)
 
-// ---------- stars ----------
-(() => { const sk = document.getElementById('sky'); const r = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-  sk.innerHTML = Array.from({ length: 70 }, (_, i) => `<circle cx="${(r(i) * 400).toFixed(1)}" cy="${(r(i + 99) * 860).toFixed(1)}" r="${(0.4 + r(i + 7) * 1.1).toFixed(2)}" fill="#fff" opacity="${(0.15 + r(i + 3) * 0.45).toFixed(2)}"/>`).join(''); })();
+// ---------- settings: duration (as live) + ambience (Leo 2026-12-21: With rain · Breath only · No sound, just light) ----------
+const pref = (k, d) => { try { const v = localStorage.getItem('s478n.' + k); return v == null ? d : v; } catch (e) { return d; } };
+const setPref = (k, v) => { try { localStorage.setItem('s478n.' + k, v); } catch (e) {} };
+// Leo 2026-12-21: durations are TIME. Easy keeps the same time (more, faster rounds), so the effect stays.
+const DURS = [1, 2, 3, 4, 5].map((m, i) => ({ s: m * 60, l: m + (m === 1 ? ' minute' : ' minutes'), t: m + ' min', d: ['quick reset, any time', 'recommended for a start', 'build up to it', 'a deeper practice', 'once it feels comfortable'][i] })); // Leo 2026-12-21: plain minutes; the last round always finishes
+const dur = () => DURS[+pref('dur', 1)] || DURS[1];
+// Easy = the same 4-7-8, every count twice as fast (Leo 2026-12-21: many find the normal pace too hard)
+const pace = () => pref('pace', 'normal') === 'easy' ? 'easy' : 'normal', K = () => pace() === 'easy' ? 0.5 : 1;
+const durRounds = d => Math.max(1, Math.ceil(d.s / (19 * K()) - 0.15)); // whole rounds, about the chosen time
+const fmtMin = sec => { if (sec < 55) return Math.round(sec / 5) * 5 + ' sec'; const q = Math.round(sec / 15) / 4, w = Math.floor(q), f = q - w; return (w || '') + (f ? ['', '¼', '½', '¾'][f * 4] : '') + ' min'; };
+const durTime = d => d.t;
+function setPace(v) { setPref('pace', v); render(); }
+function easyLabel() { document.getElementById('easySw').innerHTML = pace() === 'easy' ? 'Easy mode, faster counting <b>Normal</b>' : 'Too hard? <b>Easy mode</b>'; } // minimal (Leo 2026-12-21)
+function togglePaceRun() { // switch in the middle of the practice, without losing your place
+  const nv = pace() === 'easy' ? 'normal' : 'easy', nk = nv === 'easy' ? 0.5 : 1; setPref('pace', nv);
+  if (run && !run.done && !run.paused) {
+    const now = performance.now(), total = dur().s, el = Math.max(0, (now - run.t0) / 1000), Tc = el / run.K; // seconds done, counts done
+    if (now >= run.readyEnd) run.t0 = now - Tc * nk * 1000; // stay at the same place in the breath
+    run.K = nk; run.rounds = Math.max(Math.ceil(Tc / R + 1e-6), Math.round(Tc / R + Math.max(0, total - el) / (nk * R))); // the total time stays the same
+    document.getElementById('rounds').innerHTML = run.rounds <= 16 ? '<i></i>'.repeat(run.rounds) : ''; document.getElementById('rounds').style.gap = run.rounds > 8 ? '6px' : '8px';
+  }
+  easyLabel(); render();
+}
+// Leo 2026-12-21, 3rd round: 4 sound options; the picture is always the leaves in the rain
+const AMBS = { both: ['Breath and rain', 'Rain + breath', 'the breath over the rain, quiet on the hold'], rain: ['Only rain', 'Rain', 'the rain goes quiet while you hold'], breath: ['Only breath', 'Breath', 'just the sound of the breath'], silent: ['No sound, just light', 'Silent', 'follow the light in silence'] };
+const amb = () => AMBS[pref('amb2', 'both')] ? pref('amb2', 'both') : 'both';
+const hasRain = a => a === 'both' || a === 'rain';
 
-// ---------- the 4-7-8 path (as in the 044 reel): rise 4 s, flat 7 s, fall 8 s; the dot stays in the middle, the path scrolls ----------
-const R = 19, PH = [{ at: 0, s: 4, w: 'Breathe in', h: 'quietly through your nose' }, { at: 4, s: 7, w: 'Hold', h: 'lips closed, no strain' }, { at: 11, s: 8, w: 'Breathe out', h: 'slowly through your mouth' }];
+// ---------- the 4-7-8 path, as in the live app ----------
+const R = 19, PH = [{ at: 0, s: 4, w: 'Breathe in', h: 'quietly through your nose' }, { at: 4, s: 7, w: 'Hold', h: 'lips closed, no strain' }, { at: 11, s: 8, w: 'Breathe out', h: 'through your mouth, or your nose if easier' }];
 function pathY(tau, hi, lo, rounds) {
   if (tau < 0 || (rounds && tau >= rounds * R)) return lo;
-  const p = tau % R;
-  const e = x => 0.5 - 0.5 * Math.cos(Math.PI * x); // eased, so the line flows like a wave (Leo 2026-12-16, as in the Fibonacci reel)
+  const p = tau % R, e = x => 0.5 - 0.5 * Math.cos(Math.PI * x);
   return p < 4 ? lo + (hi - lo) * e(p / 4) : p < 11 ? hi : hi + (lo - hi) * e((p - 11) / 8);
 }
 function pathD(T, cx, speed, hi, lo, a, b, rounds) {
-  const pts = [], step = 0.25; // sample the curve every quarter second
+  const pts = [], step = 0.25;
   for (let tau = a; tau < b; tau += step) pts.push([cx + (tau - T) * speed, pathY(tau, hi, lo, rounds)]);
   pts.push([cx + (b - T) * speed, pathY(b, hi, lo, rounds)]);
   return 'M ' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L ');
 }
 function drawPath(svg, T, o) {
-  const span = 200 / o.speed + 1, hid = 'halo-' + svg.id; // one gradient id per svg: a hidden svg's gradient doesn't paint
+  const span = (o.cx || 200) / o.speed + 1, hid = 'halo-' + svg.id, cx = o.cx || 200, r = o.r || 9;
   svg.innerHTML = `<defs><radialGradient id="${hid}"><stop offset="0" stop-color="#C9D6F2" stop-opacity=".55"/><stop offset="1" stop-color="#C9D6F2" stop-opacity="0"/></radialGradient></defs>` +
-    `<path d="${pathD(T, 200, o.speed, o.hi, o.lo, T - span, T + span, o.rounds)}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.6" stroke-linejoin="round"/>` +
-    `<path d="${pathD(T, 200, o.speed, o.hi, o.lo, Math.max(T - span, o.from ?? -1e9), T, o.rounds)}" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>` +
-    `<circle cx="200" cy="${pathY(T, o.hi, o.lo, o.rounds).toFixed(1)}" r="44" fill="url(#${hid})"/><circle cx="200" cy="${pathY(T, o.hi, o.lo, o.rounds).toFixed(1)}" r="9" fill="#F7E3B0"/>`;
+    `<path d="${pathD(T, cx, o.speed, o.hi, o.lo, T - span, T + span, o.rounds)}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="${o.w1 || 1.6}" stroke-linejoin="round"/>` +
+    `<path d="${pathD(T, cx, o.speed, o.hi, o.lo, Math.max(T - span, o.from ?? -1e9), T, o.rounds)}" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="${o.w2 || 2.4}" stroke-linejoin="round" stroke-linecap="round"/>` +
+    `<circle cx="${cx}" cy="${pathY(T, o.hi, o.lo, o.rounds).toFixed(1)}" r="${r * 4.9}" fill="url(#${hid})"/><circle cx="${cx}" cy="${pathY(T, o.hi, o.lo, o.rounds).toFixed(1)}" r="${r}" fill="#F7E3B0"/>`;
 }
 function phaseAt(t) { const i = t < 4 ? 0 : t < 11 ? 1 : 2, ph = PH[i], left = ph.at + ph.s - t; return { i, ph, n: left > Math.floor(ph.s) ? Math.floor(ph.s) : Math.max(1, Math.ceil(left - 1e-6)) }; }
-
-// hero preview loops forever on the home screen
-const hero = document.getElementById('heroSvg'), heroLbl = document.getElementById('heroLbl');
-let heroT0 = performance.now(), lastHeroLbl = '';
+const hero = document.getElementById('heroSvg'), miniWave = document.getElementById('miniWave');
+let heroT0 = performance.now();
 function heroTick(now) {
   if (document.getElementById('home').classList.contains('on')) {
-    const T = (now - heroT0) / 1000 / paceF() % (R * 100);
-    drawPath(hero, T, { speed: 16, hi: 40, lo: 140 });
-    const { ph, n } = phaseAt(T % R), l = `<b>${ph.w}</b> · ${n}`;
-    if (heroLbl && l !== lastHeroLbl) { heroLbl.innerHTML = l; lastHeroLbl = l; }
+    drawPath(hero, (now - heroT0) / 1000 % (R * 100), { speed: 16, hi: 6, lo: 44, r: 5 }); // taller wave so in-hold-out reads (Leo 2026-12-21)
+    if (perksIn) { miniMind(now); miniHeart(now); }
+    if (perksIn) drawPath(miniWave, (now - heroT0) / 500 % (R * 100), { cx: 70, speed: 5, hi: 7, lo: 31, r: 4, w1: 1.3, w2: 1.8 });
   }
   requestAnimationFrame(heroTick);
 }
+let perksIn = false;
+const mmEl = document.getElementById('miniMind'), mhEl = document.getElementById('miniHeart'), mpEl = document.getElementById('miniPulse');
+const ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2, mixC = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - k) + parseInt(b.substr(i, 2), 16) * k).toString(16).padStart(2, '0')).join('');
+function miniMind(now) { // 8 s: nervous red zigzag (1.8 s) → stretches into a slow blue wave (2.6 s) → rests → fades and starts again
+  const t = (now / 1000) % 8, k = ease(Math.min(1, Math.max(0, (t - 1.8) / 2.6))), n = 34;
+  let d = '';
+  for (let i = 0; i <= n; i++) {
+    const x = 4 + 132 * i / n, edge = Math.sin(Math.PI * i / n);
+    const jag = (i % 2 ? -1 : 1) * (9 + 3 * Math.sin(i * 2.3 + now / 90)) * edge;
+    const smo = -10 * Math.sin(2 * Math.PI * (x - 4) / 132 * (1 + (1 - k) * 2)) * edge;
+    d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (18 + jag * (1 - k) + smo * k).toFixed(1);
+  }
+  mmEl.setAttribute('d', d); mmEl.setAttribute('stroke', mixC('DA6A50', '92B5E5', k));
+  mmEl.setAttribute('stroke-linejoin', k > .6 ? 'round' : 'miter'); mmEl.style.opacity = t > 7.4 ? (8 - t) / .6 : t < .3 ? t / .3 : 1;
+}
+const HB = (() => { const b = []; let t = 0; while (t < 10) { b.push(t); t += .42 + .9 * Math.min(1, t / 8); } return b; })(); // beats spread out: fast → slow
+function miniHeart(now) { // 10 s: heartbeat slows down; the trace to the right shows each beat drifting away
+  const t = (now / 1000) % 10, sp = 26; let last = 0, d = 'M36 18';
+  const past = HB.filter(b => b <= t); last = past.length ? past[past.length - 1] : 0;
+  const xs = past.map(b => 36 + (t - b) * sp).filter(x => x < 140).sort((a, b) => a - b);
+  let cx = 36; for (const x of xs) { if (x - 4 > cx) d += ' L' + (x - 4).toFixed(1) + ' 18'; d += ` L${(x - 2).toFixed(1)} 9 L${x.toFixed(1)} 26 L${(x + 2).toFixed(1)} 18`; cx = x + 2; }
+  d += ' L136 18'; mpEl.setAttribute('d', d);
+  const a = t - last; mhEl.style.transform = `scale(${1 + .2 * Math.max(0, 1 - a / .22) * Math.min(1, a / .05)})`;
+}
+(() => { const p = document.getElementById('perks'), on = () => { perksIn = true; p.classList.add('in'); };
+  if (!('IntersectionObserver' in window)) return on();
+  const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); on(); } }, { rootMargin: '0px 0px -10% 0px' }); o.observe(p); })();
+(() => { const p = document.getElementById('perks'), d = document.querySelectorAll('#pdots i'); p.addEventListener('scroll', () => { const w = p.firstElementChild.offsetWidth + 10, k = Math.round(p.scrollLeft / w); d.forEach((x, i) => x.classList.toggle('on', i === Math.min(3, k))); }, { passive: true }); })();
+drawPath(miniWave, 2, { cx: 70, speed: 5, hi: 7, lo: 31, r: 4, w1: 1.3, w2: 1.8 });
 requestAnimationFrame(heroTick);
 
+// ---------- rain video: a 4-second clip looped by two <video>s that crossfade for 1 s (the camera is still, so the seam hides) ----------
+function RainLoop(box) {
+  const X = 1.0, vs = [0, 1].map(i => { const v = document.createElement('video'); v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'auto'; v.poster = 'rain/rain-poster.jpg'; v.src = 'rain/rain.mp4';
+    v.style.opacity = i ? 0 : 1; v.style.zIndex = i ? 1 : 0; box.appendChild(v); return v; });
+  let cur = 0, on = false, raf = 0;
+  function step() {
+    if (!on) return;
+    const a = vs[cur], b = vs[1 - cur], d = a.duration || 4;
+    if (b.paused && a.currentTime >= d - X - 0.08) { b.currentTime = 0; b.style.zIndex = 1; a.style.zIndex = 0; b.play().catch(() => {}); b._t0 = performance.now(); }
+    if (!b.paused) {
+      const k = Math.min(1, (performance.now() - b._t0) / 1000 / X); b.style.opacity = k.toFixed(3);
+      if (k >= 1) { a.pause(); a.style.opacity = 0; cur = 1 - cur; }
+    }
+    raf = requestAnimationFrame(step);
+  }
+  return {
+    play() { if (on) return; on = true; const a = vs[cur]; a.style.opacity = 1; a.play().catch(() => {}); raf = requestAnimationFrame(step); },
+    stop() { on = false; cancelAnimationFrame(raf); vs.forEach(v => v.pause()); },
+  };
+}
+const cardRain = RainLoop(document.getElementById('cardRain')), bgRain = RainLoop(document.getElementById('rainBg'));
+
 // ---------- sound: made in code (the Sleep Switch breath), never goes silent (v23 rules) ----------
-let ac = null, noiseBuf = null, master = null, acDirty = false, soundOn = (() => { try { return localStorage.getItem('s478.snd') !== '0'; } catch (e) { return true; } })();
+let ac = null, noiseBuf = null, master = null, acDirty = false, soundOn = (() => { try { return localStorage.getItem('s478n.snd') !== '0'; } catch (e) { return true; } })();
 addEventListener('pageshow', e => { if (e.persisted) acDirty = true; });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') acDirty = true; });
+// #8: the AudioContext is made inside the tap itself (Start, rating circle, Skip, Continue), never later from a timer
 function audioInit(fresh) {
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
-  if (ac && (fresh || acDirty || ac.state === 'closed')) { const old = ac; ac = null; try { old.close().catch(() => {}); } catch (e) {} }
+  if (ac && (fresh || acDirty || ac.state === 'closed')) { const old = ac; ac = null; rainNode = null; try { old.close().catch(() => {}); } catch (e) {} }
   if (ac) return; acDirty = false; const c = ac = new (window.AudioContext || window.webkitAudioContext)();
   c.resume().catch(() => {});
   try { const b = c.createBuffer(1, 1, 22050), s0 = c.createBufferSource(); s0.buffer = b; s0.connect(c.destination); s0.start(0); } catch (e) {}
-  master = c.createGain(); master.gain.value = 0.9; master.connect(c.destination);
+  master = c.createGain(); master.gain.value = soundOn ? 0.9 : 0; master.connect(c.destination);
   noiseBuf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = noiseBuf.getChannelData(0); let s = 12345;
   for (let i = 0; i < d.length; i++) { s = (s * 16807) % 2147483647; d[i] = (s / 2147483647) * 2 - 1; }
+  rainBufFor(c); // decode the rain now, during the 3-s Get ready
 }
-document.addEventListener('pointerdown', () => { if (ac && (acDirty || ac.state !== 'running')) audioInit(true); }, true);
+document.addEventListener('pointerdown', () => { if (ac && (acDirty || ac.state !== 'running') && !(run && run.paused)) { audioInit(true); if (run && !run.done && hasRain(run.amb)) rainStart(0.5); } }, true);
+const audible = () => run && run.amb !== 'silent';
 function breathSound(k, dur) {
   if (ac && ac.state !== 'running') ac.resume().catch(() => {});
-  if (!ac || !soundOn || pref('bowls', '1') === 'off' || k === 1) return;
+  if (!ac || k === 1 || !audible() || run.amb === 'rain') return;
   const mouth = k === 2, t0 = ac.currentTime, src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
   const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = mouth ? 0.7 : 1.1;
   const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t0); const peak = mouth ? 0.32 : 0.22;
@@ -648,82 +1047,8 @@ function breathSound(k, dur) {
   else { bp.frequency.setValueAtTime(750, t0); bp.frequency.linearRampToValueAtTime(420, t0 + dur); g.gain.linearRampToValueAtTime(peak, t0 + 0.6); g.gain.linearRampToValueAtTime(peak * 0.55, t0 + dur * 0.7); g.gain.linearRampToValueAtTime(0.0001, t0 + dur); }
   src.connect(bp); bp.connect(g); g.connect(master); src.start(t0); src.stop(t0 + dur + 0.1);
 }
-function toggleSound() { soundOn = !soundOn; try { localStorage.setItem('s478.snd', soundOn ? '1' : '0'); } catch (e) {} document.getElementById('sndBtn').textContent = soundOn ? 'Sound on' : 'Sound off'; }
-
-
-// ---------- the 7-day constellation: one star per day in a row; a missed day starts a new sky ----------
-const STARS = [[40, 84], [82, 56], [124, 70], [160, 34], [204, 48], [236, 88], [270, 60]];
-function skySVG(k, opt = {}) {
-  const g = '<defs><radialGradient id="sg' + (opt.id || '') + '"><stop offset="0" stop-color="#F7E3B0" stop-opacity=".55"/><stop offset="1" stop-color="#F7E3B0" stop-opacity="0"/></radialGradient></defs>';
-  const lines = STARS.slice(1, k).map((p, j) => { const a = STARS[j]; return `<line class="${opt.newStar && j + 1 === k - 1 ? 'line-new' : ''}" x1="${a[0]}" y1="${a[1]}" x2="${p[0]}" y2="${p[1]}" stroke="#C8DCFA" stroke-opacity=".5" stroke-width="1.2"/>`; }).join('');
-  const stars = STARS.map((p, i) => {
-    if (i < k) return `<g class="${opt.newStar && i === k - 1 ? 'new' : ''}"><circle cx="${p[0]}" cy="${p[1]}" r="15" fill="url(#sg${opt.id || ''})"/><circle cx="${p[0]}" cy="${p[1]}" r="${i === k - 1 ? 4.6 : 3.6}" fill="#F7E3B0"/></g>`;
-    if (i === k && opt.next) return `<circle class="next" cx="${p[0]}" cy="${p[1]}" r="6" fill="none" stroke="#F7E3B0" stroke-width="1"/><circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="rgba(244,241,236,.35)"/>`;
-    return `<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="rgba(244,241,236,.18)"/>`;
-  }).join('');
-  const label = k >= 7 ? '<text x="150" y="116" text-anchor="middle" font-size="10.5" letter-spacing="2.5" fill="#CFE0FA">THE CALM ONE</text>' : '';
-  return g + lines + stars + label;
-}
-// ---------- screens ----------
-function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); scrollTo(0, 0); }
-function home() { render(); show('home'); }
-function render() {
-  const run = streak(), doneToday = !!st.days[today()], n = run.length;
-  const last = lastDone(), broken = last && !n && !st.complete;
-  document.getElementById('track').innerHTML = skySVG(Math.min(n, 7), { id: 'h', next: !doneToday && n < 7 });
-  let note;
-  if (st.complete && n >= 7) note = '<b>7 days. Your sky is complete.</b> Keep going as long as you like.';
-  else if (broken) note = 'A new sky begins today, with <b>star 1</b>.';
-  else if (!n) note = 'One star a day. <b>7 days in a row</b> make your constellation.';
-  else if (streak.cloud && streak.cloud >= addDays(today(), -1) && !doneToday) note = `Yesterday was a cloudy night. Your sky is still here, and today lights <b>star ${n + 1}</b>.`;
-  else if (doneToday) note = `<b>Star ${n} is lit.</b> ${n < 7 ? `Come back tomorrow for star ${n + 1}.` : ''}`;
-  else note = `Today lights <b>star ${n + 1} of 7</b>.`;
-  if (!(st.complete && n >= 7)) note += `<span class="resetnote">${streak.cloud ? 'You\'ve used your cloudy night. If you miss another day, the sky starts again.' : 'Miss a day? One cloudy night is fine. After a second one, the sky starts again.'}</span>`; // Leo 2026-12-16: say it up front
-  document.getElementById('trackNote').innerHTML = note;
-  const firstDay = st.firstOpen === today(); // Leo 2026-12-16: the day the app is first opened always shows the Weil quote from the pin
-  document.getElementById('homeQuote').innerHTML = qHTML(firstDay ? QUOTES[0] : QUOTES[dayNo() % QUOTES.length]);
-  document.getElementById('tTime').textContent = dur().l;
-  renderInstall();
-  document.getElementById('cardMeta').textContent = 'in 4 · hold 7 · out 8'; // no duration on the card: it lives in the Duration tile (Leo 2026-12-16)
-  const hr = new Date().getHours(); document.getElementById('hello').textContent = hr >= 17 || hr < 4 ? 'Good evening' : hr < 12 ? 'Good morning' : 'Good afternoon';
-  const now = new Date(Date.now() - 4 * 3600e3), dow = now.getDay();
-  document.getElementById('days').innerHTML = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((x, i) => { const d = new Date(now); d.setDate(now.getDate() - dow + i); return `<span class="${i === dow ? 'on' : ''} ${st.days[dayKey(d)] ? 'done' : ''}">${x}</span>`; }).join('');
-  document.getElementById('tSound').textContent = { '1': 'Breath + bowls', '0': 'Breath only', off: 'Silent' }[pref('bowls', '1')] || 'Breath + bowls';
-}
-const calmChart = cal => `<div class="chart"><div class="ax"><span>very calm</span><span>tense</span></div><div><div class="plot"><div class="calm">${bars(cal)}</div></div><div class="calmlbl"><span>day 1</span><span>day 7</span></div></div></div>`;
-// calm colours (Leo 2026-12-17, as on the landing): tense = red, through warm yellow, very calm = blue
-const CALMC = v => { const R = [217, 101, 79], Y = [242, 199, 107], B = [143, 180, 232], t = Math.max(0, Math.min(1, (v - 1) / 9)), [a, b, u] = t < .5 ? [R, Y, t * 2] : [Y, B, (t - .5) * 2]; return 'rgb(' + a.map((x, i) => Math.round(x + (b[i] - x) * u)).join(',') + ')'; };
-const bars = calm => Array.from({ length: 7 }, (_, i) => calm[i] ? `<div style="height:${calm[i] * 10}%;--c:${CALMC(calm[i])}"></div>` : '<div class="empty"></div>').join('');
-
-// ---------- settings: duration + sound (as in Sleep Switch) ----------
-const DURS = [{ r: 3, l: '1 minute', s: 'quick reset' }, { r: 4, l: '4 rounds', s: '1¼ min', rec: 'recommended' }, { r: 8, l: '8 rounds', s: '2½ min' }, { r: 16, l: '5 minutes', s: '' },
-  { r: 32, l: '10 minutes', s: '', own: 1 }, { r: 47, l: '15 minutes', s: '', own: 1 }, { r: 63, l: '20 minutes', s: '', own: 1 }, { r: 95, l: '30 minutes', s: '', own: 1 }, { r: 189, l: '1 hour', s: '', own: 1 }];
-try { const _d = +localStorage.getItem('s478.dur'); if (_d > 3) localStorage.setItem('s478.dur', '3'); } catch (e) {} // longer times retired 2026-12-17 -> 5 minutes
-const pref = (k, d) => { try { const v = localStorage.getItem('s478.' + k); return v == null ? d : v; } catch (e) { return d; } };
-const setPref = (k, v) => { try { localStorage.setItem('s478.' + k, v); } catch (e) {} };
-const PACE = 0.7; // Faster count = the same 4-7-8 pattern at 0.7 of the time, as in Sleep Switch
-const paceF = () => 1; // Leo 2026-12-16: no Normal/Faster switch on Home; every practice starts at the normal count, Faster is offered inside the practice for that one session
-const BYMIN = [0, 3, 4, 5, 6, 7, 8]; // durations given in minutes: more rounds at the faster count
-const dur = () => { const i = +pref('dur', 1), d = DURS[i] || DURS[1], f = paceF(); if (f === 1) return d; const r = BYMIN.includes(i) ? Math.round(d.r / f) : d.r; return Object.assign({}, d, { r, s: i === 1 ? '1 min' : i === 2 ? '1¾ min' : d.s }); };
-const withBowls = () => pref('bowls', '1') === '1';
-function openAbout() { document.getElementById('about').classList.add('on'); }
-function openInfo() { document.getElementById('info').classList.add('on'); }
-function closeSheets() { document.querySelectorAll('.sheet').forEach(x => x.classList.remove('on')); }
-function openPick(kind) {
-  const L = document.getElementById('pickList');
-  if (kind === 'time') {
-    document.getElementById('pickCap').textContent = 'Duration';
-    const row = (d, i) => `<button class="opt${(DURS[+pref('dur', 1)] ? +pref('dur', 1) : 1) === i ? ' sel' : ''}" onclick="setPref('dur',${i});closeSheets();render()"><span>${d.l} <small>${paceF() !== 1 && i === 1 ? '1 min' : paceF() !== 1 && i === 2 ? '1¾ min' : d.s}</small></span>${d.rec ? '<small class="rec">' + d.rec + '</small>' : ''}</button>`;
-    // Leo 2026-12-17: 5 minutes is the most we offer; no longer times, just a quiet note
-    L.innerHTML = DURS.map((d, i) => d.own ? '' : row(d, i)).join('') + '<p class="isafe">You don\u2019t need more than this. In brain studies, change came from full, focused attention, not from long repetition (Merzenich, 1993).</p>';
-  } else {
-    document.getElementById('pickCap').textContent = 'Sound';
-    L.innerHTML = [['1', 'Breath + bowls', 'a soft singing bowl every two rounds'], ['0', 'Breath only', 'just the sound of the breath'], ['off', 'Silent', 'no sound, follow the light']].map(([v, l, d]) => `<button class="opt${pref('bowls', '1') === v ? ' sel' : ''}" onclick="setPref('bowls','${v}');closeSheets();render()"><span>${l}<br><small style="text-transform:none;letter-spacing:0;font-size:12.5px">${d}</small></span></button>`).join('');
-  }
-  document.getElementById('pick').classList.add('on');
-}
 function bowl(f0) {
-  if (!ac || !soundOn || !withBowls()) return;
+  if (!ac || !audible()) return;
   const t0 = ac.currentTime;
   [[1, 0.06, 9], [2.76, 0.018, 5], [5.04, 0.005, 3]].forEach(([r, a, tau]) => {
     for (const det of [0, 0.7 / r]) {
@@ -733,7 +1058,148 @@ function bowl(f0) {
     }
   });
 }
-// "Hi, I'm Leo" line under the title, as in Sleep Switch: shown on the first visits, then on a tap on the photo
+function toggleSound() {
+  soundOn = !soundOn; try { localStorage.setItem('s478n.snd', soundOn ? '1' : '0'); } catch (e) {}
+  if (ac && master) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(soundOn ? 0.9 : 0.0001, t + 0.4); }
+  document.getElementById('sndBtn').textContent = soundOn ? 'Sound on' : 'Sound off';
+}
+
+// ---------- rain sound that guides the breath ----------
+// Leo 2026-12-21 (2nd round): the rain is the normal full rain on the breath in and the breath out.
+// On the hold it fades away to 5% of the normal rain, like the silence of the hold; it comes back as you breathe out.
+const RAIN = { full: 0.62, hold: 0.05 };
+let rainArr = null, rainBuf = null, rainBufCtx = null, rainNode = null, rainGain = null, rainWant = 0;
+fetch('rain/rain.mp3').then(r => r.arrayBuffer()).then(b => { rainArr = b; if (ac) rainBufFor(ac); }).catch(() => {});
+function rainBufFor(c) {
+  if (!rainArr || rainBufCtx === c) return;
+  rainBufCtx = c;
+  const p = c.decodeAudioData(rainArr.slice(0), b => { if (c === ac) { rainBuf = seamless(c, b); if (rainWant && !rainNode) rainStart(rainWant); } }, () => {});
+  if (p && p.catch) p.catch(() => {});
+}
+// a gapless loop whatever the codec adds: cut the ends, then blend the last 3 s into the first 3 s (equal power)
+function seamless(c, b) {
+  const sr = b.sampleRate, trim = Math.round(0.15 * sr), X = Math.round(3 * sr), L = b.length - 2 * trim - X;
+  const out = c.createBuffer(b.numberOfChannels, L, sr);
+  for (let ch = 0; ch < b.numberOfChannels; ch++) {
+    const s = b.getChannelData(ch), o = out.getChannelData(ch);
+    for (let i = 0; i < L; i++) o[i] = s[trim + i];
+    for (let i = 0; i < X; i++) { const k = i / X; o[i] = s[trim + i] * Math.sin(k * Math.PI / 2) + s[trim + L + i] * Math.cos(k * Math.PI / 2); }
+  }
+  return out;
+}
+function rainStart(level) { // starts the loop (if decoded) and fades it in to `level` over 3 s
+  rainWant = level;
+  if (!ac || !rainBuf || rainNode) return;
+  const t = ac.currentTime; rainGain = ac.createGain(); rainGain.gain.setValueAtTime(0.0001, t); rainGain.gain.linearRampToValueAtTime(level * RAIN.full, t + 3);
+  rainNode = ac.createBufferSource(); rainNode.buffer = rainBuf; rainNode.loop = true; rainNode.connect(rainGain); rainGain.connect(master);
+  rainNode.start(t, (Date.now() / 1000) % (rainBuf.duration - 1)); // start somewhere in the minute, so it doesn't always sound the same
+}
+function rainTo(level, secs, curve) { // smooth ramp from wherever the gain is now: no clicks
+  rainWant = level;
+  if (!ac || !rainGain) return;
+  const g = rainGain.gain, t = ac.currentTime, v = Math.max(0.0001, level * RAIN.full);
+  if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t); else { const v0 = g.value; g.cancelScheduledValues(t); g.setValueAtTime(v0, t); }
+  if (curve === 'exp') g.exponentialRampToValueAtTime(v, t + secs); else g.linearRampToValueAtTime(v, t + secs);
+}
+function rainStop(secs) {
+  rainWant = 0; if (!rainNode || !ac) return;
+  const n = rainNode; rainTo(0, secs || 0.3); try { n.stop(ac.currentTime + (secs || 0.3) + 0.05); } catch (e) {}
+  rainNode = null; rainGain = null;
+}
+function rainForPhase(i, dur) { // at the start of each breath phase (dur = real seconds of the phase)
+  if (i === 1) rainTo(RAIN.hold, dur * 0.8, 'exp'); // hold: the rain fades away to 5%, evenly to the ear
+  else rainTo(1, Math.min(1.5, dur));               // in and out: the normal rain (comes back in 1.5 s after the hold)
+}
+
+// ---------- screens ----------
+const lessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(id) {
+  document.body.classList.toggle('ondone', id === 'done' || id === 'home'); // home (new and returning) and done share the leaves background (Leo 2026-12-21)
+  document.getElementById('tabs').style.display = id === 'home' || id === 'done' ? '' : 'none';
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); scrollTo(0, 0);
+  if (id === 'home' && !lessMotion) cardRain.play(); else cardRain.stop();
+}
+function home() { widOpen = 0; render(); show('home'); } // 'What this app does for you' folds again on every return home (Leo 2026-12-21)
+function render() {
+  document.getElementById('tTime').textContent = dur().t;
+  document.getElementById('startBtn').textContent = 'Start · ' + durTime(dur());
+  const total = doneDays().length, doneToday = !!st.days[today()], returning = total > 0, hr0 = new Date().getHours();
+  const night = (hr0 >= 23 || hr0 < 5) && !nightOff;
+  document.body.classList.toggle('night', night);
+  document.getElementById('intro').style.display = returning ? 'none' : '';
+  document.body.classList.toggle('ret', returning); // returning: bigger practice card (Leo 2026-12-21)
+  requestAnimationFrame(() => { fitSlide(); placeWave(); requestAnimationFrame(placeWave); });
+  document.getElementById('safeLine').style.display = returning ? 'none' : '';
+  document.querySelector('.wid').classList.toggle('fold', returning && !widOpen);
+  document.getElementById('whyBtn').style.display = returning && !widOpen ? '' : 'none';
+  document.getElementById('widClose').style.display = returning && widOpen ? '' : 'none'; // fold it back (Leo 2026-12-21)
+  const back = document.getElementById('back');
+  if (returning) {
+    const fullWait = !doneToday && total % 7 === 0, k = doneToday ? ((total - 1) % 7) + 1 : fullWait ? 7 : total % 7, wait = doneToday || fullWait ? -1 : k, branches = Math.floor(total / 7); // a full branch on screen counts too (Leo 2026-12-21: day 28 = 1 tree)
+    const cal = doneDays().slice(-7).map(x => st.days[x].calm).filter(Boolean), avg = cal.length >= 3 ? cal.reduce((a, b) => a + b, 0) / cal.length : 0;
+    back.innerHTML = `<svg class="branch" viewBox="0 0 300 110" aria-label="Your leaves">${leafSVG(k, -1, wait)}</svg>` +
+      branchRow(branches) +
+      `<p class="bt">${doneToday ? '<b>Today’s leaf is here.</b> See you tomorrow.<span class="bt2">You can still breathe again today, any time and as often as you like. It won’t grow another leaf, but every round helps.</span>' : fullWait ? `<b>Day ${total + 1}</b> · your branch is full. Today a new one begins.` : `<b>Day ${total + 1}</b> · today’s leaf is waiting.`}</p>` +
+      (avg ? `<p class="proof">After breathing, you feel <b>${Math.round(avg)} out of 10 calm</b> on average.</p>` : '') +
+      (standalone ? '' : `<button class="keepbar" onclick="openKeep()">Keep your leaves: add to Home Screen ›</button>`);
+    back.style.display = '';
+  } else back.style.display = 'none';
+  document.getElementById('tAmb').textContent = AMBS[amb()][1];
+  document.getElementById('slide').classList.add('rain');
+  const hr = hr0; document.getElementById('hello').textContent = night ? 'Can’t sleep? Let’s breathe.' : returning ? 'Welcome back' : hr >= 17 || hr < 4 ? 'Good evening' : hr < 12 ? 'Good morning' : 'Good afternoon';
+  const now = new Date(Date.now() - 4 * 3600e3), dow = now.getDay();
+  document.getElementById('days').innerHTML = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((x, i) => { const d = new Date(now); d.setDate(now.getDate() - dow + i); return `<span class="${i === dow ? 'on' : ''} ${st.days[dayKey(d)] ? 'done' : ''}">${x}</span>`; }).join('');
+}
+let nightOff = 0, widOpen = 0;
+document.querySelectorAll('.sheet').forEach(sh => { sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); const b = document.createElement('button'); b.className = 'sx'; b.setAttribute('aria-label', 'Close'); b.textContent = '×'; b.onclick = closeSheets; sh.appendChild(b); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
+// returning visitors: grow the practice card into the free space above the tab bar, never pushing Start under it
+function fitSlide() {
+  const sl = document.getElementById('slide'); sl.style.height = '';
+  if (!document.body.classList.contains('ret') || !document.getElementById('home').classList.contains('on')) return;
+  const base = sl.getBoundingClientRect().height, wb = document.getElementById('whyBtn'), last = wb.offsetParent ? wb : document.getElementById('startBtn');
+  const free = document.getElementById('tabs').getBoundingClientRect().top - 12 - (last.getBoundingClientRect().bottom + window.scrollY); // tab bar is fixed; measure content from the page top
+  sl.style.height = Math.round(Math.max(base, 168, Math.min(260, base + free))) + 'px';
+}
+addEventListener('resize', () => requestAnimationFrame(fitSlide));
+// keep the hero wave above the "Fully guided" label on any card height / phone width (Leo's iPhone 2026-12-21)
+function placeWave() { // wave sits in the middle between the card's top edge and "Fully guided" (Leo's iPhone 2026-12-21)
+  const sl = document.getElementById('slide'), cap = sl.querySelector('.cap');
+  if (!sl.offsetParent) return;
+  const ps = hero.querySelectorAll('path,circle'); if (!ps.length) return;
+  let top = 1e9, bottom = -1e9;
+  ps.forEach(p => { if ((p.getAttribute('fill') || '').startsWith('url')) return; const r = p.getBoundingClientRect(); if (r.height || r.width) { top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); } });
+  const card = sl.getBoundingClientRect(), room = cap.getBoundingClientRect().top - card.top, waveH = bottom - top, need = waveH + 36;
+  if (room < need - 1) { sl.style.height = Math.round(card.height + need - room) + 'px'; return; } // make room first, centre on the next pass
+  const cur = parseFloat((hero.style.transform.match(/-?[\d.]+/) || [0])[0]), shift = card.top + room / 2 - (top + bottom) / 2;
+  if (Math.abs(shift) > 0.5) hero.style.transform = 'translateY(' + Math.round(cur + shift) + 'px)';
+}
+setInterval(placeWave, 600);
+function openKeep() { renderInstall('install2'); document.getElementById('keep').classList.add('on'); }
+function openSafety() { closeSheets(); openAbout(); setTimeout(() => document.getElementById('safety').scrollIntoView({ behavior: 'smooth', block: 'start' }), 350); }
+function openAbout() { document.getElementById('about').classList.add('on'); }
+function openInfo() { document.getElementById('info').classList.add('on'); }
+// lock the page while any sheet is open, whichever way it was opened
+function pinClose() { document.querySelectorAll('.sheet.on').forEach(sh => { const i = sh.querySelector('.in'), x = sh.querySelector(':scope > .sx'); if (!i || !x) return; const a = i.getBoundingClientRect(), o = sh.getBoundingClientRect(); x.style.top = Math.max(a.top - o.top + 10, (window.visualViewport ? visualViewport.offsetTop : 0) + 10) + 'px'; x.style.right = (o.right - a.right + 12) + 'px'; }); }
+addEventListener('resize', pinClose); if (window.visualViewport) { visualViewport.addEventListener('resize', pinClose); visualViewport.addEventListener('scroll', pinClose); }
+new MutationObserver(() => { document.documentElement.classList.toggle('sheetopen', !!document.querySelector('.sheet.on')); pinClose(); requestAnimationFrame(pinClose); setTimeout(pinClose, 400); })
+  .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+function closeSheets() { document.querySelectorAll('.sheet').forEach(x => x.classList.remove('on')); }
+function openPick(kind) {
+  const L = document.getElementById('pickList');
+  if (kind === 'time') {
+    document.getElementById('pickCap').textContent = 'Duration';
+    L.innerHTML = DURS.map((d, i) => `<button class="opt${dur() === d ? ' sel' : ''}" onclick="setPref('dur',${i});closeSheets();render()"><span>${d.l}</span><small class="rec${i === 1 ? '' : ' plain'}">${d.d}</small></button>`).join('') +
+      '<p class="isafe">You can start with just a minute or two a day. What matters most is quality, not quantity: a few calm, focused rounds every day. In brain studies, change came from full attention, not from long repetition (<i>Journal of Neuroscience, 1993</i>). Go gently, and stop if you feel dizzy.</p>';
+  } else {
+    document.getElementById('pickCap').textContent = 'Ambience';
+    L.innerHTML = Object.entries(AMBS).map(([v, [l, , d]]) => `<button class="opt${amb() === v ? ' sel' : ''}" onclick="setPref('amb2','${v}');closeSheets();render()"><span>${l}<br><small style="text-transform:none;letter-spacing:0;font-size:12.5px">${d}</small></span></button>`).join('');
+  }
+  document.getElementById('pick').classList.add('on');
+}
+const CALMC = v => { const R = [217, 101, 79], Y = [242, 199, 107], B = [143, 180, 232], t = Math.max(0, Math.min(1, (v - 1) / 9)), [a, b, u] = t < .5 ? [R, Y, t * 2] : [Y, B, (t - .5) * 2]; return 'rgb(' + a.map((x, i) => Math.round(x + (b[i] - x) * u)).join(',') + ')'; };
+const bars = (calm, cols) => Array.from({ length: cols }, (_, i) => calm[i] ? `<div style="height:${calm[i] * 10}%;--c:${CALMC(calm[i])}"></div>` : '<div class="empty"></div>').join('');
+const calmChart = (cal, cols) => `<div class="chart"><div class="ax"><span>very calm</span><span>tense</span></div><div><div class="plot"><div class="calm" style="grid-template-columns:repeat(${cols},1fr)">${bars(cal, cols)}</div></div><div class="calmlbl"><span></span><span>today</span></div></div></div>`;
 let hiT;
 function hiShow(again) {
   const p = document.getElementById('hiline'), ph = document.getElementById('introPh');
@@ -741,120 +1207,232 @@ function hiShow(again) {
   setTimeout(() => p.classList.add('on'), again ? 0 : 700);
   clearTimeout(hiT); hiT = setTimeout(() => p.classList.remove('on'), again ? 8000 : 8700);
 }
-(() => { let n = 0; try { n = +localStorage.getItem('s478.hi') || 0; localStorage.setItem('s478.hi', n + 1); } catch (e) {} if (n < 2) hiShow(false); else document.getElementById('introPh').classList.add('in'); })();
+// the hi-line stays put now (Leo 2026-12-21 review: it used to open and fold, moving the page under your finger)
+
+// ---------- leaves: one leaf for every day you breathe, 7 on a branch, then a new branch (no chain to break) ----------
+const LEAVES = [[44, 86, -1], [80, 79, 1], [112, 71, -1], [144, 60, 1], [178, 46, -1], [212, 37, 1], [248, 29, -1]]; // on the stem, alternating up / down
+function leafSVG(k, newIdx, waitIdx) { // k leaves on the branch; newIdx grows in; waitIdx = today's empty place, glowing softly
+  const leaf = ([x, y, sd], i) => { const on = i < k, isNew = i === newIdx, a = sd < 0 ? -58 : 34;
+    const d = 'M0 0 C 6 -9, 20 -11, 30 -4 C 20 3, 7 3, 0 0 Z';
+    return `<g transform="translate(${x} ${y}) rotate(${a}) scale(1.25)"><g class="${isNew ? 'lfn' : i === waitIdx ? 'lfw' : ''}" style="transform-origin:0 0">${on
+      ? `<path d="${d}" fill="#A9D8A6" fill-opacity="${isNew ? 1 : .82}"/><path d="M1 -0.5 L 25 -3.6" stroke="#2F5A3A" stroke-opacity=".55" stroke-width="1"/>`
+      : i === waitIdx ? `<path d="${d}" fill="rgba(247,227,176,.12)" stroke="#F7E3B0" stroke-width="1.2" stroke-dasharray="3 2.5"/>`
+      : `<path d="${d}" fill="none" stroke="rgba(244,241,236,.22)" stroke-width="1" stroke-dasharray="3 3"/>`}</g></g>`; };
+  const g = k ? LEAVES[k - 1] : null, w = waitIdx >= 0 ? LEAVES[waitIdx] : g;
+  const glow = w ? `<defs><radialGradient id="lg${waitIdx}"><stop offset="0" stop-color="${waitIdx >= 0 ? '#F7E3B0' : '#A9D8A6'}" stop-opacity=".22"/><stop offset="1" stop-color="#A9D8A6" stop-opacity="0"/></radialGradient></defs><circle cx="${w[0]}" cy="${w[1]}" r="36" fill="url(#lg${waitIdx})"/>` : '';
+  return glow + '<path d="M14 92 C 70 80, 120 70, 160 52 S 240 30, 286 22" fill="none" stroke="rgba(214,196,160,.75)" stroke-width="2.2" stroke-linecap="round"/>' + LEAVES.map(leaf).join('');
+}
+// every 7 days = one full branch; every 4 branches (about a month) = a small tree (Leo 2026-12-21)
+function branchRow(n) {
+  if (n < 1) return '';
+  const trees = Math.floor(n / 4), rest = n % 4;
+  // icons = variant 3 "Sprig of 3" of _design/icons-10.png (Leo 2026-12-21)
+  const tree = '<svg viewBox="0 0 24 24" class="tr"><path d="M12 22v-6"/><path d="M7 16a4 4 0 0 1-1-7.6A5 5 0 0 1 12 3a5 5 0 0 1 6 5.4A4 4 0 0 1 17 16z"/></svg>';
+  const br = '<svg viewBox="0 0 24 24" class="bri"><path d="M12 22V4"/><path d="M12 17c-4 0-6-2-6-5 3 0 6 2 6 5zM12 12c4 0 6-2 6-5-3 0-6 2-6 5zM12 7c-2.5 0-3.5-1.5-3.5-3.5 2 0 3.5 1.5 3.5 3.5z"/></svg>';
+  const label = trees ? `${trees} ${trees === 1 ? 'tree' : 'trees'}${rest ? ` · ${rest} ${rest === 1 ? 'branch' : 'branches'}` : ''}` : `${n} full ${n === 1 ? 'branch' : 'branches'}`;
+  return `<div class="brow">${tree.repeat(trees)}${br.repeat(rest)}<span>${label}</span></div>`;
+}
+function branchSVG(total, grow) { const k = total ? ((total - 1) % 7) + 1 : 0; return leafSVG(k, grow ? k - 1 : -1, -1); }
 
 // ---------- the session ----------
-const READY = 3;
-let run = null;
-function go() {
-  audioInit(true);
-  const n = streak().length, doneToday = !!st.days[today()];
-  run = { t0: performance.now() + READY * 1000, last: -1, day: doneToday ? n : n + 1, done: false, rounds: dur().r, f: paceF() };
-  document.getElementById('pDay').textContent = fmt(run.rounds * R * run.f);
-  document.getElementById('sndBtn').textContent = soundOn ? 'Sound on' : 'Sound off';
-  document.getElementById('rounds').innerHTML = run.rounds <= 8 ? '<i></i>'.repeat(run.rounds) : '';
-  try { navigator.wakeLock?.request('screen').then(w => run && (run.wake = w)).catch(() => {}); } catch (e) {}
-  ping('start', run.rounds * R * run.f / 60, { d: run.day });
+const READY = 5, READY_FIRST = 5; // Leo 2026-12-21: ~2 s quiet to settle, then a 3-s 'Get ready'; no long instruction
+let run = null, preRun = 0;
+function startTap() { // Leo 2026-12-21: "How calm do you feel?" before the practice only the very first time
+  if (!doneDays().length) { preCalm(); return; }
+  preRun = 0; audioInit(true); go();
+}
+function go() { // called from a tap (audio is already made there)
+  widOpen = 0; document.querySelector('.wid').classList.add('fold'); document.getElementById('whyBtn').style.display = ''; document.getElementById('widClose').style.display = 'none';
+  audioInit(false);
+  const now = performance.now(), a = amb(), first = !doneDays().length, rd = first ? READY_FIRST : READY;
+  run = { first, t0: now + rd * 1000, readyEnd: now + rd * 1000, last: -1, done: false, rounds: durRounds(dur()), K: K(), amb: a, paused: 0 };
+  document.getElementById('practice').classList.add('rain');
+  document.getElementById('pDay').textContent = fmt(run.rounds * R * run.K);
+  const sb = document.getElementById('sndBtn'); sb.textContent = soundOn ? 'Sound on' : 'Sound off'; sb.style.visibility = a === 'silent' ? 'hidden' : '';
+  document.getElementById('rounds').innerHTML = run.rounds <= 16 ? '<i></i>'.repeat(run.rounds) : '';
+  document.getElementById('rounds').style.gap = run.rounds > 8 ? '6px' : '8px';
+  easyLabel();
+  document.getElementById('silentHint').textContent = a !== 'silent' && /iphone|ipad|ipod/i.test(navigator.userAgent) ? 'No sound? Check that silent mode is off.' : '';
+  document.getElementById('silentHint').style.opacity = 1;
+  if (hasRain(a)) rainStart(0.5);
+  bgRain.play(); document.getElementById('rainBg').classList.add('on');
+  wake();
+  ping('start', run.rounds * R * run.K / 60, { pace: pace() }, statKey());
   show('practice'); requestAnimationFrame(tick);
 }
+function wake() { try { navigator.wakeLock?.request('screen').then(w => { if (run) run.wake = w; else w.release(); }).catch(() => {}); } catch (e) {} }
 function tick(now) {
-  if (!run || run.done) return;
-  const Tr = (now - run.t0) / 1000, T = Tr / run.f;
-  document.getElementById('pDay').textContent = fmt(run.rounds * R * run.f - Math.max(0, Tr)); // T counts in 4-7-8 'seconds'; at the faster count they pass quicker
+  if (!run || run.done || run.paused) return;
+  const Ts = (now - run.t0) / 1000, T = Ts / run.K, ready = now < run.readyEnd; // T in counts
+  document.getElementById('pDay').textContent = fmt((run.rounds * R - Math.max(0, T)) * run.K);
   drawPath(document.getElementById('pathSvg'), T, { speed: 20, hi: 70, lo: 190, rounds: run.rounds, from: 0 });
   const pw = document.getElementById('pw'), pn = document.getElementById('pn'), ph = document.getElementById('ph');
-  if (T < 0) { pw.textContent = 'Get ready'; pn.textContent = Math.ceil(-Tr); ph.textContent = 'Get comfortable. We start with a breath in.'; }
-  else if (T >= run.rounds * R) { bowl(146.83); finish(); return; }
+  if (ready) { const left = run.readyEnd - now, quiet = left > 3000; pw.textContent = quiet ? '' : 'Get ready'; pn.textContent = quiet ? '' : Math.ceil(left / 1000); ph.textContent = quiet ? '' : 'We start with a breath in.'; }
+  else if (T >= run.rounds * R) { finish(); return; }
   else {
     const r = Math.floor(T / R), p = phaseAt(T % R), idx = r * 3 + p.i;
-    if (idx !== run.last) { run.last = idx; breathSound(p.i, p.ph.s * run.f); if (p.i === 0 && r % 2 === 0) bowl(r % 4 === 0 ? 146.83 : 220); document.querySelectorAll('#rounds i').forEach((el, k) => el.classList.toggle('on', k <= r)); }
+    if (idx !== run.last) {
+      run.last = idx; const left = (p.ph.at + p.ph.s - (T % R)) * run.K; // real seconds
+      breathSound(p.i, left);
+      if (hasRain(run.amb)) rainForPhase(p.i, left);
+      document.querySelectorAll('#rounds i').forEach((el, k) => el.classList.toggle('on', k <= r));
+      if (r === 1 && p.i === 0) document.getElementById('silentHint').style.opacity = 0;
+    }
     pw.textContent = p.ph.w; pn.textContent = p.n; ph.textContent = p.ph.h;
   }
   requestAnimationFrame(tick);
 }
-const WHEN = [['In bed', '22:30'], ['After brushing teeth', '22:00'], ['With morning coffee', '08:00'], ['After lunch', '13:30']];
-function whenUI() { document.getElementById('when').innerHTML = WHEN.map(([l, t]) => `<button class="${document.getElementById('rTime').value === t ? 'on' : ''}" onclick="document.getElementById('rTime').value='${t}';whenUI();st.rLabel='${l}'">${l}</button>`).join(''); }
-function addReminder() {
-  const t = (document.getElementById('rTime').value || '22:30').replace(':', ''), left = Math.max(1, 7 - streak().length), d0 = addDays(today(), 1).replace(/-/g, '');
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//byleo.org//478//EN', 'BEGIN:VEVENT', 'UID:478-' + d0 + '-' + t + '@byleo.org', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART:' + d0 + 'T' + t + '00', 'DURATION:PT5M', 'RRULE:FREQ=DAILY;COUNT=' + left,
-    'SUMMARY:4-7-8 · light today\'s star', 'DESCRIPTION:About a minute. ' + (st.rLabel ? st.rLabel + '. ' : '') + location.origin + location.pathname, 'URL:' + location.origin + location.pathname, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:4-7-8 · about a minute', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'breathe-478.ics'; document.body.appendChild(a); a.click(); a.remove();
-  st.reminder = today(); save(); document.getElementById('remind').innerHTML = '<div class="cap">a reminder for tomorrow</div><p>Your calendar will remind you. See you tomorrow.</p>';
+// #1: pause when the phone locks or you switch apps; "Continue" picks up from the start of that breath
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'hidden') return;
+  acDirty = true;
+  if (run && !run.done && !run.paused) {
+    run.paused = performance.now(); rainStop(0.2); bgRain.stop();
+    try { run.wake?.release(); } catch (e) {} run.wake = null;
+    document.getElementById('pauseBox').classList.add('on');
+  }
+});
+function resumeRun() {
+  if (!run || !run.paused) return;
+  audioInit(true); // a fresh sound, made in this tap
+  const T = (run.paused - run.t0) / 1000 / run.K, r = Math.max(0, Math.min(run.rounds - 1, Math.floor(Math.max(0, T) / R))), now = performance.now();
+  run.readyEnd = now + READY * 1000; run.t0 = run.readyEnd - r * R * run.K * 1000; run.last = -1; run.paused = 0;
+  document.getElementById('pauseBox').classList.remove('on');
+  if (hasRain(run.amb)) rainStart(0.5); bgRain.play();
+  wake(); requestAnimationFrame(tick);
 }
-const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-const UA = navigator.userAgent, isIOS = /iphone|ipad|ipod/i.test(UA), inApp = /Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(UA);
-let deferred = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; renderInstall(); });
-function renderInstall() {
-  const el = document.getElementById('install');
-  if (standalone) { el.style.display = 'none'; return; }
-  const share = '<svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
-  const how = inApp ? (isIOS ? '<div class="how">1. Tap <b>⋯</b> at the top, then <b>Open in external browser</b><br>2. In Safari tap Share ' + share + ' then <b>Add to Home Screen</b></div>'
-                             : '<div class="how">1. Tap <b>⋮</b> at the top, then <b>Open in Chrome</b><br>2. In Chrome tap <b>⋮</b> then <b>Install app</b></div>')
-    : deferred ? '<button class="ib" onclick="deferred.prompt()">Install the app</button>'
-    : isIOS ? '<div class="how">Tap Share ' + share + ' then <b>Add to Home Screen</b></div>'
-    : /android/i.test(UA) ? '<div class="how">Tap menu <b>⋮</b> then <b>Install app</b></div>'
-    : '<div class="how">iPhone: Share → <b>Add to Home Screen</b> · Android: ⋮ → <b>Install app</b></div>';
-  el.innerHTML = '<img src="icon478-192.png" alt=""><div><b>Keep it on your home screen</b><span>' + (Object.keys(st.days).length ? 'Stars are saved only when it\'s on your home screen. Add it now, so you don\'t lose them.' : 'So you don\'t lose this app or your stars. Stars are saved only when it\'s on your home screen, so add it before you start.') + '</span>' + how + '</div>';
+const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function endRun() {
+  try { run?.wake?.release(); } catch (e) {}
+  rainStop(3); bgRain.stop(); document.getElementById('rainBg').classList.remove('on');
+  document.getElementById('pauseBox').classList.remove('on');
+}
+function stopNow() {
+  if (run && !run.done) { ping('stop', Math.max(0, ((run.paused || performance.now()) - run.t0) / 60000), null, statKey()); run.done = true; }
+  if (run) endRun(); run = null; home();
+}
+function finish() {
+  run.done = true; endRun(); // no singing bowl at all (Leo 2026-12-21)
+  const k = today(), first = !Object.keys(st.days).length, again = !!st.days[k];
+  st.days[k] = { n: (st.days[k]?.n || 0) + 1, calm: st.days[k]?.calm || 0, before: preRun || st.days[k]?.before || 0 };
+  save();
+  const total = doneDays().length;
+  ping('finish', run.rounds * R * run.K / 60, { f: first ? 1 : 0 }, statKey()); pushDone();
+  document.getElementById('delta').innerHTML = ''; document.getElementById('calmCard').classList.remove('rated'); // every practice gets its own rating, even a 2nd one the same day (Leo 2026-12-21)
+  const fullBranch = total % 7 === 0;
+  document.getElementById('dTitle').textContent = first ? 'Your first leaf.' : 'Beautiful work.';
+  document.getElementById('dLead').textContent = first ? 'Every day you breathe, a new leaf grows.' : again ? 'Today’s leaf is already here. Breathe whenever you like.' : fullBranch ? 'Seven leaves: a full branch. Tomorrow a new one begins.' : 'A new leaf for today.';
+  document.getElementById('dBranch').innerHTML = branchSVG(total, !again);
+  const fullB = Math.floor(total / 7), treeNow = !again && total % 28 === 0;
+  document.getElementById('dLeafNote').innerHTML = `<b>${total} ${total === 1 ? 'day' : 'days'}</b> of calm breathing` + (fullB ? branchRow(fullB) : '');
+  if (treeNow) document.getElementById('dLead').textContent = 'Four full branches: you’ve grown a tree. A month of calm.';
+  const fi = (total - 1) % FACTS.length; // fact 1 after your first practice day, then one per day, in order (Leo 2026-12-21)
+  document.getElementById('dFactCap').innerHTML = `${leafIco}breath fact · ${fi + 1} of ${FACTS.length}`; document.getElementById('dTip').innerHTML = FACTS[fi];
+  renderInstall(); renderRemind();
+  setTimeout(() => calmNow(false), 0);
+  document.getElementById('rate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button style="--c:${CALMC(v)}" onclick="rate(${v})" class="">${v}</button>`).join('');
+  show('done');
 }
 function preCalm() {
   document.getElementById('preRate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button style="--c:${CALMC(v)}" onclick="pickPre(${v},this)">${v}</button>`).join('');
   preRun = 0; show('pre');
+  // Leo 2026-12-21: the practice world starts here: moving leaves, and the rain if it's on
+  audioInit(true); if (hasRain(amb())) rainStart(0.5); if (!lessMotion) bgRain.play(); document.getElementById('rainBg').classList.add('on');
 }
-let preRun = 0;
-function goFaster() { // switch to the Faster count mid-practice, without a jump
-  if (!run || run.done || run.f !== 1) return;
-  const now = performance.now(), T = (now - run.t0) / 1000;
-  if (T > 0) run.t0 = now - T * PACE * 1000;
-  run.f = PACE; const i = +pref('dur', 1);
-  if (BYMIN.includes(i)) { run.rounds = Math.round((DURS[i] || DURS[1]).r / PACE); document.getElementById('rounds').innerHTML = run.rounds <= 8 ? '<i></i>'.repeat(run.rounds) : ''; }
-}
-const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-function endRun() { try { run?.wake?.release(); } catch (e) {} }
-function stopNow() { if (run && !run.done) { ping('stop', Math.max(0, (performance.now() - run.t0) / 60000)); run.done = true; endRun(); } run = null; home(); }
-function finish() {
-  run.done = true; endRun();
-  const k = today(), first = !Object.keys(st.days).length, again = !!st.days[k]; // again: today's star is already lit
-  if (streak().length === 0 && !st.days[k]) st.since = k; // a fresh run starts today
-  st.days[k] = { n: (st.days[k]?.n || 0) + 1, calm: st.days[k]?.calm || 0, before: preRun || st.days[k]?.before || 0 };
-  document.getElementById('delta').innerHTML = '';
-  const n = streak().length; let justDone = false;
-  if (n >= 7 && !st.complete) { st.complete = k; justDone = true; }
-  save();
-  ping('finish', run.rounds * R * run.f / 60, { d: n, f: first ? 1 : 0 });
-  if (justDone) ping('day7', 0, { d: 7 });
-  const m = Math.min(n, 7), MSG = [, ['The first star.', 'The hardest step is done. Come back tomorrow for star 2.'], ['Two stars, one line.', 'A pattern is starting. See you tomorrow for star 3.'], ['Three in a row.', 'Your body is learning the rhythm. Star 4 tomorrow.'], ['Past halfway.', 'Star 5 tomorrow.'], ['Five stars.', 'Noticed any change? Two stars to go.'], ['One star to go.', 'Tomorrow your constellation will be complete.'], ['Seven days. The Calm One.', 'Your constellation is complete. How calm do you feel?']];
-  document.getElementById('dCap').textContent = again ? `Star ${m} of 7 · already lit today` : `Star ${m} of 7 · lit`;
-  document.getElementById('dTitle').textContent = again ? 'Beautiful work.' : MSG[m][0];
-  document.getElementById('dLead').textContent = again ? (m >= 7 ? 'Your constellation is already complete. Breathe whenever you like.' : `Today's star is already lit. Come back tomorrow for star ${m + 1}.`) : MSG[m][1];
-  document.getElementById('doneQuote').innerHTML = qHTML(QUOTES[(dayNo() + 1) % QUOTES.length]);
-  const rem = document.getElementById('remind'); rem.style.display = st.reminder || n >= 7 ? 'none' : ''; if (!st.reminder) whenUI();
-  document.getElementById('dSky').innerHTML = skySVG(Math.min(n, 7), { id: 'd', newStar: !again });
-  setTimeout(() => calmNow(false), 0);
-  document.getElementById('rate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button style="--c:${CALMC(v)}" onclick="rate(${v})" class="${st.days[k].calm === v ? 'sel' : ''}">${v}</button>`).join('');
-  run.justDone = justDone;
-  show('done');
-}
-// Leo 2026-12-17: the tapped circle fills with its colour first, so the choice is felt, then the practice starts
-function pickPre(v, b) { const box = b.parentNode; if (box.dataset.busy) return; box.dataset.busy = 1; preRun = v; box.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); setTimeout(() => { delete box.dataset.busy; go(); }, 550); }
+// #8: the sound is unlocked in this very tap; the practice starts 0.55 s later (the circle fills first)
+function pickPre(v, b) { const box = b.parentNode; if (box.dataset.busy) return; box.dataset.busy = 1; audioInit(true); preRun = v; box.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); setTimeout(() => { delete box.dataset.busy; go(); }, 550); }
 function rate(v) {
   const k = today(); if (!st.days[k]) return; st.days[k].calm = v; save();
   [...document.querySelectorAll('#rate button')].forEach((b, i) => b.classList.toggle('sel', i + 1 === v));
-  calmNow(true);
-  const b = st.days[k].before; document.getElementById('delta').innerHTML = b ? `Before: <b>${b}</b> → now: <b>${v}</b>${v > b ? ' &nbsp;·&nbsp; ' + (v - b) + (v - b === 1 ? ' point' : ' points') + ' calmer' : ''}` : '';
-  if (run && run.justDone) setTimeout(showFinished, 600);
+  calmNow(true); document.getElementById('calmCard').classList.add('rated');
+  const firstEver = doneDays().length === 1 && (st.days[k].n || 1) === 1, b = firstEver ? st.days[k].before : 0; // Before → now only after the very first practice (Leo 2026-12-21)
+  document.getElementById('delta').innerHTML = (b ? `Before <b>${b}</b> → now <b>${v}</b>${v > b ? `<span>${v - b} ${v - b === 1 ? 'point' : 'points'} calmer</span>` : ''}` : '') + ` <button class="rlink" onclick="document.getElementById('calmCard').classList.remove('rated')">Change</button>`;
 }
-function calmNow(grow) { // 7 bars: the days of this run so far, today's bar in place
-  const cal = streak().map(k => st.days[k].calm || 0), box = document.getElementById('calm1');
+function calmNow(grow) { // the last 7 days you breathed, today's bar in place
+  const list = doneDays().slice(-7), cal = list.map(k => st.days[k].calm || 0), box = document.getElementById('calm1');
   if (!cal[cal.length - 1]) { document.getElementById('calmNow').classList.remove('on'); return; }
-  document.getElementById('calmNow').classList.add('on'); box.innerHTML = calmChart(cal);
+  document.getElementById('calmNow').classList.add('on'); box.innerHTML = calmChart(cal, 7);
   if (grow) { const last = box.querySelector('.calm').children[cal.length - 1], h = last.style.height; last.style.height = '3px'; void last.offsetHeight; setTimeout(() => { last.style.height = h; }, 40); }
 }
-function showFinished() { document.getElementById('calm2').innerHTML = calmChart(streak().map(k => st.days[k].calm || 0));  document.getElementById('fSky').innerHTML = skySVG(7, { id: 'f' }); show('finished'); }
-function restartChallenge() { st.since = addDays(today(), 1); if (st.days[today()]) st.since = today(); st.complete = null; if (st.days[today()]) { /* today counts as day 1 */ } save(); home(); }
+// ---------- a gentle daily push reminder, only in the installed app (Leo 2026-12-21: no calendar) ----------
+const PUSH = 'https://byleo-push.leo-daf.workers.dev';
+const canPush = () => standalone && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+function defTime() { const d = new Date(Date.now() + 7 * 60e3), z = n => String(n).padStart(2, '0'); return z(d.getHours()) + ':' + z(Math.floor(d.getMinutes() / 15) * 15); } // about now
+const tzNow = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return 'UTC'; } };
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+const pushPost = (path, o) => fetch(PUSH + path, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(o) });
+async function pushSub() { const reg = await navigator.serviceWorker.ready; return reg.pushManager.getSubscription(); }
+function renderRemind() {
+  const el = document.getElementById('remind'), set = pref('push', '');
+  if (!canPush() || Notification.permission === 'denied' || (!set && pref('nudgeSkip', '') === today())) { el.style.display = 'none'; return; }
+  el.style.display = '';
+  el.innerHTML = set
+    ? `<div class="cap">daily reminder</div><p class="rt">A gentle reminder comes every day at <b>${set}</b>. On days you’ve already breathed, it stays quiet.</p>
+       <div class="rrow" id="rEdit" hidden><input type="time" id="rTime" value="${set}"><button class="rb" onclick="pushOn()">Save</button></div>
+       <div class="rlinks"><button class="rlink" onclick="document.getElementById('rEdit').hidden=false;this.parentNode.hidden=true">Change time</button><button class="rlink" onclick="pushOff()">Turn off</button></div>`
+    : `<div class="cap">come back tomorrow</div><b class="rh">Want a gentle nudge tomorrow?</b><p class="rt">One quiet reminder a day, at <b>${defTime()}</b>. Nothing else. Turn it off any time.</p>
+       <div class="rrow"><button class="rb" onclick="pushOn()">Yes, remind me</button><button class="rno" onclick="setPref('nudgeSkip',today());renderRemind()">Not now</button></div>`;
+}
+async function pushOn() {
+  const time = (document.getElementById('rTime') || {}).value || defTime(), el = document.getElementById('remind');
+  try {
+    if (Notification.permission !== 'granted' && await Notification.requestPermission() !== 'granted') { renderRemind(); return; }
+    const reg = await navigator.serviceWorker.ready;
+    const VAPID = (await (await fetch(PUSH + '/key')).json()).key;
+    const key = Uint8Array.from(atob(VAPID.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    const r = await pushPost('/sub', { sub: sub.toJSON(), time, tz: tzNow(), app: KEY });
+    if (!r.ok) throw new Error('server ' + r.status);
+    setPref('push', time); ping('remind', 0, null, statKey()); renderRemind();
+  } catch (e) { el.querySelector('.rt').textContent = 'Sorry, that didn’t work. Please try again later.'; }
+}
+async function pushOff() { try { const s = await pushSub(); if (s) { pushPost('/unsub', { endpoint: s.endpoint }); await s.unsubscribe(); } } catch {} setPref('push', ''); setPref('nudgeSkip', today()); renderRemind(); }
+async function pushTest(b) { b.textContent = 'Sending…'; try { const s = await pushSub(); const r = await (await pushPost('/test', { endpoint: s.endpoint })).json(); b.textContent = r.status < 300 ? 'Sent ✓ (lock the phone to see it)' : 'Error ' + r.status; } catch (e) { b.textContent = 'Error: ' + e.message; } }
+function pushDone() { if (!pref('push', '') || !canPush()) return; pushSub().then(s => s && pushPost('/done', { endpoint: s.endpoint, tz: tzNow() })).catch(() => {}); } // breathed today: no reminder today
 
-render();
+// "Keep it on your home screen": only on the done screen, after the first finished practice (Leo 2026-12-21)
+const UA = navigator.userAgent, isIOS = /iphone|ipad|ipod/i.test(UA), inApp = /Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(UA);
+let deferred = null, installOS = '';
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (document.getElementById('done').classList.contains('on')) renderInstall(); if (document.getElementById('keep').classList.contains('on')) renderInstall('install2'); });
+function renderInstall(id) {
+  const el = document.getElementById(id || 'install');
+  if (standalone || !doneDays().length) { el.style.display = 'none'; return; }
+  el.style.display = '';
+  const share = '<svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+  const ios = inApp ? '1. Tap <b>⋯</b> at the top, then <b>Open in external browser</b><br>2. In Safari, tap Share ' + share + ' in the browser bar at the bottom of the screen, then <b>Add to Home Screen</b>' : 'In your browser bar at the bottom of the screen, tap Share ' + share + ' (on newer iPhones it\'s under <b>⋯</b>), then <b>Add to Home Screen</b>';
+  const andr = deferred ? '<button class="ib" onclick="deferred.prompt()">Install the app</button>' : inApp ? '1. Tap <b>⋮</b> at the top, then <b>Open in Chrome</b><br>2. Tap <b>⋮</b>, then <b>Install app</b>' : 'In your browser, tap the menu <b>⋮</b> at the top right of the screen, then <b>Install app</b> (or <b>Add to Home screen</b>)';
+  const os = installOS || (isIOS ? 'ios' : 'android');
+  el.innerHTML = `<div class="ihead"><img src="icon478-192.png" alt=""><div><b>Keep your leaves</b><span>Your leaves are saved in this browser, and browsers can clear them. Add the app to your Home Screen: your leaves stay safe, and the app can send you a gentle reminder each day.</span></div></div>` +
+    `<div class="ios-tabs"><button class="${os === 'ios' ? 'on' : ''}" onclick="installOS='ios';renderInstall('${id || 'install'}')">iPhone</button><button class="${os === 'android' ? 'on' : ''}" onclick="installOS='android';renderInstall('${id || 'install'}')">Android</button></div>` +
+    `<div class="how">${os === 'ios' ? ios : andr}</div>`;
+}
+
+// ---------- first open: three small hints on the tiles, one after another (Leo 2026-12-21) ----------
+const COACH = [['New here?', 'See how ↓']]; // one hint only (Leo 2026-12-21)
+let coachI = +pref('coach', 0);
+function coachShow() {
+  const c = document.getElementById('coach');
+  if (coachI >= COACH.length || doneDays().length) { c.className = 'coach'; return; } // newcomers only
+  c.innerHTML = `<b>${COACH[coachI][0]}</b> ${COACH[coachI][1]}`; // no ×: it goes once the tile is tapped (Leo 2026-12-21)
+  c.className = 'coach on c' + coachI; document.querySelector('#tiles > button').classList.add('hint');
+}
+function coachStep() { document.querySelector('#tiles > button').classList.remove('hint'); coachI++; setPref('coach', coachI); coachShow(); }
+function coachNext(e) { e.stopPropagation(); coachStep(); }
+function coachTap(i) { if (coachI === i) setTimeout(coachStep, 300); }
+setTimeout(coachShow, 1200); // the hint sits in the page under the tiles, so it can show straight away
+
+// one-time "the app has grown" note (Leo 2026-12-21): only for people who already had days before this version.
+// A brand-new person is marked as seen on their first open, so they never get it. ?upd=1 shows it again (for Leo's check).
+function closeUpd() { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} document.getElementById('upd').hidden = true; keepUrl(); }
+(() => { let seen = null; try { seen = localStorage.getItem(KEY + '.upd2'); } catch (e) {}
+  const q0 = new URLSearchParams(location.search), force = q0.has('upd');
+  if (!seen && q0.get('u') === '1') { seen = '1'; try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} }
+  if (!force && !seen && !doneDays().length) { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} keepUrl(); return; }
+  if (force || !seen) { document.getElementById('upd').hidden = false; widOpen = 1; }
+  keepUrl(); })(); // keepUrl drops ?upd so a Home Screen icon never keeps it
+render(); show('home');
 ping('open', 0);
+
 </script>
 <!-- Cloudflare Web Analytics (no cookies) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ccec33f9702440bc9ad04e8fd7ba3077"}'></script>
 </body>
