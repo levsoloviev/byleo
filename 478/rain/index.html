@@ -1326,8 +1326,8 @@ function renderInstall(id) {
   if (standalone || !doneDays().length) { el.style.display = 'none'; return; }
   el.style.display = '';
   const share = '<svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
-  const ios = inApp ? '1. Tap <b>⋯</b> at the top, then <b>Open in external browser</b><br>2. In Safari tap Share ' + share + ', then <b>Add to Home Screen</b>' : 'Tap Share ' + share + ' at the bottom, then <b>Add to Home Screen</b>';
-  const andr = deferred ? '<button class="ib" onclick="deferred.prompt()">Install the app</button>' : inApp ? '1. Tap <b>⋮</b> at the top, then <b>Open in Chrome</b><br>2. Tap <b>⋮</b>, then <b>Install app</b>' : 'Tap menu <b>⋮</b> at the top, then <b>Install app</b> (or <b>Add to Home screen</b>)';
+  const ios = inApp ? '1. Tap <b>⋯</b> at the top, then <b>Open in external browser</b><br>2. In Safari, tap Share ' + share + ' in the browser bar at the bottom of the screen, then <b>Add to Home Screen</b>' : 'In your browser bar at the bottom of the screen, tap Share ' + share + ' (on newer iPhones it\'s under <b>⋯</b>), then <b>Add to Home Screen</b>';
+  const andr = deferred ? '<button class="ib" onclick="deferred.prompt()">Install the app</button>' : inApp ? '1. Tap <b>⋮</b> at the top, then <b>Open in Chrome</b><br>2. Tap <b>⋮</b>, then <b>Install app</b>' : 'In your browser, tap the menu <b>⋮</b> at the top right of the screen, then <b>Install app</b> (or <b>Add to Home screen</b>)';
   const os = installOS || (isIOS ? 'ios' : 'android');
   el.innerHTML = `<div class="ihead"><img src="icon478-192.png" alt=""><div><b>Keep your leaves</b><span>Your leaves are saved in this browser, and browsers can clear them. Add the app to your Home Screen: your leaves stay safe, and the app can send you a gentle reminder each day.</span></div></div>` +
     `<div class="ios-tabs"><button class="${os === 'ios' ? 'on' : ''}" onclick="installOS='ios';renderInstall('${id || 'install'}')">iPhone</button><button class="${os === 'android' ? 'on' : ''}" onclick="installOS='android';renderInstall('${id || 'install'}')">Android</button></div>` +
