@@ -666,7 +666,7 @@
   .isafe a { color: #F7E3B0; text-decoration: underline; text-underline-offset: 3px; }
   .bt2 { display: block; margin-top: 6px; font-size: 13px; line-height: 1.45; color: rgba(244,241,236,.6); }
   /* returning visitors: no intro above, so the practice card can breathe (Leo 2026-12-21) */
-  body.ret #home .slide { padding: 22px; border-radius: 30px; transition: height .3s; }
+  body.ret #home .slide { padding: 22px; border-radius: 30px; }
   body.ret #home .slide svg#heroSvg { top: 0; }
   body.ret #home .slide h3 { font-size: 30px; margin: 8px 0 4px; }
   body.ret #home .slide .meta { font-size: 15px; }
@@ -690,6 +690,40 @@
   .upd p { margin: 10px 0 6px; font-size: 14.5px; line-height: 1.5; color: rgba(244,241,236,.9); }
   .upd .us { font-size: 14px; color: #F7E3B0; }
   .upd .widx { top: 12px; right: 12px; }
+
+  /* v3 (2026-12-22): Start is always in sight, just above the tab bar, on any phone height */
+  #home .start { position: sticky; bottom: calc(env(safe-area-inset-bottom) + 94px); z-index: 5; box-shadow: 0 10px 28px rgba(6,10,24,.55); }
+  /* body.short / body.tiny are set once by fixScreen(), not by the live height: iPhone changes the height while you scroll */
+  body.short #home .intro { padding: 13px 15px 10px; }
+  body.short #home .intro h2.lsub { font-size: 18.5px; }
+  body.short #home .intro p.hiline.on { margin-top: 8px; margin-bottom: 6px; }
+  body.short #home .tq { font-size: 14px; margin-top: 4px; padding-top: 6px; }
+  body.short #home .leafline { display: none; }
+  body.short:not(.ret) #home .slide { height: 104px; padding: 12px 18px; }
+  body.short.ret #home .slide { padding: 14px 20px; } body.short.ret #home .slide h3 { font-size: 24px; margin: 4px 0 2px; }
+  body.tiny #home .tq { display: none; }
+  body.short.ret #back .branch { width: 76%; margin: 0 auto; } /* small phones: room for the whole card above Start */
+  .calmlbl.at { display: grid; } .calmlbl.at span { justify-self: center; white-space: nowrap; }
+  body.short #home .tiles { margin-top: 14px; }
+  /* wide windows (desktop): the leaves fill the whole width, no blue strips at the sides (Leo 2026-12-22) */
+  @media (min-width: 841px) {
+    body.ondone::before { background: linear-gradient(180deg, rgba(21,35,63,.3) 0%, rgba(21,35,63,.62) 45vh, #15233F 100vh), url(rain/forest.jpg) center top/cover no-repeat, #15233F; }
+  }
+  #home .wid { margin-top: 22px !important; } /* "Why it works" card: clear gap from the buttons above (Leo 2026-12-22) */
+  #home .safeline { margin: 18px 0 20px; } /* clear gap from the buttons (Leo 2026-12-22) */
+  #done .more { margin: 4px 0 18px; }
+  /* once rated: one title only, the chart's, with Change beside it (Leo 2026-12-22) */
+  .calmcard.rated .askcap, .calmcard.rated .delta:empty, .calmcard:not(.rated) .calmnow { display: none; }
+  .calmcard.rated .delta:empty + .calmnow { margin-top: 0; padding-top: 0; border-top: 0; }
+  .chead { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+  .chg { flex: none; margin: -8px -8px 0 0; padding: 8px; font-size: 12.5px; color: rgba(244,241,236,.75); text-decoration: underline; text-underline-offset: 3px; }
+  /* pause button: bottom centre, under the thumb; in the flow, so it never covers anything (Leo 2026-12-22) */
+  #practice.on { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding-bottom: calc(env(safe-area-inset-bottom) + 22px); }
+  .pbtn { flex: none; width: 60px; height: 60px; margin: auto auto 0; border-radius: 50%; display: grid; place-items: center; background: rgba(8,14,32,.4); border: 1px solid rgba(244,241,236,.32); }
+  .pbtn svg { width: 22px; height: 22px; fill: rgba(244,241,236,.92); }
+  .pbtn:active { background: rgba(244,241,236,.16); }
+  body.short #pathBox { margin-top: 1vh; } body.short .rounds { margin-top: 2vh; } body.short .easysw { margin-top: 10px; } body.short .silenthint { margin-top: 6px; } body.short #practice.on { padding-bottom: calc(env(safe-area-inset-bottom) + 12px); } body.short .pbtn { width: 54px; height: 54px; }
+  .pausebox { background: rgba(8,14,32,.84); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 </style>
 </head>
 <body class="js">
@@ -712,7 +746,7 @@
     <button class="phm in" id="introPh" onclick="openAbout()" aria-label="About Leo"><img src="leo.jpg" alt=""><svg width="68" height="68" viewBox="0 0 68 68"><circle class="rg" cx="34" cy="34" r="32" fill="none" stroke="rgba(247,227,176,.55)" stroke-width="1.5"/><g class="orb"><circle cx="34" cy="2" r="6" fill="#F7E3B0" opacity=".18"/><circle cx="34" cy="2" r="3" fill="#F7E3B0"/></g></svg></button>
     <div class="cap">4-7-8 Breath App</div>
     <h2 class="lsub">One powerful breathing technique for <b>stress, anxiety and sleep</b>. <span class="ul">Start with a minute or two a&nbsp;day<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5 C 40 4.5, 95 3.5, 140 5.5 S 188 9, 197 6"/></svg></span>.</h2>
-    <p class="hiline on" id="hiline"><b>Hi, I'm Leo.</b> I've been practising breathwork since 2013 and teaching since 2017. When anxiety hits or sleep won't come, this is one of the breaths that really help. The secret is to do it regularly.</p>
+    <p class="hiline on" id="hiline"><b>Hi, I'm Leo.</b> When anxiety hits or sleep won't come, this is one of the breaths that really help.</p>
     <p class="tq">Often called “a natural tranquilizer for the nervous system.”</p>
     <p class="leafline"><svg viewBox="0 0 24 24"><path d="M6 19c0-8 5-13 13-13 0 8-5 13-13 13zM6 19l7-7"/></svg>A new leaf grows for every day you breathe.</p>
   </div>
@@ -757,18 +791,27 @@
 
 <!-- PRACTICE -->
 <section class="screen" id="practice">
-  <div class="ptop"><button onclick="stopNow()">End</button><span class="ptime" id="pDay"></span><button id="sndBtn" onclick="toggleSound()">Sound on</button></div>
+  <div class="ptop"><button onclick="endTap()">End</button><span class="ptime" id="pDay"></span><button id="sndBtn" onclick="toggleSound()">Sound on</button></div>
   <div id="pathBox"><svg id="pathSvg" viewBox="0 0 400 260" aria-hidden="true"></svg></div>
   <div class="word"><div class="w" id="pw"></div><div class="n" id="pn"></div><div class="h" id="ph"></div></div>
   <div class="rounds" id="rounds"></div>
   <button class="easysw" id="easySw" onclick="togglePaceRun()"></button>
   <div class="silenthint" id="silentHint"></div>
+  <button class="pbtn" id="pauseBtn" aria-label="Pause" onclick="pauseTap()"><svg viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.4"/><rect x="14" y="4.5" width="4" height="15" rx="1.4"/></svg></button>
 </section>
 <div class="pausebox" id="pauseBox"><div>
-  <div class="cap">paused</div>
-  <h2>Ready to go on?</h2>
-  <p>We'll start again from the breath in, with 3 seconds to get ready.</p>
-  <button class="start" onclick="resumeRun()">Continue</button>
+  <div id="pbPause">
+    <div class="cap">paused</div>
+    <h2>Ready to go on?</h2>
+    <p><span id="pbLeft"></span> left. We’ll go on from the same place.</p>
+    <button class="start" onclick="resumeRun()">Continue</button>
+  </div>
+  <div id="pbEasy" hidden>
+    <div class="cap">before you go</div>
+    <h2>Was the hold too long?</h2>
+    <p>Easy mode counts faster, so the hold is shorter.</p>
+    <button class="start" onclick="easyFromEnd()">Try Easy mode</button>
+  </div>
   <button class="ghost" onclick="stopNow()">End</button>
 </div></div>
 
@@ -791,15 +834,16 @@
   <h1 id="dTitle">Beautiful work.</h1>
   <p class="lead" id="dLead"></p>
   <div class="card leafcard"><svg class="branch" id="dBranch" viewBox="0 0 300 110" aria-label="Your leaves"></svg><p class="leafnote" id="dLeafNote"></p></div>
-  <div class="install" id="install"></div>
-  <div class="card remind" id="remind"></div>
   <div class="card calmcard" id="calmCard">
-    <div class="cap">How calm do you feel now?</div>
+    <div class="cap askcap">How calm do you feel now?</div>
     <div class="rate" id="rate"></div>
     <div class="ratelbl"><span>tense</span><span>very calm</span></div>
     <div class="delta" id="delta"></div>
-    <div class="calmnow" id="calmNow"><div class="cap">How calm you felt after breathing · last 7 practices</div><div id="calm1"></div></div>
+    <div class="calmnow" id="calmNow"><div class="chead"><div class="cap">How calm you felt after breathing · last 7 practices</div><button class="chg" onclick="document.getElementById('calmCard').classList.remove('rated')">Change</button></div><div id="calm1"></div></div>
   </div>
+  <button class="start more" id="moreBtn" onclick="moreTap()">Breathe one more minute</button>
+  <div class="install" id="install"></div>
+  <div class="card remind" id="remind"></div>
   <div class="card tipcard"><div class="cap" id="dFactCap">breath fact</div><p id="dTip"></p></div>
   <!-- the paid course card comes back here later (Leo 2026-12-21) -->
   <button class="ghost" onclick="home()">Back</button>
@@ -847,19 +891,23 @@
 <script>
 // ===== 4-7-8 TEST with rain, v2 (Leo 2026-12-21, 2nd round). Copy of the live app (byleo.org/478/app/), kept apart:
 // own storage key, own stats keys, own path. The live app is not touched.
-const KEY = 's478'; // live key: every user's days (stars) come over as leaves
+const KEY = 's478'; // the live app (v3 released 2026-12-22). A test copy uses another key: that turns off stats, reminders and Cloudflare
+const TEST = KEY !== 's478', FROM_MAIL = new URLSearchParams(location.search).get('from') === 'email'; // read before keepUrl() cleans the address
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const st = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
 st.days = st.days || {}; // { 'YYYY-MM-DD': { n: practices that day, calm: 1..10, before: 1..10 } }
+// st.last = calm ratings (1..10) of the last 7 rated practices, oldest first; several can be from one day (Leo 2026-12-22)
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} keepUrl(); };
 // the page address keeps a tiny copy of the days, so "Add to Home Screen" carries the leaves over (as in the live app)
-function packStars() { const d = Object.entries(st.days || {}).sort().map(([k, v]) => k.replace(/-/g, '') + '.' + (v.calm || 0) + '.' + (v.before || 0)).join('_'); return d ? 's=' + d : ''; }
+function packStars() { const d = Object.entries(st.days || {}).sort().map(([k, v]) => k.replace(/-/g, '') + '.' + (v.calm || 0) + '.' + (v.before || 0)).join('_'); const c = (st.last || []).map(v => v.toString(16)).join(''); return d ? 's=' + d + (c ? '&c=' + c : '') : ''; } // c = the last 7 ratings, one hex digit each
 /* u=1 in the address: the update note was already seen, carried to the Home Screen app (own storage on iPhone) */
 function keepUrl() { try { let seenU = null; try { seenU = localStorage.getItem(KEY + '.upd2'); } catch (e) {} const p = packStars(), keep = new URLSearchParams(location.search).get('out'), u = location.pathname + (p || keep || seenU ? '?' + [p, keep ? 'out=' + keep : '', seenU ? 'u=1' : ''].filter(Boolean).join('&') : ''); if (u !== location.pathname + location.search) history.replaceState(null, '', u); } catch (e) {} }
 (() => { try {
   const q = new URLSearchParams(location.search), d = q.get('s'), k8 = x => x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6, 8);
   if (q.get('u') === '1') { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} } // update note already seen (carried in the address)
   if (d) d.split('_').forEach(x => { const [k, c, b] = x.split('.'); if (/^\d{8}$/.test(k) && !st.days[k8(k)]) st.days[k8(k)] = { n: 1, calm: +c || 0, before: +b || 0 }; });
+  // new Home Screen app: take the ratings from the address; people from the older version: from their days
+  if (!st.last || !st.last.length) st.last = /^[1-9a]{1,7}$/.test(q.get('c') || '') ? [...q.get('c')].map(x => parseInt(x, 16)) : Object.keys(st.days).sort().map(k => st.days[k].calm).filter(Boolean).slice(-7);
 } catch (e) {} })();
 const dayKey = d => { const z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
 const today = () => dayKey(new Date(Date.now() - 4 * 3600e3)); // a day ends at 4 a.m.
@@ -899,6 +947,7 @@ const leafIco = '<svg viewBox="0 0 24 24"><path d="M6 19c0-8 5-13 13-13 0 8-5 13
 // all events count under s478 (moved live 2026-12-21)
 const STATS = 'https://byleo-stats.leo-daf.workers.dev/e';
 function ping(e, m, extra, p) {
+  if (TEST) return;
   try {
     const a = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone ? 1 : 0;
     const body = JSON.stringify(Object.assign({ e, p: p || 's478', m: Math.round((m || 0) * 10) / 10, f: Object.keys(st.days).length ? 0 : 1, a }, extra || {}));
@@ -908,11 +957,12 @@ function ping(e, m, extra, p) {
 const statKey = () => 's478'; // live counter key (byleo-stats allow-list)
 
 // ---------- settings: duration (as live) + ambience (Leo 2026-12-21: With rain · Breath only · No sound, just light) ----------
-const pref = (k, d) => { try { const v = localStorage.getItem('s478n.' + k); return v == null ? d : v; } catch (e) { return d; } };
-const setPref = (k, v) => { try { localStorage.setItem('s478n.' + k, v); } catch (e) {} };
+const pref = (k, d) => { try { const v = localStorage.getItem(KEY + 'n.' + k); return v == null ? d : v; } catch (e) { return d; } };
+const setPref = (k, v) => { try { localStorage.setItem(KEY + 'n.' + k, v); } catch (e) {} };
 // Leo 2026-12-21: durations are TIME. Easy keeps the same time (more, faster rounds), so the effect stays.
 const DURS = [1, 2, 3, 4, 5].map((m, i) => ({ s: m * 60, l: m + (m === 1 ? ' minute' : ' minutes'), t: m + ' min', d: ['quick reset, any time', 'recommended for a start', 'build up to it', 'a deeper practice', 'once it feels comfortable'][i] })); // Leo 2026-12-21: plain minutes; the last round always finishes
-const dur = () => DURS[+pref('dur', 1)] || DURS[1];
+const defDur = () => doneDays().length ? 1 : 0; // the very first practice is 1 minute, after that 2 (Leo 2026-12-22)
+const dur = () => DURS[+pref('dur', defDur())] || DURS[1];
 // Easy = the same 4-7-8, every count twice as fast (Leo 2026-12-21: many find the normal pace too hard)
 const pace = () => pref('pace', 'normal') === 'easy' ? 'easy' : 'normal', K = () => pace() === 'easy' ? 0.5 : 1;
 const durRounds = d => Math.max(1, Math.ceil(d.s / (19 * K()) - 0.15)); // whole rounds, about the chosen time
@@ -923,8 +973,8 @@ function easyLabel() { document.getElementById('easySw').innerHTML = pace() === 
 function togglePaceRun() { // switch in the middle of the practice, without losing your place
   const nv = pace() === 'easy' ? 'normal' : 'easy', nk = nv === 'easy' ? 0.5 : 1; setPref('pace', nv);
   if (run && !run.done && !run.paused) {
-    const now = performance.now(), total = dur().s, el = Math.max(0, (now - run.t0) / 1000), Tc = el / run.K; // seconds done, counts done
-    if (now >= run.readyEnd) run.t0 = now - Tc * nk * 1000; // stay at the same place in the breath
+    const now = performance.now(), total = run.s, Tc = place(now), el = Tc * run.K; // seconds done, counts done
+    run.t0 = Math.max(now, run.readyEnd) - Tc * nk * 1000; // stay at the same place in the breath
     run.K = nk; run.rounds = Math.max(Math.ceil(Tc / R + 1e-6), Math.round(Tc / R + Math.max(0, total - el) / (nk * R))); // the total time stays the same
     document.getElementById('rounds').innerHTML = run.rounds <= 16 ? '<i></i>'.repeat(run.rounds) : ''; document.getElementById('rounds').style.gap = run.rounds > 8 ? '6px' : '8px';
   }
@@ -1021,7 +1071,7 @@ function RainLoop(box) {
 const cardRain = RainLoop(document.getElementById('cardRain')), bgRain = RainLoop(document.getElementById('rainBg'));
 
 // ---------- sound: made in code (the Sleep Switch breath), never goes silent (v23 rules) ----------
-let ac = null, noiseBuf = null, master = null, acDirty = false, soundOn = (() => { try { return localStorage.getItem('s478n.snd') !== '0'; } catch (e) { return true; } })();
+let ac = null, noiseBuf = null, master = null, acDirty = false, soundOn = (() => { try { return localStorage.getItem(KEY + 'n.snd') !== '0'; } catch (e) { return true; } })();
 addEventListener('pageshow', e => { if (e.persisted) acDirty = true; });
 // #8: the AudioContext is made inside the tap itself (Start, rating circle, Skip, Continue), never later from a timer
 function audioInit(fresh) {
@@ -1039,7 +1089,7 @@ document.addEventListener('pointerdown', () => { if (ac && (acDirty || ac.state 
 const audible = () => run && run.amb !== 'silent';
 function breathSound(k, dur) {
   if (ac && ac.state !== 'running') ac.resume().catch(() => {});
-  if (!ac || k === 1 || !audible() || run.amb === 'rain') return;
+  if (!ac || k === 1 || !audible() || run.amb === 'rain' || dur < 1) return; // under 1 s left after a pause: no scrap of a breath
   const mouth = k === 2, t0 = ac.currentTime, src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
   const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = mouth ? 0.7 : 1.1;
   const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t0); const peak = mouth ? 0.32 : 0.22;
@@ -1059,7 +1109,7 @@ function bowl(f0) {
   });
 }
 function toggleSound() {
-  soundOn = !soundOn; try { localStorage.setItem('s478n.snd', soundOn ? '1' : '0'); } catch (e) {}
+  soundOn = !soundOn; try { localStorage.setItem(KEY + 'n.snd', soundOn ? '1' : '0'); } catch (e) {}
   if (ac && master) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(soundOn ? 0.9 : 0.0001, t + 0.4); }
   document.getElementById('sndBtn').textContent = soundOn ? 'Sound on' : 'Sound off';
 }
@@ -1136,10 +1186,10 @@ function render() {
   const back = document.getElementById('back');
   if (returning) {
     const fullWait = !doneToday && total % 7 === 0, k = doneToday ? ((total - 1) % 7) + 1 : fullWait ? 7 : total % 7, wait = doneToday || fullWait ? -1 : k, branches = Math.floor(total / 7); // a full branch on screen counts too (Leo 2026-12-21: day 28 = 1 tree)
-    const cal = doneDays().slice(-7).map(x => st.days[x].calm).filter(Boolean), avg = cal.length >= 3 ? cal.reduce((a, b) => a + b, 0) / cal.length : 0;
+    const cal = st.last || [], avg = cal.length >= 3 ? cal.reduce((a, b) => a + b, 0) / cal.length : 0;
     back.innerHTML = `<svg class="branch" viewBox="0 0 300 110" aria-label="Your leaves">${leafSVG(k, -1, wait)}</svg>` +
       branchRow(branches) +
-      `<p class="bt">${doneToday ? '<b>Today’s leaf is here.</b> See you tomorrow.<span class="bt2">You can still breathe again today, any time and as often as you like. It won’t grow another leaf, but every round helps.</span>' : fullWait ? `<b>Day ${total + 1}</b> · your branch is full. Today a new one begins.` : `<b>Day ${total + 1}</b> · today’s leaf is waiting.`}</p>` +
+      `<p class="bt">${doneToday ? '<b>Today’s leaf is here.</b><span class="bt2">Come back any time today: before a hard call, or in bed tonight.</span>' : fullWait ? `<b>Day ${total + 1}</b> · your branch is full. Today a new one begins.` : `<b>Day ${total + 1}</b> · today’s leaf is waiting.`}</p>` +
       (avg ? `<p class="proof">After breathing, you feel <b>${Math.round(avg)} out of 10 calm</b> on average.</p>` : '') +
       (standalone ? '' : `<button class="keepbar" onclick="openKeep()">Keep your leaves: add to Home Screen ›</button>`);
     back.style.display = '';
@@ -1154,22 +1204,42 @@ let nightOff = 0, widOpen = 0;
 document.querySelectorAll('.sheet').forEach(sh => { sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); const b = document.createElement('button'); b.className = 'sx'; b.setAttribute('aria-label', 'Close'); b.textContent = '×'; b.onclick = closeSheets; sh.appendChild(b); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
 // returning visitors: grow the practice card into the free space above the tab bar, never pushing Start under it
-function fitSlide() {
-  const sl = document.getElementById('slide'); sl.style.height = '';
-  if (!document.body.classList.contains('ret') || !document.getElementById('home').classList.contains('on')) return;
-  const base = sl.getBoundingClientRect().height, wb = document.getElementById('whyBtn'), last = wb.offsetParent ? wb : document.getElementById('startBtn');
-  const free = document.getElementById('tabs').getBoundingClientRect().top - 12 - (last.getBoundingClientRect().bottom + window.scrollY); // tab bar is fixed; measure content from the page top
-  sl.style.height = Math.round(Math.max(base, 168, Math.min(260, base + free))) + 'px';
+// the screen size is read once (and again only when the width changes, e.g. the phone is turned). Hiding and showing the
+// browser bar while scrolling changes only the height: the page must not move then (Leo's iPhone 2026-12-22: the card jumped)
+let scrW = 0, scrH = 0;
+function fixScreen() {
+  if (innerWidth === scrW) return false;
+  scrW = innerWidth; scrH = innerHeight;
+  document.body.classList.toggle('short', scrH <= 740); document.body.classList.toggle('tiny', scrH <= 650);
+  return true;
 }
-addEventListener('resize', () => requestAnimationFrame(fitSlide));
+function orderHome(short) { // short screens: Start goes right under the practice card, the tiles after it, so nothing overlaps (2026-12-22)
+  const t = document.getElementById('tiles'), b = document.getElementById('startBtn');
+  if (short ? b.nextElementSibling !== t : t.nextElementSibling !== b) { if (short) t.before(b); else t.after(b); }
+}
+function fitSlide() {
+  const sl = document.getElementById('slide');
+  if (!fixScreen() && widOpen && sl.style.height && document.body.classList.contains('ret')) return; // opening "Why it works" must not resize the practice card
+  orderHome(scrH <= 740); sl.style.height = '';
+  if (!document.getElementById('home').classList.contains('on')) return;
+  const tb = document.getElementById('tabs').getBoundingClientRect(), tabTop = scrH - (innerHeight - tb.top); // tab bar is fixed; measure content from the page top
+  if (document.body.classList.contains('ret')) {
+    const base = sl.getBoundingClientRect().height, wb = document.getElementById('whyBtn'), last = wb.offsetParent ? wb : document.getElementById('startBtn');
+    const free = tabTop - 12 - (last.getBoundingClientRect().bottom + window.scrollY);
+    sl.style.height = Math.round(Math.max(scrH <= 740 ? 112 : 168, Math.min(260, base + free))) + 'px';
+  }
+  // Start would not fit between the tiles and the tab bar (it would float over the tiles): put it above them
+  if (scrH > 740 && document.getElementById('tiles').getBoundingClientRect().bottom + window.scrollY + Math.max(0, 200 - sl.offsetHeight) + 14 + document.getElementById('startBtn').offsetHeight > tabTop - 6) orderHome(true);
+}
+addEventListener('resize', () => { if (innerWidth !== scrW) requestAnimationFrame(fitSlide); });
 // keep the hero wave above the "Fully guided" label on any card height / phone width (Leo's iPhone 2026-12-21)
 function placeWave() { // wave sits in the middle between the card's top edge and "Fully guided" (Leo's iPhone 2026-12-21)
   const sl = document.getElementById('slide'), cap = sl.querySelector('.cap');
   if (!sl.offsetParent) return;
-  const ps = hero.querySelectorAll('path,circle'); if (!ps.length) return;
+  const ps = hero.querySelectorAll('path'); if (!ps.length) return; // the line only: the moving dot must not change the card's size (2026-12-22)
   let top = 1e9, bottom = -1e9;
   ps.forEach(p => { if ((p.getAttribute('fill') || '').startsWith('url')) return; const r = p.getBoundingClientRect(); if (r.height || r.width) { top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); } });
-  const card = sl.getBoundingClientRect(), room = cap.getBoundingClientRect().top - card.top, waveH = bottom - top, need = waveH + 36;
+  const card = sl.getBoundingClientRect(), room = cap.getBoundingClientRect().top - card.top, waveH = bottom - top, need = waveH + 44;
   if (room < need - 1) { sl.style.height = Math.round(card.height + need - room) + 'px'; return; } // make room first, centre on the next pass
   const cur = parseFloat((hero.style.transform.match(/-?[\d.]+/) || [0])[0]), shift = card.top + room / 2 - (top + bottom) / 2;
   if (Math.abs(shift) > 0.5) hero.style.transform = 'translateY(' + Math.round(cur + shift) + 'px)';
@@ -1189,7 +1259,7 @@ function openPick(kind) {
   const L = document.getElementById('pickList');
   if (kind === 'time') {
     document.getElementById('pickCap').textContent = 'Duration';
-    L.innerHTML = DURS.map((d, i) => `<button class="opt${dur() === d ? ' sel' : ''}" onclick="setPref('dur',${i});closeSheets();render()"><span>${d.l}</span><small class="rec${i === 1 ? '' : ' plain'}">${d.d}</small></button>`).join('') +
+    L.innerHTML = DURS.map((d, i) => `<button class="opt${dur() === d ? ' sel' : ''}" onclick="setPref('dur',${i});closeSheets();render()"><span>${d.l}</span><small class="rec${i === defDur() ? '' : ' plain'}">${defDur() ? d.d : ['recommended for your first time', 'from your second practice'][i] || d.d}</small></button>`).join('') +
       '<p class="isafe">You can start with just a minute or two a day. What matters most is quality, not quantity: a few calm, focused rounds every day. In brain studies, change came from full attention, not from long repetition (<i>Journal of Neuroscience, 1993</i>). Go gently, and stop if you feel dizzy.</p>';
   } else {
     document.getElementById('pickCap').textContent = 'Ambience';
@@ -1199,7 +1269,7 @@ function openPick(kind) {
 }
 const CALMC = v => { const R = [217, 101, 79], Y = [242, 199, 107], B = [143, 180, 232], t = Math.max(0, Math.min(1, (v - 1) / 9)), [a, b, u] = t < .5 ? [R, Y, t * 2] : [Y, B, (t - .5) * 2]; return 'rgb(' + a.map((x, i) => Math.round(x + (b[i] - x) * u)).join(',') + ')'; };
 const bars = (calm, cols) => Array.from({ length: cols }, (_, i) => calm[i] ? `<div style="height:${calm[i] * 10}%;--c:${CALMC(calm[i])}"></div>` : '<div class="empty"></div>').join('');
-const calmChart = (cal, cols) => `<div class="chart"><div class="ax"><span>very calm</span><span>tense</span></div><div><div class="plot"><div class="calm" style="grid-template-columns:repeat(${cols},1fr)">${bars(cal, cols)}</div></div><div class="calmlbl"><span></span><span>today</span></div></div></div>`;
+const calmChart = (cal, cols) => `<div class="chart"><div class="ax"><span>very calm</span><span>tense</span></div><div><div class="plot"><div class="calm" style="grid-template-columns:repeat(${cols},1fr)">${bars(cal, cols)}</div></div><div class="calmlbl at" style="grid-template-columns:repeat(${cols},1fr)"><span style="grid-column:${Math.max(1, cal.length)}">now</span></div></div></div>`;
 let hiT;
 function hiShow(again) {
   const p = document.getElementById('hiline'), ph = document.getElementById('introPh');
@@ -1235,17 +1305,21 @@ function branchRow(n) {
 function branchSVG(total, grow) { const k = total ? ((total - 1) % 7) + 1 : 0; return leafSVG(k, grow ? k - 1 : -1, -1); }
 
 // ---------- the session ----------
-const READY = 5, READY_FIRST = 5; // Leo 2026-12-21: ~2 s quiet to settle, then a 3-s 'Get ready'; no long instruction
+const READY = 5, READY_FIRST = 5;
+// Leo 2026-12-21: ~2 s quiet to settle, then a 3-s 'Get ready'; no long instruction
 let run = null, preRun = 0;
 function startTap() { // Leo 2026-12-21: "How calm do you feel?" before the practice only the very first time
   if (!doneDays().length) { preCalm(); return; }
   preRun = 0; audioInit(true); go();
 }
-function go() { // called from a tap (audio is already made there)
+let chain = 0; // seconds breathed in a row through "one more minute"; the button rests after about 5 minutes
+function moreTap() { preRun = 0; audioInit(true); go(DURS[0]); }
+function go(d) { // called from a tap (audio is already made there); d = a set length ("one more minute"), else the chosen one
+  if (!d) chain = 0; d = d || dur();
   widOpen = 0; document.querySelector('.wid').classList.add('fold'); document.getElementById('whyBtn').style.display = ''; document.getElementById('widClose').style.display = 'none';
   audioInit(false);
   const now = performance.now(), a = amb(), first = !doneDays().length, rd = first ? READY_FIRST : READY;
-  run = { first, t0: now + rd * 1000, readyEnd: now + rd * 1000, last: -1, done: false, rounds: durRounds(dur()), K: K(), amb: a, paused: 0 };
+  run = { first, t0: now + rd * 1000, readyEnd: now + rd * 1000, last: -1, done: false, s: d.s, rounds: durRounds(d), K: K(), amb: a, paused: 0 };
   document.getElementById('practice').classList.add('rain');
   document.getElementById('pDay').textContent = fmt(run.rounds * R * run.K);
   const sb = document.getElementById('sndBtn'); sb.textContent = soundOn ? 'Sound on' : 'Sound off'; sb.style.visibility = a === 'silent' ? 'hidden' : '';
@@ -1261,9 +1335,11 @@ function go() { // called from a tap (audio is already made there)
   show('practice'); requestAnimationFrame(tick);
 }
 function wake() { try { navigator.wakeLock?.request('screen').then(w => { if (run) run.wake = w; else w.release(); }).catch(() => {}); } catch (e) {} }
+// where we are in the practice, in counts (0 during the opening Get ready)
+function place(now) { return now < run.readyEnd ? 0 : Math.max(0, (now - run.t0) / 1000 / run.K); }
 function tick(now) {
   if (!run || run.done || run.paused) return;
-  const Ts = (now - run.t0) / 1000, T = Ts / run.K, ready = now < run.readyEnd; // T in counts
+  const ready = now < run.readyEnd, T = (now - run.t0) / 1000 / run.K; // T in counts
   document.getElementById('pDay').textContent = fmt((run.rounds * R - Math.max(0, T)) * run.K);
   drawPath(document.getElementById('pathSvg'), T, { speed: 20, hi: 70, lo: 190, rounds: run.rounds, from: 0 });
   const pw = document.getElementById('pw'), pn = document.getElementById('pn'), ph = document.getElementById('ph');
@@ -1282,21 +1358,44 @@ function tick(now) {
   }
   requestAnimationFrame(tick);
 }
-// #1: pause when the phone locks or you switch apps; "Continue" picks up from the start of that breath
+// #1: pause when the phone locks or you switch apps; "Continue" goes on from the same second, at once, no count-in (Leo 2026-12-22)
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'hidden') return;
   acDirty = true;
   if (run && !run.done && !run.paused) {
-    run.paused = performance.now(); rainStop(0.2); bgRain.stop();
-    try { run.wake?.release(); } catch (e) {} run.wake = null;
-    document.getElementById('pauseBox').classList.add('on');
+    pauseRun(false);
   }
 });
+function pauseTap() { if (run && !run.done && !run.paused) pauseRun(false); }
+function pauseRun(easy) {
+  const now = performance.now(); run.from = place(now); run.paused = now; rainStop(0.2); bgRain.stop();
+  if (ac && master) { const g = master.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.0001, t + 0.3); } // the breath sound stops too
+  document.getElementById('pbLeft').textContent = fmt((run.rounds * R - run.from) * run.K);
+  try { run.wake?.release(); } catch (e) {} run.wake = null;
+  document.getElementById('pbPause').hidden = easy; document.getElementById('pbEasy').hidden = !easy;
+  document.getElementById('pauseBox').classList.add('on');
+}
+// End in the first two rounds at the normal count: offer Easy mode, at most 2 times ever; a second End always ends (2026-12-22)
+function endTap() {
+  const now = performance.now(), asked = +pref('easyAsk', 0);
+  if (run && !run.done && !run.paused && run.K === 1 && now >= run.readyEnd && (now - run.t0) / 1000 < 2 * R && asked < 2) {
+    setPref('easyAsk', asked + 1); pauseRun(true);
+    return;
+  }
+  stopNow();
+}
+function easyFromEnd() {
+  if (!run || !run.paused) return;
+  const r = Math.max(0, Math.floor(run.from / R));
+  setPref('pace', 'easy'); run.K = 0.5; run.from = r * R; // same round, from its breath in
+  run.rounds = r + Math.max(1, Math.round((run.s - r * R) / (R * run.K)));
+  document.getElementById('rounds').innerHTML = run.rounds <= 16 ? '<i></i>'.repeat(run.rounds) : ''; document.getElementById('rounds').style.gap = run.rounds > 8 ? '6px' : '8px';
+  easyLabel(); ping('easy', 0); resumeRun();
+}
 function resumeRun() {
   if (!run || !run.paused) return;
   audioInit(true); // a fresh sound, made in this tap
-  const T = (run.paused - run.t0) / 1000 / run.K, r = Math.max(0, Math.min(run.rounds - 1, Math.floor(Math.max(0, T) / R))), now = performance.now();
-  run.readyEnd = now + READY * 1000; run.t0 = run.readyEnd - r * R * run.K * 1000; run.last = -1; run.paused = 0;
+  run.readyEnd = performance.now(); run.t0 = run.readyEnd - run.from * run.K * 1000; run.last = -1; run.paused = 0;
   document.getElementById('pauseBox').classList.remove('on');
   if (hasRain(run.amb)) rainStart(0.5); bgRain.play();
   wake(); requestAnimationFrame(tick);
@@ -1308,10 +1407,11 @@ function endRun() {
   document.getElementById('pauseBox').classList.remove('on');
 }
 function stopNow() {
-  if (run && !run.done) { ping('stop', Math.max(0, ((run.paused || performance.now()) - run.t0) / 60000), null, statKey()); run.done = true; }
+  if (run && !run.done) { ping('stop', (run.paused ? run.from : place(performance.now())) * run.K / 60, null, statKey()); run.done = true; }
   if (run) endRun(); run = null; home();
 }
 function finish() {
+  ratedNow = false;
   run.done = true; endRun(); // no singing bowl at all (Leo 2026-12-21)
   const k = today(), first = !Object.keys(st.days).length, again = !!st.days[k];
   st.days[k] = { n: (st.days[k]?.n || 0) + 1, calm: st.days[k]?.calm || 0, before: preRun || st.days[k]?.before || 0 };
@@ -1328,35 +1428,39 @@ function finish() {
   if (treeNow) document.getElementById('dLead').textContent = 'Four full branches: you’ve grown a tree. A month of calm.';
   const fi = (total - 1) % FACTS.length; // fact 1 after your first practice day, then one per day, in order (Leo 2026-12-21)
   document.getElementById('dFactCap').innerHTML = `${leafIco}breath fact · ${fi + 1} of ${FACTS.length}`; document.getElementById('dTip').innerHTML = FACTS[fi];
+  chain += run.s; document.getElementById('moreBtn').style.display = chain >= 300 ? 'none' : '';
+  coachShow(); // 'New here?' goes away after the first practice
   renderInstall(); renderRemind();
-  setTimeout(() => calmNow(false), 0);
+  calmNow(false); // hidden until this practice is rated
   document.getElementById('rate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button style="--c:${CALMC(v)}" onclick="rate(${v})" class="">${v}</button>`).join('');
   show('done');
 }
 function preCalm() {
   document.getElementById('preRate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button style="--c:${CALMC(v)}" onclick="pickPre(${v},this)">${v}</button>`).join('');
-  preRun = 0; show('pre');
+  preRun = 0; show('pre'); ping('pre', 0);
   // Leo 2026-12-21: the practice world starts here: moving leaves, and the rain if it's on
   audioInit(true); if (hasRain(amb())) rainStart(0.5); if (!lessMotion) bgRain.play(); document.getElementById('rainBg').classList.add('on');
 }
 // #8: the sound is unlocked in this very tap; the practice starts 0.55 s later (the circle fills first)
 function pickPre(v, b) { const box = b.parentNode; if (box.dataset.busy) return; box.dataset.busy = 1; audioInit(true); preRun = v; box.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); setTimeout(() => { delete box.dataset.busy; go(); }, 550); }
+let ratedNow = false; // this practice already has its bar ('Change' then replaces it, no second bar)
 function rate(v) {
-  const k = today(); if (!st.days[k]) return; st.days[k].calm = v; save();
+  const k = today(); if (!st.days[k]) return; st.days[k].calm = v;
+  st.last = [...(ratedNow ? st.last.slice(0, -1) : st.last || []), v].slice(-7); ratedNow = true; save();
   [...document.querySelectorAll('#rate button')].forEach((b, i) => b.classList.toggle('sel', i + 1 === v));
   calmNow(true); document.getElementById('calmCard').classList.add('rated');
   const firstEver = doneDays().length === 1 && (st.days[k].n || 1) === 1, b = firstEver ? st.days[k].before : 0; // Before → now only after the very first practice (Leo 2026-12-21)
-  document.getElementById('delta').innerHTML = (b ? `Before <b>${b}</b> → now <b>${v}</b>${v > b ? `<span>${v - b} ${v - b === 1 ? 'point' : 'points'} calmer</span>` : ''}` : '') + ` <button class="rlink" onclick="document.getElementById('calmCard').classList.remove('rated')">Change</button>`;
+  document.getElementById('delta').innerHTML = (b ? `Before <b>${b}</b> → now <b>${v}</b>${v > b ? `<span>${v - b} ${v - b === 1 ? 'point' : 'points'} calmer</span>` : ''}` : '');
 }
-function calmNow(grow) { // the last 7 days you breathed, today's bar in place
-  const list = doneDays().slice(-7), cal = list.map(k => st.days[k].calm || 0), box = document.getElementById('calm1');
-  if (!cal[cal.length - 1]) { document.getElementById('calmNow').classList.remove('on'); return; }
+function calmNow(grow) { // the last 7 rated practices, the one just done on the right (Leo 2026-12-22: practices, not days)
+  const cal = st.last || [], box = document.getElementById('calm1');
+  if (!ratedNow || !cal.length) { document.getElementById('calmNow').classList.remove('on'); return; }
   document.getElementById('calmNow').classList.add('on'); box.innerHTML = calmChart(cal, 7);
   if (grow) { const last = box.querySelector('.calm').children[cal.length - 1], h = last.style.height; last.style.height = '3px'; void last.offsetHeight; setTimeout(() => { last.style.height = h; }, 40); }
 }
 // ---------- a gentle daily push reminder, only in the installed app (Leo 2026-12-21: no calendar) ----------
 const PUSH = 'https://byleo-push.leo-daf.workers.dev';
-const canPush = () => standalone && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const canPush = () => !TEST && standalone && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 function defTime() { const d = new Date(Date.now() + 7 * 60e3), z = n => String(n).padStart(2, '0'); return z(d.getHours()) + ':' + z(Math.floor(d.getMinutes() / 15) * 15); } // about now
 const tzNow = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return 'UTC'; } };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -1412,7 +1516,7 @@ const COACH = [['New here?', 'See how ↓']]; // one hint only (Leo 2026-12-21)
 let coachI = +pref('coach', 0);
 function coachShow() {
   const c = document.getElementById('coach');
-  if (coachI >= COACH.length || doneDays().length) { c.className = 'coach'; return; } // newcomers only
+  if (coachI >= COACH.length || doneDays().length) { c.className = 'coach'; document.querySelector('#tiles > button').classList.remove('hint'); return; } // newcomers only
   c.innerHTML = `<b>${COACH[coachI][0]}</b> ${COACH[coachI][1]}`; // no ×: it goes once the tile is tapped (Leo 2026-12-21)
   c.className = 'coach on c' + coachI; document.querySelector('#tiles > button').classList.add('hint');
 }
@@ -1430,10 +1534,10 @@ function closeUpd() { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e
   if (!force && !seen && !doneDays().length) { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} keepUrl(); return; }
   if (force || !seen) { document.getElementById('upd').hidden = false; widOpen = 1; }
   keepUrl(); })(); // keepUrl drops ?upd so a Home Screen icon never keeps it
-render(); show('home');
-ping('open', 0);
+fixScreen(); render(); show('home');
+ping('open', 0); if (FROM_MAIL) ping('mail', 0);
 
 </script>
-<!-- Cloudflare Web Analytics (no cookies) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ccec33f9702440bc9ad04e8fd7ba3077"}'></script>
+<script>if (!TEST) { const b = document.createElement('script'); b.defer = true; b.src = 'https://static.cloudflareinsights.com/beacon.min.js'; b.dataset.cfBeacon = '{"token": "ccec33f9702440bc9ad04e8fd7ba3077"}'; document.body.appendChild(b); } // Cloudflare Web Analytics, no cookies</script>
 </body>
 </html>
