@@ -702,8 +702,13 @@
   body.short:not(.ret) #home .slide { height: 104px; padding: 12px 18px; }
   body.short.ret #home .slide { padding: 14px 20px; } body.short.ret #home .slide h3 { font-size: 24px; margin: 4px 0 2px; }
   body.tiny #home .tq { display: none; }
+  body.short.ret #back .branch { width: 76%; margin: 0 auto; } /* small phones: room for the whole card above Start */
   .calmlbl.at { display: grid; } .calmlbl.at span { justify-self: center; white-space: nowrap; }
   body.short #home .tiles { margin-top: 14px; }
+  /* wide windows (desktop): the leaves fill the whole width, no blue strips at the sides (Leo 2026-12-22) */
+  @media (min-width: 841px) {
+    body.ondone::before { background: linear-gradient(180deg, rgba(21,35,63,.3) 0%, rgba(21,35,63,.62) 45vh, #15233F 100vh), url(rain/forest.jpg) center top/cover no-repeat, #15233F; }
+  }
   #home .safeline { margin: 18px 0 20px; } /* clear gap from the buttons (Leo 2026-12-22) */
   #done .more { margin: 4px 0 18px; }
 </style>
@@ -1191,17 +1196,22 @@ function fixScreen() {
   document.body.classList.toggle('short', scrH <= 740); document.body.classList.toggle('tiny', scrH <= 650);
   return true;
 }
-function orderHome() { // short screens: Start goes right under the practice card, the tiles after it, so nothing overlaps (2026-12-22)
-  const t = document.getElementById('tiles'), b = document.getElementById('startBtn'), short = scrH <= 740;
+function orderHome(short) { // short screens: Start goes right under the practice card, the tiles after it, so nothing overlaps (2026-12-22)
+  const t = document.getElementById('tiles'), b = document.getElementById('startBtn');
   if (short ? b.nextElementSibling !== t : t.nextElementSibling !== b) { if (short) t.before(b); else t.after(b); }
 }
 function fitSlide() {
-  fixScreen(); orderHome();
+  fixScreen(); orderHome(scrH <= 740);
   const sl = document.getElementById('slide'); sl.style.height = '';
-  if (!document.body.classList.contains('ret') || !document.getElementById('home').classList.contains('on')) return;
-  const base = sl.getBoundingClientRect().height, wb = document.getElementById('whyBtn'), last = wb.offsetParent ? wb : document.getElementById('startBtn');
-  const tb = document.getElementById('tabs').getBoundingClientRect(), free = scrH - (innerHeight - tb.top) - 12 - (last.getBoundingClientRect().bottom + window.scrollY); // tab bar is fixed; measure content from the page top
-  sl.style.height = Math.round(Math.max(scrH <= 740 ? 112 : 168, Math.min(260, base + free))) + 'px';
+  if (!document.getElementById('home').classList.contains('on')) return;
+  const tb = document.getElementById('tabs').getBoundingClientRect(), tabTop = scrH - (innerHeight - tb.top); // tab bar is fixed; measure content from the page top
+  if (document.body.classList.contains('ret')) {
+    const base = sl.getBoundingClientRect().height, wb = document.getElementById('whyBtn'), last = wb.offsetParent ? wb : document.getElementById('startBtn');
+    const free = tabTop - 12 - (last.getBoundingClientRect().bottom + window.scrollY);
+    sl.style.height = Math.round(Math.max(scrH <= 740 ? 112 : 168, Math.min(260, base + free))) + 'px';
+  }
+  // Start would not fit between the tiles and the tab bar (it would float over the tiles): put it above them
+  if (scrH > 740 && document.getElementById('tiles').getBoundingClientRect().bottom + window.scrollY + Math.max(0, 200 - sl.offsetHeight) + 14 + document.getElementById('startBtn').offsetHeight > tabTop - 6) orderHome(true);
 }
 addEventListener('resize', () => { if (innerWidth !== scrW) requestAnimationFrame(fitSlide); });
 // keep the hero wave above the "Fully guided" label on any card height / phone width (Leo's iPhone 2026-12-21)
