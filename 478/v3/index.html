@@ -712,6 +712,18 @@
   #home .wid { margin-top: 22px !important; } /* "Why it works" card: clear gap from the buttons above (Leo 2026-12-22) */
   #home .safeline { margin: 18px 0 20px; } /* clear gap from the buttons (Leo 2026-12-22) */
   #done .more { margin: 4px 0 18px; }
+  /* once rated: one title only, the chart's, with Change beside it (Leo 2026-12-22) */
+  .calmcard.rated .askcap, .calmcard.rated .delta:empty, .calmcard:not(.rated) .calmnow { display: none; }
+  .calmcard.rated .delta:empty + .calmnow { margin-top: 0; padding-top: 0; border-top: 0; }
+  .chead { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+  .chg { flex: none; margin: -8px -8px 0 0; padding: 8px; font-size: 12.5px; color: rgba(244,241,236,.75); text-decoration: underline; text-underline-offset: 3px; }
+  /* pause button: bottom centre, under the thumb; in the flow, so it never covers anything (Leo 2026-12-22) */
+  #practice.on { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding-bottom: calc(env(safe-area-inset-bottom) + 22px); }
+  .pbtn { flex: none; width: 60px; height: 60px; margin: auto auto 0; border-radius: 50%; display: grid; place-items: center; background: rgba(8,14,32,.4); border: 1px solid rgba(244,241,236,.32); }
+  .pbtn svg { width: 22px; height: 22px; fill: rgba(244,241,236,.92); }
+  .pbtn:active { background: rgba(244,241,236,.16); }
+  body.short #pathBox { margin-top: 1vh; } body.short .rounds { margin-top: 2vh; } body.short .easysw { margin-top: 10px; } body.short .silenthint { margin-top: 6px; } body.short #practice.on { padding-bottom: calc(env(safe-area-inset-bottom) + 12px); } body.short .pbtn { width: 54px; height: 54px; }
+  .pausebox { background: rgba(8,14,32,.84); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 </style>
 </head>
 <body class="js">
@@ -785,12 +797,13 @@
   <div class="rounds" id="rounds"></div>
   <button class="easysw" id="easySw" onclick="togglePaceRun()"></button>
   <div class="silenthint" id="silentHint"></div>
+  <button class="pbtn" id="pauseBtn" aria-label="Pause" onclick="pauseTap()"><svg viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.4"/><rect x="14" y="4.5" width="4" height="15" rx="1.4"/></svg></button>
 </section>
 <div class="pausebox" id="pauseBox"><div>
   <div id="pbPause">
     <div class="cap">paused</div>
     <h2>Ready to go on?</h2>
-    <p>We’ll start again from the breath in, after a few quiet seconds.</p>
+    <p><span id="pbLeft"></span> left. We’ll go on from the same place.</p>
     <button class="start" onclick="resumeRun()">Continue</button>
   </div>
   <div id="pbEasy" hidden>
@@ -822,11 +835,11 @@
   <p class="lead" id="dLead"></p>
   <div class="card leafcard"><svg class="branch" id="dBranch" viewBox="0 0 300 110" aria-label="Your leaves"></svg><p class="leafnote" id="dLeafNote"></p></div>
   <div class="card calmcard" id="calmCard">
-    <div class="cap">How calm do you feel now?</div>
+    <div class="cap askcap">How calm do you feel now?</div>
     <div class="rate" id="rate"></div>
     <div class="ratelbl"><span>tense</span><span>very calm</span></div>
     <div class="delta" id="delta"></div>
-    <div class="calmnow" id="calmNow"><div class="cap">How calm you felt after breathing · last 7 practices</div><div id="calm1"></div></div>
+    <div class="calmnow" id="calmNow"><div class="chead"><div class="cap">How calm you felt after breathing · last 7 practices</div><button class="chg" onclick="document.getElementById('calmCard').classList.remove('rated')">Change</button></div><div id="calm1"></div></div>
   </div>
   <button class="start more" id="moreBtn" onclick="moreTap()">Breathe one more minute</button>
   <div class="install" id="install"></div>
@@ -960,8 +973,8 @@ function easyLabel() { document.getElementById('easySw').innerHTML = pace() === 
 function togglePaceRun() { // switch in the middle of the practice, without losing your place
   const nv = pace() === 'easy' ? 'normal' : 'easy', nk = nv === 'easy' ? 0.5 : 1; setPref('pace', nv);
   if (run && !run.done && !run.paused) {
-    const now = performance.now(), total = run.s, el = Math.max(0, (now - run.t0) / 1000), Tc = el / run.K; // seconds done, counts done
-    if (now >= run.readyEnd) run.t0 = now - Tc * nk * 1000; // stay at the same place in the breath
+    const now = performance.now(), total = run.s, Tc = place(now), el = Tc * run.K; // seconds done, counts done
+    run.t0 = Math.max(now, run.readyEnd) - Tc * nk * 1000; // stay at the same place in the breath
     run.K = nk; run.rounds = Math.max(Math.ceil(Tc / R + 1e-6), Math.round(Tc / R + Math.max(0, total - el) / (nk * R))); // the total time stays the same
     document.getElementById('rounds').innerHTML = run.rounds <= 16 ? '<i></i>'.repeat(run.rounds) : ''; document.getElementById('rounds').style.gap = run.rounds > 8 ? '6px' : '8px';
   }
@@ -1076,7 +1089,7 @@ document.addEventListener('pointerdown', () => { if (ac && (acDirty || ac.state 
 const audible = () => run && run.amb !== 'silent';
 function breathSound(k, dur) {
   if (ac && ac.state !== 'running') ac.resume().catch(() => {});
-  if (!ac || k === 1 || !audible() || run.amb === 'rain') return;
+  if (!ac || k === 1 || !audible() || run.amb === 'rain' || dur < 1) return; // under 1 s left after a pause: no scrap of a breath
   const mouth = k === 2, t0 = ac.currentTime, src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
   const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = mouth ? 0.7 : 1.1;
   const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t0); const peak = mouth ? 0.32 : 0.22;
@@ -1292,7 +1305,8 @@ function branchRow(n) {
 function branchSVG(total, grow) { const k = total ? ((total - 1) % 7) + 1 : 0; return leafSVG(k, grow ? k - 1 : -1, -1); }
 
 // ---------- the session ----------
-const READY = 5, READY_FIRST = 5; // Leo 2026-12-21: ~2 s quiet to settle, then a 3-s 'Get ready'; no long instruction
+const READY = 5, READY_FIRST = 5, READY_BACK = 4; // READY_BACK = the count-in after a pause
+// Leo 2026-12-21: ~2 s quiet to settle, then a 3-s 'Get ready'; no long instruction
 let run = null, preRun = 0;
 function startTap() { // Leo 2026-12-21: "How calm do you feel?" before the practice only the very first time
   if (!doneDays().length) { preCalm(); return; }
@@ -1321,13 +1335,16 @@ function go(d) { // called from a tap (audio is already made there); d = a set l
   show('practice'); requestAnimationFrame(tick);
 }
 function wake() { try { navigator.wakeLock?.request('screen').then(w => { if (run) run.wake = w; else w.release(); }).catch(() => {}); } catch (e) {} }
+// where we are in the practice, in counts; during the count-in after a pause it stands still at run.from
+function place(now) { return now < run.readyEnd ? run.from || 0 : Math.max(0, (now - run.t0) / 1000 / run.K); }
+const BACK = ['We go on with the breath in.', 'Breathe in, then we go on with the hold.', 'Breathe in, then we go on with the breath out.'];
 function tick(now) {
   if (!run || run.done || run.paused) return;
-  const Ts = (now - run.t0) / 1000, T = Ts / run.K, ready = now < run.readyEnd; // T in counts
+  const ready = now < run.readyEnd, back = ready && run.from != null, T = back ? run.from : (now - run.t0) / 1000 / run.K; // T in counts
   document.getElementById('pDay').textContent = fmt((run.rounds * R - Math.max(0, T)) * run.K);
   drawPath(document.getElementById('pathSvg'), T, { speed: 20, hi: 70, lo: 190, rounds: run.rounds, from: 0 });
   const pw = document.getElementById('pw'), pn = document.getElementById('pn'), ph = document.getElementById('ph');
-  if (ready) { const left = run.readyEnd - now, quiet = left > 3000; pw.textContent = quiet ? '' : 'Get ready'; pn.textContent = quiet ? '' : Math.ceil(left / 1000); ph.textContent = quiet ? '' : 'We start with a breath in.'; }
+  if (ready) { const left = run.readyEnd - now, quiet = !back && left > 3000; pw.textContent = quiet ? '' : 'Get ready'; pn.textContent = quiet ? '' : Math.ceil(left / 1000); ph.textContent = quiet ? '' : back && run.from > 0 ? BACK[phaseAt(run.from % R).i] : 'We start with a breath in.'; }
   else if (T >= run.rounds * R) { finish(); return; }
   else {
     const r = Math.floor(T / R), p = phaseAt(T % R), idx = r * 3 + p.i;
@@ -1342,7 +1359,7 @@ function tick(now) {
   }
   requestAnimationFrame(tick);
 }
-// #1: pause when the phone locks or you switch apps; "Continue" picks up from the start of that breath
+// #1: pause when the phone locks or you switch apps; "Continue" picks up from the same second (Leo 2026-12-22)
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'hidden') return;
   acDirty = true;
@@ -1350,8 +1367,11 @@ document.addEventListener('visibilitychange', () => {
     pauseRun(false);
   }
 });
+function pauseTap() { if (run && !run.done && !run.paused) pauseRun(false); }
 function pauseRun(easy) {
-  run.paused = performance.now(); rainStop(0.2); bgRain.stop();
+  const now = performance.now(); run.from = place(now); run.paused = now; rainStop(0.2); bgRain.stop();
+  if (ac && master) { const g = master.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.0001, t + 0.3); } // the breath sound stops too
+  document.getElementById('pbLeft').textContent = fmt((run.rounds * R - run.from) * run.K);
   try { run.wake?.release(); } catch (e) {} run.wake = null;
   document.getElementById('pbPause').hidden = easy; document.getElementById('pbEasy').hidden = !easy;
   document.getElementById('pauseBox').classList.add('on');
@@ -1361,15 +1381,14 @@ function endTap() {
   const now = performance.now(), asked = +pref('easyAsk', 0);
   if (run && !run.done && !run.paused && run.K === 1 && now >= run.readyEnd && (now - run.t0) / 1000 < 2 * R && asked < 2) {
     setPref('easyAsk', asked + 1); pauseRun(true);
-    if (ac) { const g = master.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.0001, t + 0.3); } // the breath sound stops too
     return;
   }
   stopNow();
 }
 function easyFromEnd() {
   if (!run || !run.paused) return;
-  const r = Math.max(0, Math.floor((run.paused - run.t0) / 1000 / run.K / R));
-  setPref('pace', 'easy'); run.K = 0.5; run.t0 = run.paused - r * R * run.K * 1000 - 1; // same round, from its breath in
+  const r = Math.max(0, Math.floor(run.from / R));
+  setPref('pace', 'easy'); run.K = 0.5; run.from = r * R; // same round, from its breath in
   run.rounds = r + Math.max(1, Math.round((run.s - r * R) / (R * run.K)));
   document.getElementById('rounds').innerHTML = run.rounds <= 16 ? '<i></i>'.repeat(run.rounds) : ''; document.getElementById('rounds').style.gap = run.rounds > 8 ? '6px' : '8px';
   easyLabel(); ping('easy', 0); resumeRun();
@@ -1377,8 +1396,7 @@ function easyFromEnd() {
 function resumeRun() {
   if (!run || !run.paused) return;
   audioInit(true); // a fresh sound, made in this tap
-  const T = (run.paused - run.t0) / 1000 / run.K, r = Math.max(0, Math.min(run.rounds - 1, Math.floor(Math.max(0, T) / R))), now = performance.now();
-  run.readyEnd = now + READY * 1000; run.t0 = run.readyEnd - r * R * run.K * 1000; run.last = -1; run.paused = 0;
+  run.readyEnd = performance.now() + READY_BACK * 1000; run.t0 = run.readyEnd - run.from * run.K * 1000; run.last = -1; run.paused = 0;
   document.getElementById('pauseBox').classList.remove('on');
   if (hasRain(run.amb)) rainStart(0.5); bgRain.play();
   wake(); requestAnimationFrame(tick);
@@ -1390,7 +1408,7 @@ function endRun() {
   document.getElementById('pauseBox').classList.remove('on');
 }
 function stopNow() {
-  if (run && !run.done) { ping('stop', Math.max(0, ((run.paused || performance.now()) - run.t0) / 60000), null, statKey()); run.done = true; }
+  if (run && !run.done) { ping('stop', (run.paused ? run.from : place(performance.now())) * run.K / 60, null, statKey()); run.done = true; }
   if (run) endRun(); run = null; home();
 }
 function finish() {
@@ -1433,7 +1451,7 @@ function rate(v) {
   [...document.querySelectorAll('#rate button')].forEach((b, i) => b.classList.toggle('sel', i + 1 === v));
   calmNow(true); document.getElementById('calmCard').classList.add('rated');
   const firstEver = doneDays().length === 1 && (st.days[k].n || 1) === 1, b = firstEver ? st.days[k].before : 0; // Before → now only after the very first practice (Leo 2026-12-21)
-  document.getElementById('delta').innerHTML = (b ? `Before <b>${b}</b> → now <b>${v}</b>${v > b ? `<span>${v - b} ${v - b === 1 ? 'point' : 'points'} calmer</span>` : ''}` : '') + ` <button class="rlink" onclick="document.getElementById('calmCard').classList.remove('rated')">Change</button>`;
+  document.getElementById('delta').innerHTML = (b ? `Before <b>${b}</b> → now <b>${v}</b>${v > b ? `<span>${v - b} ${v - b === 1 ? 'point' : 'points'} calmer</span>` : ''}` : '');
 }
 function calmNow(grow) { // the last 7 rated practices, the one just done on the right (Leo 2026-12-22: practices, not days)
   const cal = st.last || [], box = document.getElementById('calm1');
