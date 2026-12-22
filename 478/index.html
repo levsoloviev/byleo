@@ -224,6 +224,10 @@
   html, body { background: #15233F; }
   /* leaves photo runs on behind the screenshots and "What you get", then fades into navy (Leo 2026-12-21) */
   body { background: linear-gradient(180deg, rgba(21,35,63,.25) 0%, rgba(21,35,63,.7) 300px, #15233F 560px), url(app/rain/forest.jpg) center top/auto 720px no-repeat, #15233F; }
+  /* wide windows (desktop): the leaves fill the whole width, no blue strips at the sides (Leo 2026-12-22) */
+  @media (min-width: 1081px) {
+    body { background: linear-gradient(180deg, rgba(21,35,63,.25) 0%, rgba(21,35,63,.62) 45vh, #15233F min(100vh, 66vw)), url(app/rain/forest.jpg) center top/100% auto no-repeat, #15233F; }
+  }
   .hero { padding-top: 40px; }
   .hero .icon { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 12px 34px rgba(0,0,0,.5); }
   .iconw { width: 64px; height: 64px; } .iconw .breath, .iconw .flash { display: none; }
