@@ -709,6 +709,7 @@
   @media (min-width: 841px) {
     body.ondone::before { background: linear-gradient(180deg, rgba(21,35,63,.3) 0%, rgba(21,35,63,.62) 45vh, #15233F 100vh), url(rain/forest.jpg) center top/cover no-repeat, #15233F; }
   }
+  #home .wid { margin-top: 22px !important; } /* "Why it works" card: clear gap from the buttons above (Leo 2026-12-22) */
   #home .safeline { margin: 18px 0 20px; } /* clear gap from the buttons (Leo 2026-12-22) */
   #done .more { margin: 4px 0 18px; }
 </style>
@@ -1201,8 +1202,9 @@ function orderHome(short) { // short screens: Start goes right under the practic
   if (short ? b.nextElementSibling !== t : t.nextElementSibling !== b) { if (short) t.before(b); else t.after(b); }
 }
 function fitSlide() {
-  fixScreen(); orderHome(scrH <= 740);
-  const sl = document.getElementById('slide'); sl.style.height = '';
+  const sl = document.getElementById('slide');
+  if (!fixScreen() && widOpen && sl.style.height && document.body.classList.contains('ret')) return; // opening "Why it works" must not resize the practice card
+  orderHome(scrH <= 740); sl.style.height = '';
   if (!document.getElementById('home').classList.contains('on')) return;
   const tb = document.getElementById('tabs').getBoundingClientRect(), tabTop = scrH - (innerHeight - tb.top); // tab bar is fixed; measure content from the page top
   if (document.body.classList.contains('ret')) {
