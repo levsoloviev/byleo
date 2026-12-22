@@ -883,15 +883,18 @@ const TEST = KEY !== 's478', FROM_MAIL = new URLSearchParams(location.search).ge
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const st = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
 st.days = st.days || {}; // { 'YYYY-MM-DD': { n: practices that day, calm: 1..10, before: 1..10 } }
+// st.last = calm ratings (1..10) of the last 7 rated practices, oldest first; several can be from one day (Leo 2026-12-22)
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} keepUrl(); };
 // the page address keeps a tiny copy of the days, so "Add to Home Screen" carries the leaves over (as in the live app)
-function packStars() { const d = Object.entries(st.days || {}).sort().map(([k, v]) => k.replace(/-/g, '') + '.' + (v.calm || 0) + '.' + (v.before || 0)).join('_'); return d ? 's=' + d : ''; }
+function packStars() { const d = Object.entries(st.days || {}).sort().map(([k, v]) => k.replace(/-/g, '') + '.' + (v.calm || 0) + '.' + (v.before || 0)).join('_'); const c = (st.last || []).map(v => v.toString(16)).join(''); return d ? 's=' + d + (c ? '&c=' + c : '') : ''; } // c = the last 7 ratings, one hex digit each
 /* u=1 in the address: the update note was already seen, carried to the Home Screen app (own storage on iPhone) */
 function keepUrl() { try { let seenU = null; try { seenU = localStorage.getItem(KEY + '.upd2'); } catch (e) {} const p = packStars(), keep = new URLSearchParams(location.search).get('out'), u = location.pathname + (p || keep || seenU ? '?' + [p, keep ? 'out=' + keep : '', seenU ? 'u=1' : ''].filter(Boolean).join('&') : ''); if (u !== location.pathname + location.search) history.replaceState(null, '', u); } catch (e) {} }
 (() => { try {
   const q = new URLSearchParams(location.search), d = q.get('s'), k8 = x => x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6, 8);
   if (q.get('u') === '1') { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} } // update note already seen (carried in the address)
   if (d) d.split('_').forEach(x => { const [k, c, b] = x.split('.'); if (/^\d{8}$/.test(k) && !st.days[k8(k)]) st.days[k8(k)] = { n: 1, calm: +c || 0, before: +b || 0 }; });
+  // new Home Screen app: take the ratings from the address; people from the older version: from their days
+  if (!st.last || !st.last.length) st.last = /^[1-9a]{1,7}$/.test(q.get('c') || '') ? [...q.get('c')].map(x => parseInt(x, 16)) : Object.keys(st.days).sort().map(k => st.days[k].calm).filter(Boolean).slice(-7);
 } catch (e) {} })();
 const dayKey = d => { const z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
 const today = () => dayKey(new Date(Date.now() - 4 * 3600e3)); // a day ends at 4 a.m.
@@ -1170,7 +1173,7 @@ function render() {
   const back = document.getElementById('back');
   if (returning) {
     const fullWait = !doneToday && total % 7 === 0, k = doneToday ? ((total - 1) % 7) + 1 : fullWait ? 7 : total % 7, wait = doneToday || fullWait ? -1 : k, branches = Math.floor(total / 7); // a full branch on screen counts too (Leo 2026-12-21: day 28 = 1 tree)
-    const cal = doneDays().slice(-7).map(x => st.days[x].calm).filter(Boolean), avg = cal.length >= 3 ? cal.reduce((a, b) => a + b, 0) / cal.length : 0;
+    const cal = st.last || [], avg = cal.length >= 3 ? cal.reduce((a, b) => a + b, 0) / cal.length : 0;
     back.innerHTML = `<svg class="branch" viewBox="0 0 300 110" aria-label="Your leaves">${leafSVG(k, -1, wait)}</svg>` +
       branchRow(branches) +
       `<p class="bt">${doneToday ? '<b>Today’s leaf is here.</b><span class="bt2">Come back any time today: before a hard call, or in bed tonight.</span>' : fullWait ? `<b>Day ${total + 1}</b> · your branch is full. Today a new one begins.` : `<b>Day ${total + 1}</b> · today’s leaf is waiting.`}</p>` +
@@ -1253,7 +1256,7 @@ function openPick(kind) {
 }
 const CALMC = v => { const R = [217, 101, 79], Y = [242, 199, 107], B = [143, 180, 232], t = Math.max(0, Math.min(1, (v - 1) / 9)), [a, b, u] = t < .5 ? [R, Y, t * 2] : [Y, B, (t - .5) * 2]; return 'rgb(' + a.map((x, i) => Math.round(x + (b[i] - x) * u)).join(',') + ')'; };
 const bars = (calm, cols) => Array.from({ length: cols }, (_, i) => calm[i] ? `<div style="height:${calm[i] * 10}%;--c:${CALMC(calm[i])}"></div>` : '<div class="empty"></div>').join('');
-const calmChart = (cal, cols) => `<div class="chart"><div class="ax"><span>very calm</span><span>tense</span></div><div><div class="plot"><div class="calm" style="grid-template-columns:repeat(${cols},1fr)">${bars(cal, cols)}</div></div><div class="calmlbl at" style="grid-template-columns:repeat(${cols},1fr)"><span style="grid-column:${Math.max(1, cal.length)}">today</span></div></div></div>`;
+const calmChart = (cal, cols) => `<div class="chart"><div class="ax"><span>very calm</span><span>tense</span></div><div><div class="plot"><div class="calm" style="grid-template-columns:repeat(${cols},1fr)">${bars(cal, cols)}</div></div><div class="calmlbl at" style="grid-template-columns:repeat(${cols},1fr)"><span style="grid-column:${Math.max(1, cal.length)}">now</span></div></div></div>`;
 let hiT;
 function hiShow(again) {
   const p = document.getElementById('hiline'), ph = document.getElementById('introPh');
@@ -1391,6 +1394,7 @@ function stopNow() {
   if (run) endRun(); run = null; home();
 }
 function finish() {
+  ratedNow = false;
   run.done = true; endRun(); // no singing bowl at all (Leo 2026-12-21)
   const k = today(), first = !Object.keys(st.days).length, again = !!st.days[k];
   st.days[k] = { n: (st.days[k]?.n || 0) + 1, calm: st.days[k]?.calm || 0, before: preRun || st.days[k]?.before || 0 };
@@ -1410,7 +1414,7 @@ function finish() {
   chain += run.s; document.getElementById('moreBtn').style.display = chain >= 300 ? 'none' : '';
   coachShow(); // 'New here?' goes away after the first practice
   renderInstall(); renderRemind();
-  setTimeout(() => calmNow(false), 0);
+  calmNow(false); // hidden until this practice is rated
   document.getElementById('rate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button style="--c:${CALMC(v)}" onclick="rate(${v})" class="">${v}</button>`).join('');
   show('done');
 }
@@ -1422,16 +1426,18 @@ function preCalm() {
 }
 // #8: the sound is unlocked in this very tap; the practice starts 0.55 s later (the circle fills first)
 function pickPre(v, b) { const box = b.parentNode; if (box.dataset.busy) return; box.dataset.busy = 1; audioInit(true); preRun = v; box.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); setTimeout(() => { delete box.dataset.busy; go(); }, 550); }
+let ratedNow = false; // this practice already has its bar ('Change' then replaces it, no second bar)
 function rate(v) {
-  const k = today(); if (!st.days[k]) return; st.days[k].calm = v; save();
+  const k = today(); if (!st.days[k]) return; st.days[k].calm = v;
+  st.last = [...(ratedNow ? st.last.slice(0, -1) : st.last || []), v].slice(-7); ratedNow = true; save();
   [...document.querySelectorAll('#rate button')].forEach((b, i) => b.classList.toggle('sel', i + 1 === v));
   calmNow(true); document.getElementById('calmCard').classList.add('rated');
   const firstEver = doneDays().length === 1 && (st.days[k].n || 1) === 1, b = firstEver ? st.days[k].before : 0; // Before → now only after the very first practice (Leo 2026-12-21)
   document.getElementById('delta').innerHTML = (b ? `Before <b>${b}</b> → now <b>${v}</b>${v > b ? `<span>${v - b} ${v - b === 1 ? 'point' : 'points'} calmer</span>` : ''}` : '') + ` <button class="rlink" onclick="document.getElementById('calmCard').classList.remove('rated')">Change</button>`;
 }
-function calmNow(grow) { // the last 7 days you breathed, today's bar in place
-  const list = doneDays().slice(-7), cal = list.map(k => st.days[k].calm || 0), box = document.getElementById('calm1');
-  if (!cal[cal.length - 1]) { document.getElementById('calmNow').classList.remove('on'); return; }
+function calmNow(grow) { // the last 7 rated practices, the one just done on the right (Leo 2026-12-22: practices, not days)
+  const cal = st.last || [], box = document.getElementById('calm1');
+  if (!ratedNow || !cal.length) { document.getElementById('calmNow').classList.remove('on'); return; }
   document.getElementById('calmNow').classList.add('on'); box.innerHTML = calmChart(cal, 7);
   if (grow) { const last = box.querySelector('.calm').children[cal.length - 1], h = last.style.height; last.style.height = '3px'; void last.offsetHeight; setTimeout(() => { last.style.height = h; }, 40); }
 }
