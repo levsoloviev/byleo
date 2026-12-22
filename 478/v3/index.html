@@ -1305,7 +1305,7 @@ function branchRow(n) {
 function branchSVG(total, grow) { const k = total ? ((total - 1) % 7) + 1 : 0; return leafSVG(k, grow ? k - 1 : -1, -1); }
 
 // ---------- the session ----------
-const READY = 5, READY_FIRST = 5, READY_BACK = 4; // READY_BACK = the count-in after a pause
+const READY = 5, READY_FIRST = 5;
 // Leo 2026-12-21: ~2 s quiet to settle, then a 3-s 'Get ready'; no long instruction
 let run = null, preRun = 0;
 function startTap() { // Leo 2026-12-21: "How calm do you feel?" before the practice only the very first time
@@ -1335,16 +1335,15 @@ function go(d) { // called from a tap (audio is already made there); d = a set l
   show('practice'); requestAnimationFrame(tick);
 }
 function wake() { try { navigator.wakeLock?.request('screen').then(w => { if (run) run.wake = w; else w.release(); }).catch(() => {}); } catch (e) {} }
-// where we are in the practice, in counts; during the count-in after a pause it stands still at run.from
-function place(now) { return now < run.readyEnd ? run.from || 0 : Math.max(0, (now - run.t0) / 1000 / run.K); }
-const BACK = ['We go on with the breath in.', 'Breathe in, then we go on with the hold.', 'Breathe in, then we go on with the breath out.'];
+// where we are in the practice, in counts (0 during the opening Get ready)
+function place(now) { return now < run.readyEnd ? 0 : Math.max(0, (now - run.t0) / 1000 / run.K); }
 function tick(now) {
   if (!run || run.done || run.paused) return;
-  const ready = now < run.readyEnd, back = ready && run.from != null, T = back ? run.from : (now - run.t0) / 1000 / run.K; // T in counts
+  const ready = now < run.readyEnd, T = (now - run.t0) / 1000 / run.K; // T in counts
   document.getElementById('pDay').textContent = fmt((run.rounds * R - Math.max(0, T)) * run.K);
   drawPath(document.getElementById('pathSvg'), T, { speed: 20, hi: 70, lo: 190, rounds: run.rounds, from: 0 });
   const pw = document.getElementById('pw'), pn = document.getElementById('pn'), ph = document.getElementById('ph');
-  if (ready) { const left = run.readyEnd - now, quiet = !back && left > 3000; pw.textContent = quiet ? '' : 'Get ready'; pn.textContent = quiet ? '' : Math.ceil(left / 1000); ph.textContent = quiet ? '' : back && run.from > 0 ? BACK[phaseAt(run.from % R).i] : 'We start with a breath in.'; }
+  if (ready) { const left = run.readyEnd - now, quiet = left > 3000; pw.textContent = quiet ? '' : 'Get ready'; pn.textContent = quiet ? '' : Math.ceil(left / 1000); ph.textContent = quiet ? '' : 'We start with a breath in.'; }
   else if (T >= run.rounds * R) { finish(); return; }
   else {
     const r = Math.floor(T / R), p = phaseAt(T % R), idx = r * 3 + p.i;
@@ -1359,7 +1358,7 @@ function tick(now) {
   }
   requestAnimationFrame(tick);
 }
-// #1: pause when the phone locks or you switch apps; "Continue" picks up from the same second (Leo 2026-12-22)
+// #1: pause when the phone locks or you switch apps; "Continue" goes on from the same second, at once, no count-in (Leo 2026-12-22)
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'hidden') return;
   acDirty = true;
@@ -1396,7 +1395,7 @@ function easyFromEnd() {
 function resumeRun() {
   if (!run || !run.paused) return;
   audioInit(true); // a fresh sound, made in this tap
-  run.readyEnd = performance.now() + READY_BACK * 1000; run.t0 = run.readyEnd - run.from * run.K * 1000; run.last = -1; run.paused = 0;
+  run.readyEnd = performance.now(); run.t0 = run.readyEnd - run.from * run.K * 1000; run.last = -1; run.paused = 0;
   document.getElementById('pauseBox').classList.remove('on');
   if (hasRain(run.amb)) rainStart(0.5); bgRain.play();
   wake(); requestAnimationFrame(tick);
