@@ -666,7 +666,7 @@
   .isafe a { color: #F7E3B0; text-decoration: underline; text-underline-offset: 3px; }
   .bt2 { display: block; margin-top: 6px; font-size: 13px; line-height: 1.45; color: rgba(244,241,236,.6); }
   /* returning visitors: no intro above, so the practice card can breathe (Leo 2026-12-21) */
-  body.ret #home .slide { padding: 22px; border-radius: 30px; transition: height .3s; }
+  body.ret #home .slide { padding: 22px; border-radius: 30px; }
   body.ret #home .slide svg#heroSvg { top: 0; }
   body.ret #home .slide h3 { font-size: 30px; margin: 8px 0 4px; }
   body.ret #home .slide .meta { font-size: 15px; }
@@ -693,18 +693,17 @@
 
   /* v3 (2026-12-22): Start is always in sight, just above the tab bar, on any phone height */
   #home .start { position: sticky; bottom: calc(env(safe-area-inset-bottom) + 94px); z-index: 5; box-shadow: 0 10px 28px rgba(6,10,24,.55); }
-  @media (max-height: 740px) {
-    #home .intro { padding: 13px 15px 10px; }
-    #home .intro h2.lsub { font-size: 18.5px; }
-    #home .intro p.hiline.on { margin-top: 8px; margin-bottom: 6px; }
-    #home .tq { font-size: 14px; margin-top: 4px; padding-top: 6px; }
-    #home .leafline { display: none; }
-    body:not(.ret) #home .slide { height: 104px; padding: 12px 18px; }
-    body.ret #home .slide { padding: 14px 20px; } body.ret #home .slide h3 { font-size: 24px; margin: 4px 0 2px; }
-  }
-  @media (max-height: 650px) { #home .tq { display: none; } }
+  /* body.short / body.tiny are set once by fixScreen(), not by the live height: iPhone changes the height while you scroll */
+  body.short #home .intro { padding: 13px 15px 10px; }
+  body.short #home .intro h2.lsub { font-size: 18.5px; }
+  body.short #home .intro p.hiline.on { margin-top: 8px; margin-bottom: 6px; }
+  body.short #home .tq { font-size: 14px; margin-top: 4px; padding-top: 6px; }
+  body.short #home .leafline { display: none; }
+  body.short:not(.ret) #home .slide { height: 104px; padding: 12px 18px; }
+  body.short.ret #home .slide { padding: 14px 20px; } body.short.ret #home .slide h3 { font-size: 24px; margin: 4px 0 2px; }
+  body.tiny #home .tq { display: none; }
   .calmlbl.at { display: grid; } .calmlbl.at span { justify-self: center; white-space: nowrap; }
-  @media (max-height: 740px) { #home .tiles { margin-top: 14px; } }
+  body.short #home .tiles { margin-top: 14px; }
   #home .safeline { margin: 18px 0 20px; } /* clear gap from the buttons (Leo 2026-12-22) */
   #done .more { margin: 4px 0 18px; }
 </style>
@@ -1183,27 +1182,36 @@ let nightOff = 0, widOpen = 0;
 document.querySelectorAll('.sheet').forEach(sh => { sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); const b = document.createElement('button'); b.className = 'sx'; b.setAttribute('aria-label', 'Close'); b.textContent = '×'; b.onclick = closeSheets; sh.appendChild(b); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
 // returning visitors: grow the practice card into the free space above the tab bar, never pushing Start under it
+// the screen size is read once (and again only when the width changes, e.g. the phone is turned). Hiding and showing the
+// browser bar while scrolling changes only the height: the page must not move then (Leo's iPhone 2026-12-22: the card jumped)
+let scrW = 0, scrH = 0;
+function fixScreen() {
+  if (innerWidth === scrW) return false;
+  scrW = innerWidth; scrH = innerHeight;
+  document.body.classList.toggle('short', scrH <= 740); document.body.classList.toggle('tiny', scrH <= 650);
+  return true;
+}
 function orderHome() { // short screens: Start goes right under the practice card, the tiles after it, so nothing overlaps (2026-12-22)
-  const t = document.getElementById('tiles'), b = document.getElementById('startBtn'), short = innerHeight <= 740;
+  const t = document.getElementById('tiles'), b = document.getElementById('startBtn'), short = scrH <= 740;
   if (short ? b.nextElementSibling !== t : t.nextElementSibling !== b) { if (short) t.before(b); else t.after(b); }
 }
 function fitSlide() {
-  orderHome();
+  fixScreen(); orderHome();
   const sl = document.getElementById('slide'); sl.style.height = '';
   if (!document.body.classList.contains('ret') || !document.getElementById('home').classList.contains('on')) return;
   const base = sl.getBoundingClientRect().height, wb = document.getElementById('whyBtn'), last = wb.offsetParent ? wb : document.getElementById('startBtn');
-  const free = document.getElementById('tabs').getBoundingClientRect().top - 12 - (last.getBoundingClientRect().bottom + window.scrollY); // tab bar is fixed; measure content from the page top
-  sl.style.height = Math.round(Math.max(innerHeight <= 740 ? 112 : 168, Math.min(260, base + free))) + 'px';
+  const tb = document.getElementById('tabs').getBoundingClientRect(), free = scrH - (innerHeight - tb.top) - 12 - (last.getBoundingClientRect().bottom + window.scrollY); // tab bar is fixed; measure content from the page top
+  sl.style.height = Math.round(Math.max(scrH <= 740 ? 112 : 168, Math.min(260, base + free))) + 'px';
 }
-addEventListener('resize', () => requestAnimationFrame(fitSlide));
+addEventListener('resize', () => { if (innerWidth !== scrW) requestAnimationFrame(fitSlide); });
 // keep the hero wave above the "Fully guided" label on any card height / phone width (Leo's iPhone 2026-12-21)
 function placeWave() { // wave sits in the middle between the card's top edge and "Fully guided" (Leo's iPhone 2026-12-21)
   const sl = document.getElementById('slide'), cap = sl.querySelector('.cap');
   if (!sl.offsetParent) return;
-  const ps = hero.querySelectorAll('path,circle'); if (!ps.length) return;
+  const ps = hero.querySelectorAll('path'); if (!ps.length) return; // the line only: the moving dot must not change the card's size (2026-12-22)
   let top = 1e9, bottom = -1e9;
   ps.forEach(p => { if ((p.getAttribute('fill') || '').startsWith('url')) return; const r = p.getBoundingClientRect(); if (r.height || r.width) { top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); } });
-  const card = sl.getBoundingClientRect(), room = cap.getBoundingClientRect().top - card.top, waveH = bottom - top, need = waveH + 36;
+  const card = sl.getBoundingClientRect(), room = cap.getBoundingClientRect().top - card.top, waveH = bottom - top, need = waveH + 44;
   if (room < need - 1) { sl.style.height = Math.round(card.height + need - room) + 'px'; return; } // make room first, centre on the next pass
   const cur = parseFloat((hero.style.transform.match(/-?[\d.]+/) || [0])[0]), shift = card.top + room / 2 - (top + bottom) / 2;
   if (Math.abs(shift) > 0.5) hero.style.transform = 'translateY(' + Math.round(cur + shift) + 'px)';
@@ -1491,7 +1499,7 @@ function closeUpd() { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e
   if (!force && !seen && !doneDays().length) { try { localStorage.setItem(KEY + '.upd2', '1'); } catch (e) {} keepUrl(); return; }
   if (force || !seen) { document.getElementById('upd').hidden = false; widOpen = 1; }
   keepUrl(); })(); // keepUrl drops ?upd so a Home Screen icon never keeps it
-render(); show('home');
+fixScreen(); render(); show('home');
 ping('open', 0); if (FROM_MAIL) ping('mail', 0);
 
 </script>
