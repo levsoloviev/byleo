@@ -1417,7 +1417,7 @@ function finish() {
   st.days[k] = { n: (st.days[k]?.n || 0) + 1, calm: st.days[k]?.calm || 0, before: preRun || st.days[k]?.before || 0 };
   save();
   const total = doneDays().length;
-  ping('finish', run.rounds * R * run.K / 60, { f: first ? 1 : 0 }, statKey()); pushDone();
+  ping('finish', run.rounds * R * run.K / 60, { f: first ? 1 : 0 }, statKey()); pushDone(); noteLast();
   document.getElementById('delta').innerHTML = ''; document.getElementById('calmCard').classList.remove('rated'); // every practice gets its own rating, even a 2nd one the same day (Leo 2026-12-21)
   const fullBranch = total % 7 === 0;
   document.getElementById('dTitle').textContent = first ? 'Your first leaf.' : 'Beautiful work.';
@@ -1464,6 +1464,9 @@ const canPush = () => !TEST && standalone && 'serviceWorker' in navigator && 'Pu
 function defTime() { const d = new Date(Date.now() + 7 * 60e3), z = n => String(n).padStart(2, '0'); return z(d.getHours()) + ':' + z(Math.floor(d.getMinutes() / 15) * 15); } // about now
 const tzNow = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return 'UTC'; } };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// tells sw.js the last practice day, so "Missed a few days?" comes only after a real break (Leo 2026-12-22). Stays on this phone.
+function noteLast() { try { const d = doneDays().pop(); if (d && window.caches) caches.open('care-478').then(c => c.put(new URL('__care/last', location.origin + location.pathname.replace(/[^/]*$/, '')).href, new Response(d))).catch(() => {}); } catch (e) {} }
+noteLast();
 const pushPost = (path, o) => fetch(PUSH + path, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(o) });
 async function pushSub() { const reg = await navigator.serviceWorker.ready; return reg.pushManager.getSubscription(); }
 function renderRemind() {
