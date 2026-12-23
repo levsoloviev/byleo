@@ -386,6 +386,16 @@
   #practice.rain::before { background: rgba(6,10,24,0); }
   #practice.rain .word .h, #practice.rain .ptop button { color: rgba(244,241,236,.8); }
   #practice.rain .ptop button { border-color: rgba(244,241,236,.3); background: rgba(8,14,32,.25); }
+  /* the soft ending (Leo 2026-12-23): the controls and words fade, the ball glides on, then the screen melts into the leaves */
+  #practice .ptop, #practice .word, #practice .rounds, #practice .easysw, #practice .pbtn { transition: opacity .9s ease; }
+  #practice.coda { pointer-events: none; }
+  #practice.coda .ptop, #practice.coda .word, #practice.coda .rounds, #practice.coda .easysw, #practice.coda .pbtn, #practice.coda .silenthint { opacity: 0 !important; }
+  #practice #pathBox { transition: opacity .9s ease; }
+  #practice.coda.out #pathBox { opacity: 0; }
+  .screen.softin, .tabs.softin { animation: softIn 1.5s ease both; }
+  #done.softin .branch .lfn { animation-delay: .9s; } /* the leaf grows once the screen can be seen */
+  #pickDone[hidden] { display: none; }
+  @keyframes softIn { from { opacity: 0; } to { opacity: 1; } }
   .silenthint { text-align: center; font-size: 12px; color: rgba(244,241,236,.55); margin-top: 14px; min-height: 16px; transition: opacity .6s; }
   .pausebox { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; background: rgba(8,14,32,.94); }
   .pausebox.on { display: flex; }
@@ -885,7 +895,7 @@
   <div class="in"><div class="install" id="install2"></div><button class="start" onclick="closeSheets()">Got it</button></div>
 </div>
 <div class="sheet" id="pick" onclick="if(event.target===this)closeSheets()">
-  <div class="in"><div class="cap" id="pickCap"></div><div id="pickList"></div></div>
+  <div class="in"><div class="cap" id="pickCap"></div><div id="pickList"></div><button class="start" id="pickDone" onclick="closeSheets()" hidden>Done</button></div>
 </div>
 
 <script>
@@ -1085,17 +1095,17 @@ function audioInit(fresh) {
   for (let i = 0; i < d.length; i++) { s = (s * 16807) % 2147483647; d[i] = (s / 2147483647) * 2 - 1; }
   rainBufFor(c); // decode the rain now, during the 3-s Get ready
 }
-document.addEventListener('pointerdown', () => { if (ac && (acDirty || ac.state !== 'running') && !(run && run.paused)) { audioInit(true); if (run && !run.done && hasRain(run.amb)) rainStart(0.5); } }, true);
-const audible = () => run && run.amb !== 'silent';
+document.addEventListener('pointerdown', () => { if (ac && (acDirty || ac.state !== 'running') && !(run && run.paused)) { audioInit(true); if (pv) pvPlay(pv); else if (run && !run.done && hasRain(run.amb)) rainStart(0.5); } }, true);
+const audible = () => pv ? pv !== 'silent' : run && run.amb !== 'silent';
 function breathSound(k, dur) {
   if (ac && ac.state !== 'running') ac.resume().catch(() => {});
-  if (!ac || k === 1 || !audible() || run.amb === 'rain' || dur < 1) return; // under 1 s left after a pause: no scrap of a breath
+  if (!ac || k === 1 || !audible() || (pv || run.amb) === 'rain' || dur < 1) return; // under 1 s left after a pause: no scrap of a breath
   const mouth = k === 2, t0 = ac.currentTime, src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
   const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = mouth ? 0.7 : 1.1;
   const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t0); const peak = mouth ? 0.32 : 0.22;
   if (k === 0) { bp.frequency.setValueAtTime(700, t0); bp.frequency.linearRampToValueAtTime(1500, t0 + dur); g.gain.linearRampToValueAtTime(peak, t0 + dur * 0.45); g.gain.linearRampToValueAtTime(peak * 0.7, t0 + dur * 0.85); g.gain.linearRampToValueAtTime(0.0001, t0 + dur); }
   else { bp.frequency.setValueAtTime(750, t0); bp.frequency.linearRampToValueAtTime(420, t0 + dur); g.gain.linearRampToValueAtTime(peak, t0 + 0.6); g.gain.linearRampToValueAtTime(peak * 0.55, t0 + dur * 0.7); g.gain.linearRampToValueAtTime(0.0001, t0 + dur); }
-  src.connect(bp); bp.connect(g); g.connect(master); src.start(t0); src.stop(t0 + dur + 0.1);
+  src.connect(bp); bp.connect(g); g.connect(pv ? pvOut : master); src.start(t0); src.stop(t0 + dur + 0.1);
 }
 function bowl(f0) {
   if (!ac || !audible()) return;
@@ -1123,7 +1133,7 @@ fetch('rain/rain.mp3').then(r => r.arrayBuffer()).then(b => { rainArr = b; if (a
 function rainBufFor(c) {
   if (!rainArr || rainBufCtx === c) return;
   rainBufCtx = c;
-  const p = c.decodeAudioData(rainArr.slice(0), b => { if (c === ac) { rainBuf = seamless(c, b); if (rainWant && !rainNode) rainStart(rainWant); } }, () => {});
+  const p = c.decodeAudioData(rainArr.slice(0), b => { if (c === ac) { rainBuf = seamless(c, b); if (rainWant && !rainNode) rainStart(rainWant, pv ? 1 : 3); } }, () => {});
   if (p && p.catch) p.catch(() => {});
 }
 // a gapless loop whatever the codec adds: cut the ends, then blend the last 3 s into the first 3 s (equal power)
@@ -1137,10 +1147,10 @@ function seamless(c, b) {
   }
   return out;
 }
-function rainStart(level) { // starts the loop (if decoded) and fades it in to `level` over 3 s
+function rainStart(level, secs = 3) { // starts the loop (if decoded) and fades it in to `level` over 3 s
   rainWant = level;
   if (!ac || !rainBuf || rainNode) return;
-  const t = ac.currentTime; rainGain = ac.createGain(); rainGain.gain.setValueAtTime(0.0001, t); rainGain.gain.linearRampToValueAtTime(level * RAIN.full, t + 3);
+  const t = ac.currentTime; rainGain = ac.createGain(); rainGain.gain.setValueAtTime(0.0001, t); rainGain.gain.linearRampToValueAtTime(level * RAIN.full, t + secs);
   rainNode = ac.createBufferSource(); rainNode.buffer = rainBuf; rainNode.loop = true; rainNode.connect(rainGain); rainGain.connect(master);
   rainNode.start(t, (Date.now() / 1000) % (rainBuf.duration - 1)); // start somewhere in the minute, so it doesn't always sound the same
 }
@@ -1254,7 +1264,25 @@ function pinClose() { document.querySelectorAll('.sheet.on').forEach(sh => { con
 addEventListener('resize', pinClose); if (window.visualViewport) { visualViewport.addEventListener('resize', pinClose); visualViewport.addEventListener('scroll', pinClose); }
 new MutationObserver(() => { document.documentElement.classList.toggle('sheetopen', !!document.querySelector('.sheet.on')); pinClose(); requestAnimationFrame(pinClose); setTimeout(pinClose, 400); })
   .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
-function closeSheets() { document.querySelectorAll('.sheet').forEach(x => x.classList.remove('on')); }
+// ---------- hear the sound while choosing it (Leo 2026-12-23): it plays softly as long as the Ambience sheet is open ----------
+let pv = '', pvOut = null, pvT = 0;
+function pvPlay(a) {
+  clearTimeout(pvT); audioInit(false); if (!ac) return;
+  if (ac.state !== 'running') ac.resume().catch(() => {});
+  pvHush(.4); pv = a;
+  if (a !== 'silent' && !soundOn) toggleSound(); // the person asks to hear it, so 'Sound off' from an earlier practice ends here
+  pvOut = ac.createGain(); pvOut.gain.value = 1; pvOut.connect(master);
+  if (hasRain(a)) { if (rainNode) rainTo(.6, .5); else rainStart(.6, 1); } else rainStop(.6);
+  if (a === 'both' || a === 'breath') { const round = () => { breathSound(0, 3); pvT = setTimeout(() => { breathSound(2, 4); pvT = setTimeout(round, 4900); }, 3500); }; pvT = setTimeout(round, 300); }
+}
+function pvHush(secs) { // the breath that is sounding now fades, no click
+  if (!pvOut || !ac) return;
+  const o = pvOut, t = ac.currentTime; pvOut = null; o.gain.setValueAtTime(1, t); o.gain.linearRampToValueAtTime(.0001, t + secs); setTimeout(() => { try { o.disconnect(); } catch (e) {} }, secs * 1000 + 100);
+}
+function pvStop() { if (!pv) return; clearTimeout(pvT); pvHush(.5); pv = ''; rainStop(.6); }
+function pickAmb(v, b) { setPref('amb2', v); b.parentNode.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b)); render(); pvPlay(v); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pvStop(); });
+function closeSheets() { pvStop(); document.querySelectorAll('.sheet').forEach(x => x.classList.remove('on')); }
 function openPick(kind) {
   const L = document.getElementById('pickList');
   if (kind === 'time') {
@@ -1263,9 +1291,11 @@ function openPick(kind) {
       '<p class="isafe">You can start with just a minute or two a day. What matters most is quality, not quantity: a few calm, focused rounds every day. In brain studies, change came from full attention, not from long repetition (<i>Journal of Neuroscience, 1993</i>). Go gently, and stop if you feel dizzy.</p>';
   } else {
     document.getElementById('pickCap').textContent = 'Ambience';
-    L.innerHTML = Object.entries(AMBS).map(([v, [l, , d]]) => `<button class="opt${amb() === v ? ' sel' : ''}" onclick="setPref('amb2','${v}');closeSheets();render()"><span>${l}<br><small style="text-transform:none;letter-spacing:0;font-size:12.5px">${d}</small></span></button>`).join('');
+    L.innerHTML = Object.entries(AMBS).map(([v, [l, , d]]) => `<button class="opt${amb() === v ? ' sel' : ''}" onclick="pickAmb('${v}',this)"><span>${l}<br><small style="text-transform:none;letter-spacing:0;font-size:12.5px">${d}</small></span></button>`).join('');
   }
+  document.getElementById('pickDone').hidden = kind === 'time';
   document.getElementById('pick').classList.add('on');
+  if (kind !== 'time' && soundOn) pvPlay(amb());
 }
 const CALMC = v => { const R = [217, 101, 79], Y = [242, 199, 107], B = [143, 180, 232], t = Math.max(0, Math.min(1, (v - 1) / 9)), [a, b, u] = t < .5 ? [R, Y, t * 2] : [Y, B, (t - .5) * 2]; return 'rgb(' + a.map((x, i) => Math.round(x + (b[i] - x) * u)).join(',') + ')'; };
 const bars = (calm, cols) => Array.from({ length: cols }, (_, i) => calm[i] ? `<div style="height:${calm[i] * 10}%;--c:${CALMC(calm[i])}"></div>` : '<div class="empty"></div>').join('');
@@ -1344,7 +1374,7 @@ function tick(now) {
   drawPath(document.getElementById('pathSvg'), T, { speed: 20, hi: 70, lo: 190, rounds: run.rounds, from: 0 });
   const pw = document.getElementById('pw'), pn = document.getElementById('pn'), ph = document.getElementById('ph');
   if (ready) { const left = run.readyEnd - now, quiet = left > 3000; pw.textContent = quiet ? '' : 'Get ready'; pn.textContent = quiet ? '' : Math.ceil(left / 1000); ph.textContent = quiet ? '' : 'We start with a breath in.'; }
-  else if (T >= run.rounds * R) { finish(); return; }
+  else if (T >= run.rounds * R) { finish(); softEnd(); return; }
   else {
     const r = Math.floor(T / R), p = phaseAt(T % R), idx = r * 3 + p.i;
     if (idx !== run.last) {
@@ -1401,9 +1431,9 @@ function resumeRun() {
   wake(); requestAnimationFrame(tick);
 }
 const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-function endRun() {
+function endRun(soft) { // soft: the rain and its picture are already fading, see softEnd()
   try { run?.wake?.release(); } catch (e) {}
-  rainStop(3); bgRain.stop(); document.getElementById('rainBg').classList.remove('on');
+  if (!soft) { rainStop(3); bgRain.stop(); } document.getElementById('rainBg').classList.remove('on');
   document.getElementById('pauseBox').classList.remove('on');
 }
 function stopNow() {
@@ -1412,7 +1442,7 @@ function stopNow() {
 }
 function finish() {
   ratedNow = false;
-  run.done = true; endRun(); // no singing bowl at all (Leo 2026-12-21)
+  run.done = true; // the day is saved right here, at the end of the last breath out; softEnd() shows the leaves a little later; no singing bowl at all (Leo 2026-12-21)
   const k = today(), first = !Object.keys(st.days).length, again = !!st.days[k];
   st.days[k] = { n: (st.days[k]?.n || 0) + 1, calm: st.days[k]?.calm || 0, before: preRun || st.days[k]?.before || 0 };
   save();
@@ -1433,7 +1463,23 @@ function finish() {
   renderInstall(); renderRemind();
   calmNow(false); // hidden until this practice is rated
   document.getElementById('rate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button style="--c:${CALMC(v)}" onclick="rate(${v})" class="">${v}</button>`).join('');
-  show('done');
+}
+// Leo 2026-12-23: no jump at the last second. The ball glides on while the rain fades (1.4 s, Leo: a second shorter), then the leaves come up softly.
+const CODA = { glide: 1400, out: 900 };
+function softEnd() {
+  const me = run, t0 = performance.now(), end = me.rounds * R, P = document.getElementById('practice'), D = document.getElementById('done'), N = document.getElementById('tabs');
+  P.classList.add('coda'); rainStop(2.2);
+  const step = now => {
+    if (run !== me) return;
+    const t = Math.max(0, now - t0); // the ball keeps the speed of the practice until it has faded away (Leo 2026-12-23)
+    drawPath(document.getElementById('pathSvg'), end + t / 1000 / me.K, { speed: 20, hi: 70, lo: 190, rounds: me.rounds, from: 0 });
+    if (t >= CODA.glide) P.classList.add('out');
+    if (t < CODA.glide + CODA.out) return requestAnimationFrame(step);
+    endRun(true); show('done'); P.classList.remove('coda', 'out');
+    [D, N].forEach(el => { el.classList.add('softin'); setTimeout(() => el.classList.remove('softin'), 3500); });
+    setTimeout(() => { if (run === me) bgRain.stop(); }, 1700);
+  };
+  requestAnimationFrame(step);
 }
 function preCalm() {
   document.getElementById('preRate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button style="--c:${CALMC(v)}" onclick="pickPre(${v},this)">${v}</button>`).join('');
