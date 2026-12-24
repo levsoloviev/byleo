@@ -791,7 +791,7 @@
       <div class="perk"><span class="pn">4</span><div class="mini ml" aria-hidden="true"><svg viewBox="0 0 140 36"><path d="M8 34 C 40 30, 70 24, 132 6" fill="none" stroke="rgba(169,216,166,.55)" stroke-width="1.4" stroke-linecap="round"/><path class="lf" d="M40 29 C 38 20, 44 13, 54 11 C 55 21, 49 27, 40 29 Z" fill="#A9D8A6" fill-opacity=".85"/><path class="lf lf2" d="M78 21 C 80 12, 88 7, 98 8 C 96 17, 88 21, 78 21 Z" fill="#A9D8A6" fill-opacity=".7"/><path class="lf" d="M108 14 C 108 7, 114 3, 121 2 C 121 9, 116 13, 108 14 Z" fill="#A9D8A6" fill-opacity=".55"/></svg></div><div><b>A leaf for every day</b><span>Come back tomorrow and a new leaf grows. Day by day, the calm comes faster.</span></div></div>
     </div>
     <div class="pdots" id="pdots"><i class="on"></i><i></i><i></i><i></i></div>
-    <div class="res"><div><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9"/></svg><span>Backed by research: a few rounds of 4‑7‑8 calmed the heart rhythm and improved blood pressure. <i>Physiological Reports, 2022</i></span></div></div>
+    <div class="res"><div><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9"/></svg><span>In a study of 43 healthy young adults, heart rate and systolic blood pressure went down right after 4‑7‑8 breathing. <i>Physiological Reports, 2022</i></span></div></div>
   </div>
 
 </section>
@@ -1287,7 +1287,7 @@ function openPick(kind) {
   if (kind === 'time') {
     document.getElementById('pickCap').textContent = 'Duration';
     L.innerHTML = DURS.map((d, i) => `<button class="opt${dur() === d ? ' sel' : ''}" onclick="setPref('dur',${i});closeSheets();render()"><span>${d.l}</span><small class="rec${i === defDur() ? '' : ' plain'}">${defDur() ? d.d : ['recommended for your first time', 'from your second practice'][i] || d.d}</small></button>`).join('') +
-      '<p class="isafe">You can start with just a minute or two a day. What matters most is quality, not quantity: a few calm, focused rounds every day. In brain studies, change came from full attention, not from long repetition (<i>Journal of Neuroscience, 1993</i>). Go gently, and stop if you feel dizzy.</p>';
+      '<p class="isafe">You can start with just a minute or two a day. What matters most is quality, not quantity: a few calm, focused rounds every day. Go gently, and stop if you feel dizzy.</p>';
   } else {
     document.getElementById('pickCap').textContent = 'Ambience';
     L.innerHTML = Object.entries(AMBS).map(([v, [l, , d]]) => `<button class="opt${amb() === v ? ' sel' : ''}" onclick="pickAmb('${v}',this)"><span>${l}<br><small style="text-transform:none;letter-spacing:0;font-size:12.5px">${d}</small></span></button>`).join('');
